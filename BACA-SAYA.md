@@ -9,6 +9,7 @@
 | `enjin.js` | Semakan jawapan, petunjuk, feedback, progress |
 | `modul-trig.js`, `modul-stat.js` | Kandungan dan bank soalan |
 | `modul-asas.js` | Algebra asas (persamaan linear) dan Indeks asas (hukum darab) |
+| `modul-algebra.js` | Empat kemahiran Algebra, model jubin, simulasi pakej dan bank soalan |
 | `galeri.js` | Homepage, navigasi, progress, paparan pensyarah |
 
 Selepas mengubah mana-mana fail, jalankan `python3 bina.py`.
@@ -18,3 +19,5 @@ Selepas mengubah mana-mana fail, jalankan `python3 bina.py`.
 Status “Boleh jawab sendiri” memerlukan dua kejayaan berturut-turut tanpa bantuan; membaca nota sahaja tidak mencukupi. Import menyemak bentuk data dan rekod jawapan. Progress ialah rekod setempat, bukan bukti peperiksaan yang disahkan pelayan.
 
 Ujian automatik: `node tests/semak.cjs` (memerlukan Playwright). Ujian dengan pelajar sebenar masih perlu dilaksanakan oleh pensyarah.
+
+Ujian Algebra: `node tests/algebra.cjs` menyemak identiti matematik, jawapan berbilang komponen, empat misi simulasi, feedback, progress dan ulang kaji khusus.

@@ -94,3 +94,5 @@ section{margin:26px 0}
 .laluan .baris .tag:nth-child(3n+2){background:#DDF6F2}
 .laluan .baris .tag:nth-child(3n){background:#FFE6E1}
 @media(max-width:480px){.tajuk{padding:24px 0}.kt .baris h3{flex-basis:100%}.tag{white-space:normal}header.atas .w{gap:8px}header.atas button{font-size:12px;padding:6px 8px}.logo{width:34px;height:34px}.hero-rajah{box-shadow:4px 4px 0 #D9CFF0}}
+
+.jubin,.pakej-algebra{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pakej-algebra{border:2px dashed #8C70B4;border-radius:12px;padding:10px}.jubin-x,.jubin-y,.jubin-n{display:inline-flex;justify-content:center;align-items:center;padding:10px 16px;border:2px solid #413158;border-radius:9px;font-weight:800;min-width:44px}.jubin-x{background:#DCCBFF}.jubin-y{background:#BEF0E6}.jubin-n{background:#FFE6AF}.misi-algebra{margin-bottom:12px}.misi-algebra [aria-pressed=true]{background:#DCCBFF}.model-algebra{margin-top:12px}

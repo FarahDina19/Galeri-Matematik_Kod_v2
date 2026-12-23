@@ -11,6 +11,12 @@ const RAD = Math.PI / 180;
 
 /* ---------- Kesilapan yang dikenal pasti ---------- */
 const KESILAPAN = {
+  alsejenis: ['Tercampur sebutan berlainan jenis', 'algebra', 'sebutan'],
+  alagih: ['Darab tidak diagihkan ke semua sebutan', 'algebra', 'kembang'],
+  alfaktor: ['Faktor sepunya belum dikeluarkan daripada semua sebutan', 'algebra', 'faktor'],
+  altandasebutan: ['Tanda ketika mengumpulkan sebutan', 'algebra', 'sebutan'],
+  altandafaktor: ['Tanda dalam kurungan selepas pemfaktoran', 'algebra', 'faktor'],
+  altanda: ['Tanda sebutan Algebra', 'algebra', 'kembang'],
   alimbang: ['Operasi tidak seimbang', 'algebra', 'linear'],
   albahagi: ['Belum bahagi dengan pekali', 'algebra', 'linear'],
   indarab: ['Tersalah hukum darab indeks', 'indeks', 'darab'],
@@ -70,10 +76,6 @@ const ISTILAH = {
   hipotenus: ['Hipotenus', 'hypotenuse', 'Sisi paling panjang. Ia sentiasa bertentangan dengan sudut 90°.'],
   bertentangan: ['Bertentangan', 'opposite', 'Sisi di hadapan sudut θ. Ia tidak menyentuh θ.'],
   bersebelahan: ['Bersebelahan', 'adjacent', 'Sisi di tepi sudut θ, selain hipotenus.'],
-  alimbang: ['Operasi tidak seimbang', 'algebra', 'linear'],
-  albahagi: ['Belum bahagi dengan pekali', 'algebra', 'linear'],
-  indarab: ['Tersalah hukum darab indeks', 'indeks', 'darab'],
-  indnilai: ['Tertukar indeks dengan nilai kuasa', 'indeks', 'darab'],
   nisbah: ['Nisbah trigonometri', 'trigonometric ratio', 'Hasil bahagi dua sisi segi tiga bersudut tegak.'],
   min: ['Min', 'mean', 'Jumlah semua data dibahagi dengan bilangan data.'],
   median: ['Median', 'median', 'Nilai di tengah selepas data disusun.'],

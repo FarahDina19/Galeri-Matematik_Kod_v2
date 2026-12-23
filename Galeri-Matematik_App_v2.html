@@ -103,6 +103,8 @@ section{margin:26px 0}
 .laluan .baris .tag:nth-child(3n){background:#FFE6E1}
 @media(max-width:480px){.tajuk{padding:24px 0}.kt .baris h3{flex-basis:100%}.tag{white-space:normal}header.atas .w{gap:8px}header.atas button{font-size:12px;padding:6px 8px}.logo{width:34px;height:34px}.hero-rajah{box-shadow:4px 4px 0 #D9CFF0}}
 
+.jubin,.pakej-algebra{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pakej-algebra{border:2px dashed #8C70B4;border-radius:12px;padding:10px}.jubin-x,.jubin-y,.jubin-n{display:inline-flex;justify-content:center;align-items:center;padding:10px 16px;border:2px solid #413158;border-radius:9px;font-weight:800;min-width:44px}.jubin-x{background:#DCCBFF}.jubin-y{background:#BEF0E6}.jubin-n{background:#FFE6AF}.misi-algebra{margin-bottom:12px}.misi-algebra [aria-pressed=true]{background:#DCCBFF}.model-algebra{margin-top:12px}
+
 </style></head><body>
 <header class="atas"><div class="w"><span class="logo" aria-hidden="true">FA</span><div><b>Galeri Matematik</b><div class="kecil" id="subjudul" style="font-size:14px"></div></div><button id="istilah" aria-pressed="false">English terms</button></div></header>
 <main id="app"></main><div id="kamus" role="status" hidden></div>
@@ -169,6 +171,12 @@ const RAD = Math.PI / 180;
 
 /* ---------- Kesilapan yang dikenal pasti ---------- */
 const KESILAPAN = {
+  alsejenis: ['Tercampur sebutan berlainan jenis', 'algebra', 'sebutan'],
+  alagih: ['Darab tidak diagihkan ke semua sebutan', 'algebra', 'kembang'],
+  alfaktor: ['Faktor sepunya belum dikeluarkan daripada semua sebutan', 'algebra', 'faktor'],
+  altandasebutan: ['Tanda ketika mengumpulkan sebutan', 'algebra', 'sebutan'],
+  altandafaktor: ['Tanda dalam kurungan selepas pemfaktoran', 'algebra', 'faktor'],
+  altanda: ['Tanda sebutan Algebra', 'algebra', 'kembang'],
   alimbang: ['Operasi tidak seimbang', 'algebra', 'linear'],
   albahagi: ['Belum bahagi dengan pekali', 'algebra', 'linear'],
   indarab: ['Tersalah hukum darab indeks', 'indeks', 'darab'],
@@ -228,10 +236,6 @@ const ISTILAH = {
   hipotenus: ['Hipotenus', 'hypotenuse', 'Sisi paling panjang. Ia sentiasa bertentangan dengan sudut 90°.'],
   bertentangan: ['Bertentangan', 'opposite', 'Sisi di hadapan sudut θ. Ia tidak menyentuh θ.'],
   bersebelahan: ['Bersebelahan', 'adjacent', 'Sisi di tepi sudut θ, selain hipotenus.'],
-  alimbang: ['Operasi tidak seimbang', 'algebra', 'linear'],
-  albahagi: ['Belum bahagi dengan pekali', 'algebra', 'linear'],
-  indarab: ['Tersalah hukum darab indeks', 'indeks', 'darab'],
-  indnilai: ['Tertukar indeks dengan nilai kuasa', 'indeks', 'darab'],
   nisbah: ['Nisbah trigonometri', 'trigonometric ratio', 'Hasil bahagi dua sisi segi tiga bersudut tegak.'],
   min: ['Min', 'mean', 'Jumlah semua data dibahagi dengan bilangan data.'],
   median: ['Median', 'median', 'Nilai di tengah selepas data disusun.'],
@@ -764,13 +768,82 @@ function modulAsas(indeks) {
 }
 const ALGEBRA = modulAsas(false), INDEKS = modulAsas(true);
 
+/* Pengembangan Algebra asas. Semua jawapan dinilai melalui enjin dan progress bersama. */
+const sebut = (a, huruf = '') => huruf ? `${a === 1 ? '' : a === -1 ? '−' : a}${huruf}` : String(a).replace('-', '−');
+const sambung = (a, b, huruf = '') => `${a} ${b < 0 ? '−' : '+'} ${sebut(Math.abs(b), huruf)}`;
+const gcdAlgebra = (a, b) => b ? gcdAlgebra(b, a % b) : a;
+const pilihAlgebra = (label, betul, salah, tag, msg) => ({label, opts:kocok([{t:betul,ok:true},{t:salah,tag,msg}])});
+function soalanSebutan(aras) {
+  const a=rand(2,9), b=rand(2,9), c=rand(1,7), d=rand(1,7), tanda=aras>=3?satu([1,-1]):1;
+  const ax=a+tanda*b, by=c+d, ungkapan=sambung(`${a}x + ${c}y`,tanda*b,'x')+` + ${d}y`;
+  return {skill:'algebra-sebutan', q:`<span class="tag">${aras===4?'Inventori bengkel':'Sebutan sejenis'}</span><h3 style="margin-top:12px">Ringkaskan ⟦${ungkapan}⟧.</h3>${aras===4?'<p>x mewakili harga satu bolt dan y harga satu nat. Kumpulkan kos mengikut jenis barang.</p>':''}<p class="kecil">Jawab pekali x dan y secara berasingan. Pekali boleh menjadi sifar atau negatif.</p>`,
+    contoh:'⟦3x + 2y + 4x + y = 7x + 3y⟧. Kumpulkan x dengan x dan y dengan y.',
+    steps:[pilihAlgebra('Sebutan mana sejenis dengan 3x?','5x','3y','alsejenis','Sebutan sejenis mempunyai pemboleh ubah dan kuasa yang sama. 3x dan 3y berbeza jenis.'),
+      {label:'Pekali x selepas dikumpulkan',pre:'x: ',ans:ax,akhir:true,traps:[{v:a+tanda*b+c+d,tag:'alsejenis',msg:'Anda menggabungkan semua pekali. Kumpulkan sebutan x sahaja; sebutan y kekal berasingan.'},{v:a+b,tag:'altandasebutan',msg:`Perhatikan tanda di hadapan ${b}x. Pekali perlu dikira bersama tandanya.`}]},
+      {label:'Pekali y selepas dikumpulkan',pre:'y: ',ans:by,akhir:true,traps:[{v:c*d,tag:'alsejenis',msg:'Kita menambah sebutan, bukan mendarabnya. Tambahkan pekali bagi y.'}]}],
+    hints:['Warna atau bulatkan sebutan yang mempunyai huruf sama.',`kumpulkan x: ${a} ${tanda<0?'−':'+'} ${b}; kumpulkan y: ${c} + ${d}.`,'Pemboleh ubah tidak berubah semasa menjumlahkan sebutan sejenis.'],
+    work:[`⟦${ungkapan}⟧`,`Kumpulkan: ⟦(${sambung(String(a),tanda*b)})x + (${c} + ${d})y⟧`,`⟦= ${sambung(sebut(ax,'x'),by,'y')}⟧`],data:{a,b,c,d,tanda,ax,by}};
+}
+function soalanKembang(aras) {
+  const a=(aras>=3 && aras!==4?satu([1,-1]):1)*rand(2,6), b=rand(1,5), c=(aras>=2?satu([1,-1]):1)*rand(1,8), ax=a*b, pemalar=a*c;
+  const ungkapan=`${a}(${sambung(sebut(b,'x'),c)})`;
+  return {skill:'algebra-kembang',q:`<span class="tag">${aras===4?'Pakej komponen':'Pengembangan kurungan'}</span><h3 style="margin-top:12px">Kembangkan ⟦${ungkapan}⟧.</h3>${aras===4?`<p>Ini ialah jumlah kos ${a<0?'pelarasan bagi beberapa':a} pakej. Gunakan hukum pengagihan untuk menulis jumlah tanpa kurungan.</p>`:''}<p class="kecil">Jawab dalam bentuk Ax + B: masukkan pekali A, kemudian pemalar B.</p>`,
+    contoh:'⟦3(2x − 4) = 6x − 12⟧. Darab 3 dengan kedua-dua sebutan dalam kurungan.',
+    steps:[pilihAlgebra('Nombor di luar kurungan perlu didarab dengan…','Setiap sebutan dalam kurungan','Sebutan pertama sahaja','alagih','Darab dengan setiap sebutan, termasuk pemalar. Jika hanya sebutan pertama didarab, ungkapan berubah nilai.'),
+      {label:'Pekali A bagi x',pre:'A =',akhir:true,ans:ax,traps:[{v:a+b,tag:'alagih',msg:`${a} mendarab ${b}, bukan ditambah.`}]},
+      {label:'Pemalar B, termasuk tanda',pre:'B =',akhir:true,ans:pemalar,traps:[{v:c,tag:'alagih',msg:`Pemalar ${c} juga mesti didarab dengan ${a}.`},{v:-pemalar,tag:'altanda',msg:'Semak tanda darab: negatif × negatif ialah positif; tanda berlainan menghasilkan negatif.'}]}],
+    hints:['Bayangkan dua anak panah dari nombor luar ke setiap sebutan dalam kurungan.',`darab ${a} dengan ${b}x, kemudian ${a} dengan ${c}.`,'Semak tanda setiap hasil darab.'],work:[`⟦${ungkapan}⟧`,`⟦= (${a} × ${b})x + (${a} × (${c}))⟧`,`⟦= ${sambung(sebut(ax,'x'),pemalar)}⟧`],data:{a,b,c,ax,pemalar}};
+}
+function soalanFaktor(aras) {
+  const f=rand(2,6), m=rand(1,5);let n;do{n=rand(1,8);}while(gcdAlgebra(m,n)!==1);
+  const signed=aras>=2?satu([1,-1])*n:n, a=f*m, b=f*signed;
+  return {skill:'algebra-faktor',q:`<span class="tag">${aras===4?'Membina pakej sama':'Pemfaktoran asas'}</span><h3 style="margin-top:12px">Faktorkan sepenuhnya ⟦${sambung(`${a}x`,b)}⟧.</h3>${aras===4?'<p>Asingkan faktor nombor sepunya terbesar untuk membentuk pakej yang sama.</p>':''}<p class="kecil">Gunakan bentuk f(mx + n). Ambil f positif; masukkan f, m dan n satu per satu.</p>`,
+    contoh:'⟦6x + 9 = 3(2x + 3)⟧. Faktor sepunya terbesar ialah 3. Bahagi setiap sebutan dengan 3.',
+    steps:[pilihAlgebra('Untuk memfaktorkan, operasi selepas mencari faktor sepunya ialah…','Bahagi setiap sebutan dengan faktor itu','Bahagi sebutan x sahaja','alfaktor','Setiap sebutan mesti dibahagi. Semak dengan mengembangkan semula jawapan.'),
+      {label:'Faktor sepunya terbesar yang positif, f',pre:'f =',ans:f,akhir:true,umum:`Cari nombor terbesar yang membahagi ${a} dan ${Math.abs(b)} tanpa baki.`},
+      {label:'Pekali x dalam kurungan, m',pre:'m =',ans:m,akhir:true,traps:[{v:a,tag:'alfaktor',msg:`Pekali ${a} belum dibahagi dengan faktor ${f}.`}]},
+      {label:'Pemalar dalam kurungan, n (termasuk tanda)',pre:'n =',ans:signed,akhir:true,traps:[{v:b,tag:'alfaktor',msg:`Pemalar ${b} juga perlu dibahagi dengan ${f}.`},{v:-signed,tag:'altandafaktor',msg:'Faktor luar adalah positif, jadi tanda pemalar dalam kurungan kekal.'}]}],
+    hints:['Cari faktor nombor yang sama bagi kedua-dua sebutan.',`faktor sepunya terbesar bagi ${a} dan ${Math.abs(b)} ialah ${f}.`,'Bahagi setiap sebutan dengan faktor luar, kemudian kembangkan semula untuk menyemak.'],work:[`⟦${sambung(`${a}x`,b)}⟧`,`Faktor sepunya terbesar: ⟦${f}⟧`,`⟦= ${f}(${sambung(sebut(m,'x'),signed)})⟧`,`Semak: ⟦${f} × ${m}x + ${f} × (${signed}) = ${sambung(`${a}x`,b)}⟧`],data:{f,m,n:signed,a,b}};
+}
+function simAlgebra(el,siap) {
+  const misi=[['linear','Neraca persamaan'],['sebutan','Kumpul sebutan'],['kembang','Buka kurungan'],['faktor','Bina pakej']];const selesai=new Set();
+  el.innerHTML=`<div class="baris misi-algebra" aria-label="Pilih simulasi Algebra">${misi.map(([k,n])=>`<button data-misi="${k}" aria-pressed="false">${n}</button>`).join('')}</div><p class="kemajuan-sim kecil" role="status"></p><div class="sim-algebra"></div>`;
+  const kemajuan=()=>{$('.kemajuan-sim',el).textContent=`${selesai.size} daripada 4 misi selesai. Cuba semua misi untuk melengkapkan simulasi.`;if(selesai.size===4)siap();};
+  const siapMisi=k=>{selesai.add(k);kemajuan();};
+  const pilih=k=>{ $$('[data-misi]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.misi===k));const e=$('.sim-algebra',el);if(k==='linear'){simAsas(e,()=>siapMisi(k),false);return;}
+    const isi={sebutan:{tajuk:'Kumpul sebutan sejenis',q:'Jika 2x ditambah 3y, bolehkah kita menulis 5x?',opts:[{t:'Tidak, hurufnya berbeza',ok:true},{t:'Ya, tambah semua pekali',ok:false,msg:'x dan y mewakili jenis yang berbeza. Hanya sebutan sejenis boleh digabungkan.'}],label:'Bilangan jubin x yang ditambah kepada 2x',min:1,max:6,awal:1,sasar:5},kembang:{tajuk:'Darab ke setiap sebutan',q:'Dalam 3(x + 2), adakah 3 juga mendarab pemalar 2?',opts:[{t:'Ya, kedua-dua sebutan',ok:true},{t:'Tidak, hanya x',ok:false,msg:'Kurungan merangkumi x dan 2. Darab setiap satu dengan 3.'}],label:'Bilangan kumpulan (a)',min:1,max:6,awal:1,sasar:4},faktor:{tajuk:'Bahagi kepada pakej sama',q:'Untuk mengeluarkan faktor 3 daripada 6x + 9, apa perlu dibahagi dengan 3?',opts:[{t:'Kedua-dua sebutan',ok:true},{t:'6x sahaja',ok:false,msg:'Bahagikan 6x dan 9 dengan 3 supaya pengembangan semula memberikan ungkapan asal.'}],label:'Bilangan pakej sama (faktor f)',min:1,max:6,awal:1,sasar:3}}[k];
+    e.innerHTML=`<div class="kad sempit"><h2>${isi.tajuk}</h2><div class="ramalan lk"></div><div class="eksperimen" hidden><label>${isi.label}<input type="range" min="${isi.min}" max="${isi.max}" value="${isi.awal}"></label><div class="model-algebra" aria-live="polite"></div><button class="utama uji-algebra">Uji sasaran</button><div class="fbx" aria-live="polite"></div></div></div>`;
+    pasangPilih($('.ramalan',e),isi.q,isi.opts,()=>{$('.eksperimen',e).hidden=false;const r=$('input',e);const lukis=()=>{const v=+r.value;let h='';if(k==='sebutan'){h=`<p>2x + ${v}x + 3y = <b>${2+v}x + 3y</b></p><div class="jubin">${Array.from({length:2+v},()=>'<span class="jubin-x">x</span>').join('')}${Array.from({length:3},()=>'<span class="jubin-y">y</span>').join('')}</div><p>Sasaran: bina 7x + 3y.</p>`;}else if(k==='kembang'){h=`<p>${v}(x + 2) = <b>${v}x + ${2*v}</b></p>${Array.from({length:v},()=>'<div class="pakej-algebra"><span class="jubin-x">x</span><span class="jubin-n">1</span><span class="jubin-n">1</span></div>').join('')}<p>Sasaran: bina 4x + 8.</p>`;}else{const ok=6%v===0&&9%v===0;h=`<p>6x + 9 = ${v}(${6/v}x + ${9/v})</p>${ok?Array.from({length:v},()=>`<div class="pakej-algebra"><span class="jubin-x">${6/v}x</span><span class="jubin-n">${9/v}</span></div>`).join(''):'<p class="hint">Pakej ini mengandungi bahagian pecahan. Cari faktor yang membahagi kedua-dua pekali menjadi nombor bulat.</p>'}<p>Sasaran: gunakan faktor nombor sepunya terbesar supaya kedua-dua nombor dalam kurungan ialah integer.</p>`;}$('.model-algebra',e).innerHTML=h;};r.oninput=lukis;lukis();$('.uji-algebra',e).onclick=()=>{const ok=+r.value===isi.sasar;$('.fbx',e).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'Sasaran dicapai! '+(k==='sebutan'?'x dikumpulkan dengan x; y kekal berasingan.':k==='kembang'?'Empat kumpulan memberikan 4x + 8.':'3 ialah faktor sepunya terbesar: 3(2x + 3).'):k==='sebutan'?'Kita sudah ada 2x. Berapa x lagi untuk mencapai 7x?':k==='kembang'?'Setiap kumpulan mengandungi x + 2. Cari bilangan kumpulan yang memberikan 4x.':'Cari pembahagi sepunya terbesar bagi 6 dan 9.'}</div>`;if(ok)siapMisi(k);};});
+  };$$('[data-misi]',el).forEach(b=>b.onclick=()=>pilih(b.dataset.misi));kemajuan();pilih('linear');
+}
+const notaLinearAlgebra=ALGEBRA.nota, asasLinearAlgebra=ALGEBRA.asas;
+Object.assign(ALGEBRA,{
+  nama:'Algebra asas',en:'Algebra: expressions, expansion and factorisation',
+  skills:{'algebra-linear':'Persamaan linear','algebra-sebutan':'Sebutan sejenis','algebra-kembang':'Pengembangan kurungan','algebra-faktor':'Pemfaktoran asas'},
+  gens:{asas:soalanAlgebra,sebutan:soalanSebutan,kembang:soalanKembang,faktor:soalanFaktor},
+  genNama:{asas:'Persamaan linear',sebutan:'Sebutan sejenis',kembang:'Pengembangan kurungan',faktor:'Pemfaktoran asas'},kunciGen:{linear:'asas',sebutan:'sebutan',kembang:'kembang',faktor:'faktor'},
+  asas:[...asasLinearAlgebra,['Sebutan sejenis','<p>3x dan 5x sejenis. 3x dan 3y berlainan jenis. Huruf dan kuasa mesti sama.</p>','Mana sejenis dengan 2x?',[{t:'7x',ok:true},{t:'2x²',ok:false,msg:'Kuasa berbeza: x dan x² tidak sejenis.'},{t:'2y',ok:false,msg:'Huruf berbeza: x dan y tidak sejenis.'}]],['Hukum pengagihan','<p>2(x + 3) = 2x + 6. Darab ke setiap sebutan dalam kurungan.</p>','Apakah pemalar selepas mengembangkan 2(x + 3)?',[{t:'6',ok:true},{t:'3',ok:false,msg:'3 juga mesti didarab dengan 2.'}]],['Faktor sepunya','<p>6x + 9 = 3(2x + 3). Kita mengeluarkan faktor 3 daripada kedua-dua sebutan.</p>','Apakah faktor nombor sepunya terbesar bagi 6 dan 9?',[{t:'3',ok:true},{t:'6',ok:false,msg:'9 tidak boleh dibahagi dengan 6 tanpa baki.'}]]],
+  nota:()=>[...notaLinearAlgebra(),{h:'<h2>Kumpul jenis yang sama</h2><div class="jubin"><span class="jubin-x">3x</span><span class="jubin-y">2y</span><span class="jubin-x">4x</span><span class="jubin-y">y</span></div><p>⟦3x + 2y + 4x + y = 7x + 3y⟧</p><p>Huruf dan kuasa mesti sama. x dan x² tidak sejenis.</p>'},{h:'<h2>Tanda ialah sebahagian daripada sebutan</h2><p>⟦5x − 8x = −3x⟧</p><p>Gabungkan pekali bersama tandanya: 5 − 8 = −3.</p>'},{h:'<h2>Darab ke setiap sebutan</h2><p>⟦3(2x − 4) = 6x − 12⟧</p><p>⟦−2(x − 3) = −2x + 6⟧</p><p>Negatif × negatif menghasilkan positif.</p>'},{h:'<h2>Pemfaktoran membalikkan pengembangan</h2><p>⟦6x + 9 = 3(2x + 3)⟧</p><p>Faktor sepunya terbesar: 3. Bahagi kedua-dua sebutan dengan 3, kemudian semak dengan mengembangkan semula.</p><p>⟦8x − 12 = 4(2x − 3)⟧</p>'}],
+  situasi:()=>'<div class="kad sempit"><span class="tag">Bengkel komponen</span><h1 style="margin-top:12px">Susun, bungkus dan kira kos</h1><p>Bolt berkos x setiap satu dan nat berkos y setiap satu. Dua dulang mengandungi 3x + 2y dan 4x + y. Jumlahnya 7x + 3y.</p><p>Empat pakej yang mengandungi x + 2 setiap satu menjadi 4x + 8. Sebaliknya, 6x + 9 boleh dibungkus semula sebagai 3(2x + 3).</p><p>Cuba empat misi simulasi: seimbangkan persamaan, kumpul sebutan, buka kurungan dan bina pakej.</p></div>',
+  sim:simAlgebra,
+  game:el=>{let pusingan=0,skor=0;const gens=Object.values(ALGEBRA.gens);const main=()=>{if(pusingan===8){el.innerHTML=`<div class="kad sempit"><h2>${skor} daripada 8 betul sendiri</h2><p>Dua soalan bagi setiap kemahiran Algebra. Semak status kemahiran untuk memilih latihan seterusnya.</p><button class="utama lagi">Main lagi</button><button data-p="algebra">Lihat kemahiran</button></div>`;$('.lagi',el).onclick=()=>ALGEBRA.game(el);return;}el.innerHTML=`<p class="tag">Misi Algebra ${pusingan+1} daripada 8</p><div class="soalan" style="margin-top:14px"></div>`;pasangSoalan($('.soalan',el),gens[pusingan%4](3),5,ok=>{if(ok)skor++;pusingan++;main();});};main();}
+});
+/* Latihan alternatif merangkumi kemahiran baharu, selain persamaan linear. */
+const lainLinearAlgebra=ALGEBRA.lain;
+ALGEBRA.lain={
+  silap:()=>satu([lainLinearAlgebra.silap(),{skill:'algebra-sebutan',q:'<h3>Cari langkah pertama yang salah.</h3>',baris:['3x + 2y + 4x','(3 + 2 + 4)x','9x'],salah:1,terang:'2y tidak sejenis dengan x. Jawapan yang betul ialah 7x + 2y.'},{skill:'algebra-kembang',q:'<h3>Cari langkah pertama yang salah.</h3>',baris:['3(x + 2)','3x + 2'],salah:1,terang:'3 mesti mendarab x dan 2. Jawapan: 3x + 6.'},{skill:'algebra-faktor',q:'<h3>Cari langkah pertama yang salah.</h3>',baris:['6x + 9','3(2x + 9)'],salah:1,terang:'9 juga perlu dibahagi dengan 3. Jawapan: 3(2x + 3).'}]),
+  susun:()=>{const q=soalanFaktor(1);return{skill:q.skill,q:q.q,baris:q.work,petua:['Kenal pasti ungkapan asal.','Cari faktor sepunya terbesar.','Bahagi setiap sebutan dengan faktor itu.','Semak dengan pengembangan.']};},
+  padan:()=>({skill:'algebra-kembang',tag:'alagih',q:'<h3>Padankan ungkapan setara.</h3>',pasang:[['2(x + 3)','2x + 6','Darab 2 dengan x dan 3.'],['3(x − 2)','3x − 6','Darab 3 dengan x dan −2.'],['−2(x − 3)','−2x + 6','Negatif × negatif menghasilkan positif.']]}),
+  label:()=>({skill:'algebra-sebutan',tag:'alsejenis',q:'<h3>Tekan sebutan yang sejenis dengan 3x.</h3>',fig:'<div class="data"><button data-l="x">5x</button><button data-l="y">3y</button><button data-l="kuasa">3x²</button></div>',jawab:'x',okmsg:'3x dan 5x mempunyai huruf dan kuasa yang sama.',msg:{y:'Hurufnya berbeza: x dan y.',kuasa:'Kuasanya berbeza: x dan x².'}})
+};
+
 /* GALERI: homepage, navigasi, progress dan paparan pensyarah */
 const MOD = { trig: TRIG, stat: STAT, algebra: ALGEBRA, indeks: INDEKS }, H = 'https://farahdina19.github.io/';
 /* Kad topik */
 const TOPIK = [
   { id: 'trig', n: 'Trigonometri', en: 'Trigonometry', w: '#FF8A7A', l: '#FFE6E1', d: 'Kenal sisi, pilih nisbah, cari sisi dan sudut.', b: ['SIMULASI', 'GAME'], u: H + 'interactive-trigonometry-solver/' },
   { id: 'stat', n: 'Statistik', en: 'Statistics', w: '#5FD6CA', l: '#DDF6F2', d: 'Min, median, mod dan sisihan piawai.', b: ['SIMULASI', 'GAME'], u: H + 'STATISTICS_PROBABILITY/' },
-  { id: 'algebra', n: 'Algebra', en: 'Algebra', w: '#B79CF5', l: '#EFE8FF', d: 'Baharu: persamaan linear berpandu. Polinomial dan pecahan separa dalam modul asal.', b: ['SIMULASI'], u: H + 'ALGEBRA/' },
+  { id: 'algebra', n: 'Algebra', en: 'Algebra', w: '#B79CF5', l: '#EFE8FF', d: 'Persamaan linear, sebutan sejenis, pengembangan kurungan dan pemfaktoran asas.', b: ['SIMULASI'], u: H + 'ALGEBRA/' },
   { id: 'indeks', n: 'Indeks & Logaritma', en: 'Indices & Logarithms', w: '#F59BD0', l: '#FFE6F5', d: 'Baharu: hukum darab indeks berpandu. Logaritma dan topik lanjutan dalam modul asal.', b: ['SIMULASI'], u: H + 'IndicesLogarithms/' },
   { n: 'Nombor Kompleks', en: 'Complex Numbers', w: '#FFC93C', l: '#FFF3CF', d: 'Operasi, rajah Argand dan bentuk polar.', b: ['RAJAH INTERAKTIF'], u: H + 'Complex-number/' },
   { n: 'Vektor', en: 'Vectors', w: '#8DBBFF', l: '#E3EFFF', d: 'Penambahan vektor, komponen dan paduan.', b: ['SIMULASI'], u: H + 'vector-learning-platform/' },

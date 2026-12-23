@@ -4,7 +4,7 @@ const MOD = { trig: TRIG, stat: STAT, algebra: ALGEBRA, indeks: INDEKS }, H = 'h
 const TOPIK = [
   { id: 'trig', n: 'Trigonometri', en: 'Trigonometry', w: '#FF8A7A', l: '#FFE6E1', d: 'Kenal sisi, pilih nisbah, cari sisi dan sudut.', b: ['SIMULASI', 'GAME'], u: H + 'interactive-trigonometry-solver/' },
   { id: 'stat', n: 'Statistik', en: 'Statistics', w: '#5FD6CA', l: '#DDF6F2', d: 'Min, median, mod dan sisihan piawai.', b: ['SIMULASI', 'GAME'], u: H + 'STATISTICS_PROBABILITY/' },
-  { id: 'algebra', n: 'Algebra', en: 'Algebra', w: '#B79CF5', l: '#EFE8FF', d: 'Baharu: persamaan linear berpandu. Polinomial dan pecahan separa dalam modul asal.', b: ['SIMULASI'], u: H + 'ALGEBRA/' },
+  { id: 'algebra', n: 'Algebra', en: 'Algebra', w: '#B79CF5', l: '#EFE8FF', d: 'Persamaan linear, sebutan sejenis, pengembangan kurungan dan pemfaktoran asas.', b: ['SIMULASI'], u: H + 'ALGEBRA/' },
   { id: 'indeks', n: 'Indeks & Logaritma', en: 'Indices & Logarithms', w: '#F59BD0', l: '#FFE6F5', d: 'Baharu: hukum darab indeks berpandu. Logaritma dan topik lanjutan dalam modul asal.', b: ['SIMULASI'], u: H + 'IndicesLogarithms/' },
   { n: 'Nombor Kompleks', en: 'Complex Numbers', w: '#FFC93C', l: '#FFF3CF', d: 'Operasi, rajah Argand dan bentuk polar.', b: ['RAJAH INTERAKTIF'], u: H + 'Complex-number/' },
   { n: 'Vektor', en: 'Vectors', w: '#8DBBFF', l: '#E3EFFF', d: 'Penambahan vektor, komponen dan paduan.', b: ['SIMULASI'], u: H + 'vector-learning-platform/' },
