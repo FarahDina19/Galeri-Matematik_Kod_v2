@@ -1,0 +1,131 @@
+/* MODUL STATISTIK: hanya kandungan. Varians dan sisihan piawai populasi, dibahagi dengan N */
+const jum = a => a.reduce((x, y) => x + y, 0), purata = a => jum(a) / a.length, urut = a => [...a].sort((x, y) => x - y);
+const med = a => { const s = urut(a), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const varN = a => { const m = purata(a); return jum(a.map(x => (x - m) ** 2)) / a.length; };
+const kerap = a => { const c = {}; a.forEach(x => c[x] = (c[x] || 0) + 1); const m = Math.max(...Object.values(c)); return Object.keys(c).filter(k => c[k] === m).map(Number); };
+const kotak = a => `<div class="data">${a.map(x => `<span>${x}</span>`).join('')}</div>`;
+/* Data dengan min nombor bulat */
+function dataMin(n, lo, hi) { let a; do { a = Array.from({ length: n - 1 }, () => rand(lo, hi)); const s = jum(a), c = []; for (let v = lo; v <= hi; v++) if ((s + v) % n === 0) c.push(v); if (!c.length) continue; a.push(satu(c)); a = kocok(a); if (new Set(a).size > 2 && purata(a) !== med(a) && a.length === n) return a; } while (true); }
+const LATAR = [['Bengkel motor', 'Masa menyervis motosikal (minit)', 20, 45], ['Makmal elektrik', 'Bacaan voltan bateri (V)', 8, 16], ['Kedai makan', 'Bilangan pesanan setiap jam', 12, 30], ['Bengkel kimpalan', 'Bilangan kimpalan siap setiap hari', 6, 18]];
+
+function garisData(a, { lo = 0, hi = 10, min, median, seret } = {}) {
+  const X = v => 30 + (v - lo) / (hi - lo) * 340, c = {}; const at = median != null ? 0 : 140 - 34 - 24 * (Math.max(...a.map(v => a.filter(x => x === v).length)) - 1); let g = `<svg class="raj" viewBox="0 ${at} 400 ${(min != null ? 196 : 172) - at}" role="img" aria-label="Plot titik: ${urut(a).join(', ')}">`;
+  g += `<line x1="22" x2="378" y1="140" y2="140" stroke="#24123F" stroke-width="3"/>`;
+  const st = hi - lo > 14 ? 5 : 1; for (let v = lo; v <= hi; v += st) g += `<line x1="${X(v)}" x2="${X(v)}" y1="140" y2="147" stroke="#24123F" stroke-width="2"/><text x="${X(v)}" y="164" text-anchor="middle" fill="#24123F" style="font-size:13px">${v}</text>`;
+  a.forEach((v, i) => { c[v] = (c[v] || 0) + 1; g += `<circle cx="${X(v)}" cy="${140 - 14 - (c[v] - 1) * 24}" r="11" fill="${seret === i ? '#FF8A7A' : '#2EC4B6'}" stroke="#24123F" stroke-width="2.5"/>`; });
+  if (min != null) g += `<path d="M${X(min)} 168l-11 20h22z" fill="#6A3FC8" stroke="#24123F" stroke-width="2.5"/><text x="${X(min) + 16}" y="190" fill="#6A3FC8">min ${bulat(min)}</text>`;
+  if (median != null) g += `<line x1="${X(median)}" x2="${X(median)}" y1="26" y2="140" stroke="#D4343F" stroke-width="3" stroke-dasharray="7 5"/><text x="${X(median)}" y="18" text-anchor="middle" fill="#D4343F">median ${bulat(median)}</text>`;
+  return g + '</svg>';
+}
+function rupa(L, a, tanya) { return `${L ? `<span class="tag">Aplikasi harian: ${L[0]}</span>` : ''}<h3 style="margin:10px 0">${tanya}</h3>${L ? `<p>${L[1]}:</p>` : ''}${kotak(a)}`; }
+
+function soalanMin(aras) {
+  const L = aras === 4 ? satu(LATAR) : null, n = rand(5, 6), a = dataMin(n, L ? L[2] : 2, L ? L[3] : 14), S = jum(a), m = S / n;
+  const tertinggal = [...new Set(a)].map(x => ({ v: S - x, tag: 'jumlah', msg: `Jumlah anda kurang ${x}. Semak sama ada nilai ${x} tertinggal.` }));
+  const akhir = [n - 1, n + 1, new Set(a).size].filter(k => k !== n).map(k => ({ v: S / k, tag: 'bilangan', msg: `Anda sudah jumlahkan data dengan betul. Semak pembahagi: anda guna ${k}, tetapi ada ${n} data.` }));
+  akhir.push({ v: med(a), tag: 'mintengah', msg: 'Itu median, nilai di tengah. Min ialah jumlah dibahagi bilangan data.' }, { v: S, tag: 'bilangan', msg: `Itu jumlah data. Bahagikan ${S} dengan bilangan data.` });
+  [...new Set(a)].forEach(x => akhir.push({ v: (S - x) / n, tag: 'jumlah', msg: `Pembahagi betul, tetapi jumlah data kurang ${x}. Tambah semula semua nilai.` }));
+  return { skill: 'stat-min', contoh: `Data 4, 6, 8.<ol class="jk"><li>⟦Σx = 4 + 6 + 8 = 18⟧</li><li>⟦N = 3⟧</li><li>⟦x̄ = [18|3] = 6⟧</li></ol>`, q: rupa(L, a, 'Cari min.'), fig: '',
+    steps: [{ label: 'Formula mana untuk min?', opts: kocok([{ t: '⟦x̄ = [Σx|N]⟧', ok: true, msg: 'Betul! Jumlah dibahagi bilangan.' }, { t: 'Nilai di tengah', tag: 'mintengah', msg: 'Itu median.' }, { t: 'Nilai paling kerap', tag: 'mintengah', msg: 'Itu mod.' }]) },
+      { label: 'Jumlahkan semua data', pre: 'Σx =', ans: S, traps: tertinggal }, { label: 'Kira bilangan data', pre: 'N =', ans: n, traps: [{ v: new Set(a).size, tag: 'bilangan', msg: 'Nilai yang berulang juga dikira. Kira setiap kotak.' }], umum: 'Kira satu per satu, setiap kotak ialah satu data.' },
+      { label: aras >= 3 ? 'Berapakah min?' : `Bahagikan: ⟦[${S}|${n}]⟧`, akhir: true, pre: 'x̄ =', ans: m, traps: akhir, okmsg: `Betul! Jika semua nilai diratakan, setiap satu menjadi ${m}.` }],
+    hints: ['Bayangkan semua nilai dikumpul, kemudian dibahagi sama rata.', `jumlahkan semua ${n} nilai.`, ''], work: [`⟦x̄ = [Σx|N]⟧`, `⟦Σx = ${a.join('‖ + ')}‖ = ${S}⟧`, `⟦N = ${n}⟧`, `⟦x̄ = [${S}|${n}] = ${m}⟧`], data: { a, ans: m, traps: akhir } };
+}
+function soalanMedian(aras) {
+  const L = aras === 4 ? satu(LATAR) : null, n = satu([5, 7, 6]); let a; do a = Array.from({ length: n }, () => rand(L ? L[2] : 2, L ? L[3] : 15)); while (med(a) === (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) || (n % 2 === 0 && urut(a)[n / 2 - 1] === urut(a)[n / 2]) || new Set(a).size < n - 1);
+  const s = urut(a), M = med(a), tr = [{ v: n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2, tag: 'susun', msg: 'Itu nilai tengah sebelum data disusun. Susun dari kecil ke besar dahulu.' }];
+  if (n % 2 === 0) [s[n / 2 - 1], s[n / 2]].forEach(v => tr.push({ v, tag: 'genap', msg: `Ada ${n} data, jadi ada dua nilai tengah. Cari purata ${s[n / 2 - 1]} dan ${s[n / 2]}.` }));
+  tr.push({ v: purata(a), tag: 'mintengah', msg: 'Itu min. Median ialah nilai di tengah selepas data disusun.' }, { v: (n + 1) / 2, tag: 'susun', msg: `${(n + 1) / 2} ialah kedudukan median, bukan nilainya. Lihat nilai pada kedudukan itu.` });
+  return { skill: 'stat-median', contoh: 'Data 7, 3, 9.<ol class="jk"><li>Susun: 3, 7, 9</li><li>Nilai tengah: 7</li></ol>', q: rupa(L, a, 'Cari median.'), fig: '',
+    steps: [{ label: 'Apa langkah pertama?', opts: kocok([{ t: 'Susun data dari kecil ke besar', ok: true, msg: `Betul! Susunan: ${s.join(', ')}.` }, { t: 'Ambil terus nilai di tengah', tag: 'susun', msg: 'Data belum tersusun, jadi nilai di tengah belum bermakna.' }, { t: 'Jumlahkan semua data', tag: 'mintengah', msg: 'Itu untuk min.' }]) },
+      { label: 'Berapakah bilangan data?', pre: 'N =', ans: n, okmsg: n % 2 ? `${n} ialah ganjil, jadi ada satu nilai tengah.` : `${n} ialah genap, jadi ada dua nilai tengah.` },
+      { label: 'Berapakah median?', akhir: true, pre: 'median =', ans: M, traps: tr }],
+    hints: ['Median hanya bermakna selepas data disusun.', `susun data: ${s.join(', ')}.`, ''], work: [`Susun: ${s.join(', ')}`, `⟦N = ${n}⟧, ${n % 2 ? `nilai tengah di kedudukan ke-${(n + 1) / 2}` : `dua nilai tengah: ${s[n / 2 - 1]} dan ${s[n / 2]}`}`, `⟦median = ${n % 2 ? M : `[${s[n / 2 - 1]} + ${s[n / 2]}|2] = ${M}`}⟧`], data: { a, ans: M, traps: tr } };
+}
+function soalanSP(aras) {
+  const L = aras === 4 ? satu(LATAR) : null, n = 5; let a; do a = dataMin(n, L ? L[2] : 2, L ? Math.min(L[3], L[2] + 12) : 12); while (varN(a) < 1.2 || varN(a) > 40);
+  const m = purata(a), SS = jum(a.map(x => (x - m) ** 2)), V = SS / n, sp = Math.sqrt(V);
+  const tr = [{ v: V, tag: 'punca', msg: `${bulat(V)} ialah varians. Ambil punca kuasa duanya untuk dapat sisihan piawai.` }, { v: Math.sqrt(SS / (n - 1)), tag: 'n1', msg: `Anda bahagi dengan ⟦N − 1 = ${n - 1}⟧. Di sini kita guna sisihan piawai populasi, jadi bahagi dengan ⟦N = ${n}⟧.` }, { v: Math.sqrt(SS), tag: 'bahagiN', msg: `Anda terus ambil punca bagi ${SS}. Bahagi dengan ⟦N = ${n}⟧ dahulu.` }, { v: jum(a.map(x => Math.abs(x - m))) / n, tag: 'lain', msg: 'Anda purata beza tanpa kuasa dua. Kuasa duakan setiap beza dahulu.' }];
+  return { skill: 'stat-sp', contoh: `Data 2, 4, 6. ⟦x̄ = 4⟧.<ol class="jk"><li>⟦Σ(x − x̄)²‖ = (−2)² + 0² + 2²‖ = 8⟧</li><li>⟦σ² = [8|3] ≈ 2.67⟧</li><li>⟦σ = √{[8|3]} ≈ 1.63⟧</li></ol>`, q: rupa(L, a, 'Cari sisihan piawai, ⟦σ⟧.') + '<p class="kecil">Jawapan dalam 2 tempat perpuluhan. Bahagi dengan ⟦N⟧.</p>',
+    fig: `<div class="scroll"><table><tr><th>⟦x⟧</th><th>⟦x − x̄⟧</th><th>⟦(x − x̄)²⟧</th></tr>${a.map((x, i) => `<tr><td>⟦${x}⟧</td><td>${aras < 3 ? (i < 2 ? `⟦${x - m}⟧` : '?') : ''}</td><td>${aras < 3 ? (i < 2 ? `⟦${(x - m) ** 2}⟧` : '?') : ''}</td></tr>`).join('')}</table></div>`,
+    steps: [{ label: 'Cari min dahulu', pre: 'x̄ =', ans: m, traps: [{ v: med(a), tag: 'mintengah', msg: 'Itu median. Jumlahkan data, kemudian bahagi dengan N.' }] },
+      { label: 'Jumlahkan lajur terakhir', pre: 'Σ(x − x̄)² =', ans: SS, traps: [{ v: 0, tag: 'lain', msg: 'Jumlah beza memang sentiasa 0. Kuasa duakan setiap beza sebelum dijumlah.' }], umum: 'Lengkapkan jadual baris demi baris, kemudian jumlahkan lajur terakhir.' },
+      { label: 'Bahagi dengan ⟦N⟧ untuk varians', pre: 'σ² =', ans: V, traps: [{ v: SS / (n - 1), tag: 'n1', msg: 'Bahagi dengan ⟦N⟧, bukan ⟦N − 1⟧. Kita guna varians populasi.' }, { v: sp, tag: 'langkah', msg: 'Itu sudah sisihan piawai. Langkah ini hanya varians.' }] },
+      { label: aras >= 3 ? 'Berapakah ⟦σ⟧?' : 'Ambil punca kuasa dua', akhir: true, pre: 'σ =', ans: sp, traps: tr }],
+    hints: ['Sisihan piawai mengukur jarak data dari min. Mulakan dengan min.', `cari min: ⟦x̄ = [${jum(a)}|${n}]⟧.`, ''], work: [`⟦x̄ = [Σx|N] = [${jum(a)}|${n}] = ${m}⟧`, `⟦Σ(x − x̄)² = ${a.map(x => (x - m) ** 2).join('‖ + ')}‖ = ${SS}⟧`, `⟦σ² = [Σ(x − x̄)²|N] = [${SS}|${n}] ${sm(V, 4)}⟧`, `⟦σ = √{${bulat(V, 4)}} ${sm(sp)}⟧`], data: { a, ans: sp, traps: tr } };
+}
+
+function simStat(el, siap) {
+  let a = [2, 3, 4, 5, 6], nilai = false, pil = 4, hi = 20, M = 0, gerak = () => {};
+  el.innerHTML = `<div class="duo"><div class="lekat kad" style="padding:12px"><div class="rj"></div><div class="data" role="group" aria-label="Pilih titik"></div><label class="kecil">Gerakkan titik yang dipilih<input type="range" id="sim-titik" min="0" max="20" step="1"></label></div><div class="kad"><span class="tag mt"></span><div class="mb" style="margin-top:12px"></div></div></div>`;
+  const r = $('#sim-titik', el), mb = $('.mb', el);
+  const d = () => { $('.rj', el).innerHTML = garisData(a, { lo: 0, hi, seret: pil, ...(nilai ? { min: purata(a), median: med(a) } : {}) }); $('.data', el).innerHTML = a.map((x, i) => `<button data-i="${i}" ${r.disabled && M === 0 ? 'disabled' : ''} aria-pressed="${i === pil}" style="${i === pil ? 'background:#FF8A7A' : ''}">${x}</button>`).join(''); $$('.data button', el).forEach(b => b.onclick = () => { pil = +b.dataset.i; r.value = a[pil]; d(); }); r.value = a[pil]; };
+  r.oninput = () => { a[pil] = +r.value; d(); gerak(); };
+  const lagi = (h, f) => { const b = document.createElement('button'); b.className = 'utama'; b.style.marginTop = '12px'; b.textContent = h; b.onclick = f; mb.append(b); };
+  const misi = i => {
+    M = i; gerak = () => {}; $('.mt', el).textContent = `Misi ${i + 1} daripada 3: ${['Satu nilai pelik', 'Seimbangkan min', 'Ubah selerakan'][i]}`;
+    if (i === 0) { a = [2, 3, 4, 5, 6]; pil = 4; nilai = false; r.disabled = true; d();
+      pasangPilih(mb, 'Satu bacaan melonjak dari 6 ke 20. Mana yang lebih banyak berubah? Ramalkan dahulu.', [{ t: 'Min' }, { t: 'Median' }, { t: 'Sama banyak' }], o => { nilai = true; r.disabled = false; d(); const x = document.createElement('div'); x.innerHTML = '<div class="hint">Sekarang uji. Gerakkan titik merah dari 6 ke 20.</div><div class="p2" style="margin-top:14px"></div>'; mb.append(x); let dah = false;
+        gerak = () => { if (a[4] >= 18 && pil === 4 && !dah) { dah = true; pasangPilih($('.p2', x), (o.t === 'Min' ? 'Ramalan anda tepat. ' : 'Min yang berubah lebih banyak. ') + 'Mengapa median hampir tidak bergerak?', kocok([{ t: 'Median hanya melihat kedudukan di tengah', ok: true, msg: 'Ya! Sebab itu median sesuai apabila ada nilai yang terlalu besar atau kecil.' }, { t: 'Median guna jumlah semua data', ok: false, msg: 'Itu min. Jumlah berubah, jadi min turut berubah.' }, { t: 'Bilangan data berkurang', ok: false, msg: 'Masih ada 5 data.' }]), () => lagi('Misi seterusnya', () => misi(1))); } }; });
+    } else if (i === 1) { a = [2, 4, 5, 7, 12]; pil = 0; nilai = false; r.disabled = false; d();
+      mb.innerHTML = `<p><b>Pilih titik dan gerakkannya supaya min menjadi tepat 8.</b></p><p>Fikir dahulu: 5 data dengan min 8. Berapa jumlahnya?</p><button class="uji utama">Uji</button><div class="fbx" aria-live="polite"></div>`;
+      $('.uji', mb).onclick = () => { const m = purata(a), ok = m === 8; $('.fbx', mb).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">Jumlah ${jum(a)}, min ${bulat(m)}. ${ok ? 'Tepat! ⟦5 × 8 = 40⟧.' : `Jumlah sasaran ialah 40. ${m < 8 ? 'Tambah' : 'Kurangkan'} ${Math.abs(40 - jum(a))} lagi.`}</div>`; if (ok) { nilai = true; d(); $('.uji', mb).disabled = true; lagi('Misi seterusnya', () => misi(2)); } };
+    } else { a = [9, 10, 10, 11, 10]; pil = 0; nilai = true; r.disabled = false; d(); const sp0 = Math.sqrt(varN(a));
+      mb.innerHTML = `<p><b>Kekalkan min 10, tetapi jadikan data lebih berselerak.</b></p><p>Sasaran: sisihan piawai sekurang-kurangnya 3.</p><p class="sp"></p><button class="uji utama">Uji</button><div class="fbx" aria-live="polite"></div>`;
+      const pp = () => $('.sp', mb).innerHTML = `⟦x̄ = ${bulat(purata(a))}⟧, ⟦σ ${sm(Math.sqrt(varN(a)))}⟧`; pp(); gerak = pp;
+      $('.uji', mb).onclick = () => { const m = purata(a), s = Math.sqrt(varN(a)), ok = m === 10 && s >= 3; $('.fbx', mb).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? 'Berjaya! Min sama, tetapi data lebih jauh dari min. Itulah maksud sisihan piawai yang besar.' : m !== 10 ? `Min kini ${bulat(m)}. Jika satu titik naik, turunkan titik lain sebanyak itu juga.` : 'Min sudah 10. Jauhkan lagi titik dari 10, satu ke kiri dan satu ke kanan.'}</div>`; if (ok) { $('.uji', mb).disabled = true; siap(); lagi('Ulang semua misi', () => misi(0)); } };
+    }
+  };
+  misi(0);
+}
+
+/* ---------- Game: imbangkan papan ---------- */
+function gameStat(el) {
+  let pus = 0, skor = 0, m = {}, tepat = 0;
+  const main = () => {
+    if (pus === 6) { const lama = P.rekod.stat || 0; P.rekod.stat = Math.max(lama, skor); catat('stat-min', { solo: tepat >= 5, bantu: false, tags: Object.keys(m).filter(k => m[k] >= 2) }); const u = kesilapanUtama(m)[0];
+      el.innerHTML = `<div class="kad sempit"><h2>${skor} mata</h2><p>${tepat} daripada 6 papan seimbang. Rekod anda: ${P.rekod.stat}.</p>${u ? `<div class="hint"><b>Kesilapan paling kerap anda:</b> ${KESILAPAN[u[0]][0]} (${u[1]} kali).<br><button class="ul" style="margin-top:10px">Jom ulang</button></div>` : '<div class="fb ok">Tiada kesilapan berulang. Bagus!</div>'}<button class="utama lg" style="margin-top:16px">Main lagi</button></div>`; $('.lg', el).onclick = () => { pus = skor = tepat = 0; m = {}; main(); }; const b = $('.ul', el); if (b) b.onclick = () => ulang(u[0]); return; }
+    pus++; const a = dataMin(pus < 4 ? 4 : 5, 0, 10), mn = purata(a), md = med(a), mid = (Math.min(...a) + Math.max(...a)) / 2; let v = 5, uji = false;
+    el.innerHTML = `<div class="kad sempit"><div class="baris" style="justify-content:space-between"><b>Papan ${pus} daripada 6</b><b class="f">${skor}</b></div><svg class="raj" viewBox="0 0 400 230" role="img" aria-label="Papan jongkang-jongket dengan pemberat pada ${urut(a).join(', ')}"></svg><label class="kecil">Gerakkan penyokong<input type="range" id="game-min" min="0" max="10" step="1" value="5"></label><button class="utama uj">Lepaskan papan</button><div class="fbx" aria-live="polite"></div></div>`;
+    const X = x => 40 + x * 32, d = () => { const c = {}, t = uji ? Math.max(-9, Math.min(9, (mn - v) * 5)) : 0; let g = `<rect y="200" width="400" height="30" fill="#CDEFEA"/><path d="M${X(v)} 162l-24 40h48z" fill="#6A3FC8" stroke="#24123F" stroke-width="3"/><text x="${X(v)}" y="222" text-anchor="middle" fill="#6A3FC8">${v}</text><g transform="rotate(${t} ${X(v)} 158)"><rect x="24" y="150" width="352" height="12" rx="6" fill="#FFC93C" stroke="#24123F" stroke-width="3"/>`; for (let i = 0; i <= 10; i++) g += `<text x="${X(i)}" y="180" text-anchor="middle" style="font-size:13px" fill="#24123F">${i}</text>`; a.forEach(x => { c[x] = (c[x] || 0) + 1; g += `<rect x="${X(x) - 13}" y="${150 - 27 * c[x]}" width="26" height="26" rx="6" fill="#2EC4B6" stroke="#24123F" stroke-width="3"/>`; }); $('svg.raj', el).innerHTML = g + '</g>'; }; d();
+    const r = $('#game-min', el); r.oninput = () => { v = +r.value; d(); };
+    $('.uj', el).onclick = () => { uji = true; r.disabled = true; d(); const ok = v === mn; let t = '';
+      if (ok) { tepat++; skor += 20; t = `✓ Seimbang! ⟦x̄ = [${jum(a)}|${a.length}] = ${mn}⟧.`; } else { let tg = 'imbang', k = ''; if (Math.abs(v - md) < .6) { tg = 'mintengah'; k = 'Anda memilih median. '; } else if (Math.abs(v - mid) < .6) { tg = 'mintengah'; k = 'Anda memilih tengah antara nilai terkecil dan terbesar. '; } m[tg] = (m[tg] || 0) + 1; if (Math.abs(v - mn) === 1) skor += 5; t = `✎ ${k}Papan condong ke ${mn > v ? 'kanan' : 'kiri'}. ⟦x̄ = [${jum(a)}|${a.length}] = ${mn}⟧.`; }
+      $('.uj', el).hidden = true; $('.fbx', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${t}</div><button class="utama tr" style="margin-top:12px">${pus < 6 ? 'Papan seterusnya' : 'Lihat keputusan'}</button>`; $('.tr', el).onclick = main; };
+  };
+  el.innerHTML = `<div class="kad sempit"><h2>Imbangkan papan</h2><p>Setiap kotak ialah satu data. Letakkan penyokong di titik yang mengimbangkan papan. Titik itu ialah ${T('min', 'min')}.</p><p>Papan tepat 20 mata, tersasar satu 5 mata. Rekod anda: <b>${P.rekod.stat || 0}</b></p><button class="utama">Mula</button></div>`; $('.utama', el).onclick = main;
+}
+const LABEL_STAT = () => { let a; do { a = Array.from({ length: 7 }, () => rand(2, 12)); } while (kerap(a).length !== 1 || kerap(a)[0] === med(a) || Math.max(...a) === kerap(a)[0]); const s = urut(a), k = satu(['median', 'mod']), nilai = k === 'mod' ? kerap(a)[0] : med(a);
+  return { skill: k === 'mod' ? 'stat-min' : 'stat-median', tag: 'mintengah', jawab: k === 'mod' ? 'v' + nilai : 'i3', q: `<h3>Data sudah disusun. Tekan ${k}.</h3>`, fig: `<div class="data">${s.map((x, i) => `<button data-l="${k === 'mod' ? 'v' + x : 'i' + i}">${x}</button>`).join('')}</div>`, okmsg: k === 'mod' ? `Betul! ${nilai} paling kerap muncul.` : `Betul! Ada 3 nilai di kiri dan 3 nilai di kanan.`, msg: { _: k === 'mod' ? 'Mod ialah nilai yang paling kerap. Kira berapa kali setiap nilai muncul.' : 'Kira dari kedua-dua hujung. Median ada 3 nilai di setiap sisi.' } }; };
+const CARI_STAT = () => { const a = dataMin(5, 2, 10), S = jum(a), m = S / 5, SS = jum(a.map(x => (x - m) ** 2)), j = rand(0, 2); return [
+  { skill: 'stat-min', salah: 2, q: `<h3>Cari langkah yang salah.</h3><p>Pelajar ini mencari min.</p>${kotak(a)}`, baris: ['⟦x̄ = [Σx|N]⟧', `⟦Σx = ${S}⟧`, '⟦N = 4⟧', `⟦x̄ = [${S}|4] = ${S / 4}⟧`], terang: `Betul, langkah 3 salah. Ada 5 data, jadi ⟦x̄ = [${S}|5] = ${m}⟧.` },
+  { skill: 'stat-median', salah: 0, q: `<h3>Cari langkah yang salah.</h3><p>Pelajar ini mencari median.</p>${kotak([9, 2, 7, 4, 5])}`, baris: ['Data: 9, 2, 7, 4, 5. Terus cari nilai tengah', '⟦N = 5⟧, kedudukan ke-3', '⟦median = 7⟧'], terang: 'Betul, langkah 1 salah. Susun dahulu: 2, 4, 5, 7, 9. Median = 5.' },
+  { skill: 'stat-sp', salah: 3, q: `<h3>Cari langkah yang salah.</h3><p>Pelajar ini mencari sisihan piawai.</p>${kotak(a)}`, baris: [`⟦x̄ = ${m}⟧`, `⟦Σ(x − x̄)² = ${SS}⟧`, `⟦σ² = [${SS}|5] = ${bulat(SS / 5)}⟧`, `⟦σ = ${bulat(SS / 5)}⟧`], terang: `Betul, langkah 4 salah. Ambil punca kuasa dua: ⟦σ = √{${bulat(SS / 5)}} ${sm(Math.sqrt(SS / 5))}⟧.` }][j]; };
+
+const STAT = {
+  id: 'stat', nama: 'Statistik', en: 'Statistics', t: '#5FD6CA', tl: '#DDF6F2',
+  skills: { 'stat-min': 'Min', 'stat-median': 'Median', 'stat-sp': 'Sisihan piawai' },
+  asas: [
+    ['Apa itu data?', `<p>Data ialah senarai nilai yang kita kumpul. Setiap kotak ialah satu data.</p>${kotak([5, 8, 5, 6])}<p>Nilai yang berulang tetap dikira.</p>`, 'Berapakah bilangan data di atas?', [{ t: '4', ok: true, msg: 'Betul! ⟦N = 4⟧.' }, { t: '3', ok: false, msg: 'Nilai 5 muncul dua kali. Kira kedua-duanya.' }, { t: '24', ok: false, msg: 'Itu jumlah, bukan bilangan.' }]],
+    ['Simbol ⟦Σ⟧ bermaksud jumlahkan', `<p style="font-size:22px">⟦Σx = 5 + 8 + 5 + 6 = 24⟧</p><p>⟦Σ⟧ dibaca “sigma”. ⟦Σx⟧ bermaksud tambah semua nilai ⟦x⟧.</p>`, 'Data 2, 3, 5. Berapakah ⟦Σx⟧?', [{ t: '10', ok: true, msg: 'Betul!' }, { t: '30', ok: false, msg: 'Itu hasil darab. ⟦Σ⟧ bermaksud tambah.' }, { t: '3', ok: false, msg: 'Itu bilangan data, ⟦N⟧.' }]],
+    ['Susun data', `<p>Susun dari kecil ke besar supaya nilai tengah mudah dilihat.</p>${kotak([8, 3, 6])}<p>menjadi</p>${kotak([3, 6, 8])}`, 'Susun 7, 2, 5. Nilai mana di tengah?', [{ t: '5', ok: true, msg: 'Betul! 2, 5, 7.' }, { t: '2', ok: false, msg: '2 di tengah sebelum disusun. Susun dahulu.' }, { t: '7', ok: false, msg: '7 ialah nilai terbesar.' }]],
+    ['Kuasa dua dan punca', `<p style="font-size:22px">⟦(−3)² = 9⟧<br>⟦√{9} = 3⟧</p><p>Kuasa dua menjadikan nilai negatif positif. Punca kuasa dua membalikkannya.</p>`, 'Berapakah ⟦(−4)²⟧?', [{ t: '16', ok: true, msg: 'Betul! ⟦(−4) × (−4) = 16⟧.' }, { t: '−16', ok: false, msg: 'Negatif darab negatif menjadi positif.' }, { t: '−8', ok: false, msg: 'Itu ⟦−4 × 2⟧. Kuasa dua bermaksud darab dengan diri sendiri.' }]]],
+  situasi: () => `<h2>Makmal Data</h2><p>Dua mesin memotong bolt dengan purata panjang yang sama. Mesin mana patut dipilih?</p>` + komik([
+    ['“Mesin A dan B, purata panjang bolt sama: 50 mm.”', `<rect width="240" height="150" fill="#DDF6F2"/><rect x="20" y="62" width="58" height="72" rx="8" fill="#4D96FF" stroke="#24123F" stroke-width="3"/><rect x="92" y="62" width="58" height="72" rx="8" fill="#FF8A7A" stroke="#24123F" stroke-width="3"/><text x="49" y="108" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" fill="#fff">A</text><text x="121" y="108" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" fill="#24123F">B</text>${orang(195, 72, 1, '#2EC4B6', 'tudung', 1)}`, 'Dua mesin A dan B'],
+    ['“Kalau purata sama, pilih yang mana pun boleh kan?”', `<rect width="240" height="150" fill="#FFF0CC"/><path d="M30 120H150" stroke="#24123F" stroke-width="4"/><path d="M90 120l-14 22h28z" fill="#6A3FC8" stroke="#24123F" stroke-width="3"/><text x="90" y="104" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" fill="#24123F">50 = 50</text>${orang(195, 72, 1, '#4D96FF', 'topi')}`, 'Rakan menyangka kedua-duanya sama'],
+    ['“Lihat bolt sebenar. A: 49, 50, 51. B: 40, 50, 60!”', `<rect width="240" height="150" fill="#EFE6FF"/>${[[98, '#4D96FF', 40], [100, '#4D96FF', 60], [102, '#4D96FF', 80], [80, '#FF8A7A', 125], [100, '#FF8A7A', 145], [120, '#FF8A7A', 165]].map((q, i) => `<rect x="${q[2]}" y="${130 - (i < 3 ? 70 + (i - 1) * 3 : 70 + (i - 4) * 30)}" width="14" height="${i < 3 ? 70 + (i - 1) * 3 : 70 + (i - 4) * 30}" rx="3" fill="${q[1]}" stroke="#24123F" stroke-width="3"/>`).join('')}<path d="M24 131H190" stroke="#24123F" stroke-width="4"/>${orang(212, 72, .9, '#2EC4B6', 'tudung')}`, 'Bolt mesin A hampir sama tinggi, bolt mesin B sangat berbeza'],
+    ['“Mesin A lebih konsisten. Sisihan piawainya lebih kecil.”', `<rect width="240" height="150" fill="#DDF7EC"/><rect x="90" y="48" width="60" height="86" rx="8" fill="#4D96FF" stroke="#24123F" stroke-width="3"/><text x="120" y="102" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="32" fill="#fff">A</text>${orang(45, 72, 1, '#2EC4B6', 'tudung')}${orang(188, 72, 1, '#4D96FF', 'topi', 1)}`, 'Mesin A dipilih']]),
+  sim: simStat,
+  nota: () => [
+    { h: `<h2>${T('min')}: bahagi sama rata</h2><p style="font-size:24px">⟦x̄ = [Σx|N]⟧</p><p>Data 2, 4, 6, 8: ⟦x̄ = [20|4] = 5⟧. Papan seimbang pada 5.</p>${garisData([2, 4, 6, 8], { min: 5 })}` },
+    { h: `<h2>${T('median')}: nilai di tengah</h2><p>Susun dahulu, kemudian cari tengah.</p>${kotak([3, 5, 7, 8, 9])}<p>Median = 7. Jika bilangan data genap, purata dua nilai tengah.</p>${kotak([3, 5, 7, 9])}<p>⟦median = [5 + 7|2] = 6⟧</p>` },
+    { h: `<h2>${T('mod')}: paling kerap</h2>${kotak([4, 6, 6, 6, 9])}<p>Mod = 6, kerana 6 muncul tiga kali.</p>${garisData([4, 6, 6, 6, 9], {})}` },
+    { h: `<h2>${T('sp')}: jarak biasa dari min</h2><p>Dua set ini mempunyai min 5. Set kedua lebih berselerak.</p>${garisData([4, 5, 5, 6], { min: 5 })}${garisData([1, 3, 7, 9], { min: 5 })}<p>Set pertama ⟦σ ≈ 0.71⟧. Set kedua ⟦σ ≈ 3.16⟧.</p>` },
+    { h: `<h2>Empat langkah untuk ⟦σ⟧</h2><ol class="jk" style="font-size:19px"><li>Cari min, ⟦x̄⟧</li><li>Kuasa duakan setiap ⟦(x − x̄)⟧, kemudian jumlahkan</li><li>Bahagi dengan ⟦N⟧. Ini ${T('varians', 'varians')} ⟦σ²⟧</li><li>Ambil punca kuasa dua. Ini ⟦σ⟧</li></ol><p style="font-size:24px">⟦σ = √{[Σ(x − x̄)²|N]}⟧</p>` }],
+  contoh: () => soalanSP(1),
+  gens: { min: soalanMin, median: soalanMedian, sp: soalanSP }, genNama: { min: 'Min', median: 'Median', sp: 'Sisihan piawai' }, kunciGen: { min: 'min', median: 'median', sp: 'sp' },
+  lain: { label: LABEL_STAT, silap: CARI_STAT,
+    susun: () => ({ skill: 'stat-sp', q: '<h3>Tekan langkah mengikut urutan untuk mencari sisihan piawai.</h3>', baris: ['Cari min', 'Tolak min daripada setiap data', 'Kuasa duakan setiap beza', 'Jumlahkan dan bahagi dengan ⟦N⟧', 'Ambil punca kuasa dua'], petua: ['Kita perlukan min sebelum mengira jarak dari min.', 'Min sudah ada. Cari beza setiap data.', 'Beza masih ada yang negatif. Kuasa duakan.', 'Kumpulkan semua, kemudian puratakan.', 'Kita ada varians. Tinggal satu langkah.'] }),
+    padan: () => ({ skill: 'stat-median', tag: 'mintengah', q: '<h3>Padankan istilah dengan maksudnya.</h3>', pasang: [['Min', '⟦[jumlah data|bilangan data]⟧', 'Min menggunakan jumlah semua data.'], ['Median', 'Nilai di tengah selepas disusun', 'Median ialah tentang kedudukan tengah.'], ['Mod', 'Nilai paling kerap', 'Mod ialah nilai yang paling banyak muncul.'], ['Sisihan piawai', 'Selerakan data dari min', 'Sisihan piawai mengukur selerakan.']] }) },
+  game: gameStat, gameNama: 'Imbangkan papan'
+};

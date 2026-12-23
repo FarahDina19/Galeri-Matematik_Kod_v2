@@ -1,0 +1,15 @@
+# Galeri Matematik Interaktif v2
+
+`Galeri-Matematik_App_v2.html` ialah aplikasi siap. Untuk GitHub Pages, namakan semula kepada `index.html`.
+
+| Fail dalam `src/` | Kegunaan |
+|---|---|
+| `gaya.css` | Warna, butang, kad. Ubah sekali, semua modul berubah |
+| `persamaan.js`, `font-math.css` | Notasi matematik. Tulis persamaan di antara ⟦ dan ⟧, contoh `⟦x̄ = [Σx\|N]⟧` |
+| `enjin.js` | Semakan jawapan, petunjuk, feedback, progress |
+| `modul-trig.js`, `modul-stat.js` | Kandungan dan bank soalan |
+| `galeri.js` | Homepage, navigasi, progress, paparan pensyarah |
+
+Selepas mengubah mana-mana fail, jalankan `python3 bina.py`.
+
+**Tambah modul baharu:** salin `modul-stat.js`, tukar kandungan, daftarkan dalam `MOD` dan `TOPIK` di `galeri.js`, tambah kesilapan lazim dalam `KESILAPAN` di `enjin.js`, dan tambah nama fail dalam `bina.py`.
