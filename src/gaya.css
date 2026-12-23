@@ -78,3 +78,19 @@ section{margin:26px 0}
 [hidden]{display:none!important}
 @media(max-width:480px){#subjudul span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Galeri berwarna dengan ruang bacaan yang tenang. */
+:root{--bg:#FAF8FF}
+.tajuk{background:linear-gradient(125deg,#F1E9FF 0%,#FFF6E7 55%,#E1F7F3 100%);padding:38px 0;border-bottom-color:#DFD5EA}
+.hero-rajah{background:#ffffffdc;box-shadow:8px 8px 0 #D9CFF0}
+#hero-mod{margin-left:auto;font-size:14px;min-height:40px}
+.topik-seni{width:100%;height:104px;display:block}
+.kt{border-color:#413158;box-shadow:4px 5px 0 #24123F15;transition:transform .18s,box-shadow .18s}
+.kt:hover{transform:translateY(-3px);box-shadow:5px 8px 0 #24123F20}
+.kt .tag{font-size:12px;background:#FFFFFFA8;white-space:normal}
+.kt .baris{gap:7px}
+.laluan{background:#fff;border:1.5px solid #DFD5EA;border-radius:20px;padding:24px}
+.laluan .baris .tag:nth-child(3n+1){background:#EFE8FF}
+.laluan .baris .tag:nth-child(3n+2){background:#DDF6F2}
+.laluan .baris .tag:nth-child(3n){background:#FFE6E1}
+@media(max-width:480px){.tajuk{padding:24px 0}.kt .baris h3{flex-basis:100%}.tag{white-space:normal}header.atas .w{gap:8px}header.atas button{font-size:12px;padding:6px 8px}.logo{width:34px;height:34px}.hero-rajah{box-shadow:4px 4px 0 #D9CFF0}}

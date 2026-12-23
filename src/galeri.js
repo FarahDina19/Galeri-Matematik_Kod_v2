@@ -1,11 +1,11 @@
 /* GALERI: homepage, navigasi, progress dan paparan pensyarah */
-const MOD = { trig: TRIG, stat: STAT }, H = 'https://farahdina19.github.io/';
+const MOD = { trig: TRIG, stat: STAT, algebra: ALGEBRA, indeks: INDEKS }, H = 'https://farahdina19.github.io/';
 /* Kad topik */
 const TOPIK = [
   { id: 'trig', n: 'Trigonometri', en: 'Trigonometry', w: '#FF8A7A', l: '#FFE6E1', d: 'Kenal sisi, pilih nisbah, cari sisi dan sudut.', b: ['SIMULASI', 'GAME'], u: H + 'interactive-trigonometry-solver/' },
   { id: 'stat', n: 'Statistik', en: 'Statistics', w: '#5FD6CA', l: '#DDF6F2', d: 'Min, median, mod dan sisihan piawai.', b: ['SIMULASI', 'GAME'], u: H + 'STATISTICS_PROBABILITY/' },
-  { n: 'Algebra', en: 'Algebra', w: '#B79CF5', l: '#EFE8FF', d: 'Ungkapan, persamaan, polinomial dan pecahan separa.', b: ['SIMULASI'], u: H + 'ALGEBRA/' },
-  { n: 'Indeks & Logaritma', en: 'Indices & Logarithms', w: '#F59BD0', l: '#FFE6F5', d: 'Hukum indeks, logaritma dan penyelesaian persamaan.', b: ['SIMULASI'], u: H + 'IndicesLogarithms/' },
+  { id: 'algebra', n: 'Algebra', en: 'Algebra', w: '#B79CF5', l: '#EFE8FF', d: 'Baharu: persamaan linear berpandu. Polinomial dan pecahan separa dalam modul asal.', b: ['SIMULASI'], u: H + 'ALGEBRA/' },
+  { id: 'indeks', n: 'Indeks & Logaritma', en: 'Indices & Logarithms', w: '#F59BD0', l: '#FFE6F5', d: 'Baharu: hukum darab indeks berpandu. Logaritma dan topik lanjutan dalam modul asal.', b: ['SIMULASI'], u: H + 'IndicesLogarithms/' },
   { n: 'Nombor Kompleks', en: 'Complex Numbers', w: '#FFC93C', l: '#FFF3CF', d: 'Operasi, rajah Argand dan bentuk polar.', b: ['RAJAH INTERAKTIF'], u: H + 'Complex-number/' },
   { n: 'Vektor', en: 'Vectors', w: '#8DBBFF', l: '#E3EFFF', d: 'Penambahan vektor, komponen dan paduan.', b: ['SIMULASI'], u: H + 'vector-learning-platform/' },
   { n: 'Pembezaan', en: 'Differentiation', w: '#FFB36B', l: '#FFEEDC', d: 'Terbitan, teknik pembezaan dan garis tangen.', b: ['SIMULASI'], u: H + 'DIFFERENTIATION/' },
@@ -31,18 +31,22 @@ function papar() {
 }
 
 /* ---------- Homepage: sambung belajar, topik, akan datang ---------- */
+function ilustrasiTopik(t, i) {
+  const simbol = ['θ', 'x̄', 'x', '2³', 'i', '→', 'dy/dx', '∫', "y′", 'π'][i];
+  return `<svg class="topik-seni" viewBox="0 0 300 104" aria-hidden="true"><ellipse cx="150" cy="91" rx="70" ry="8" fill="#24123F" opacity=".09"/><path d="M92 24l58-19 58 19-58 20z" fill="white" stroke="#24123F" stroke-width="2"/><path d="M92 24l58 20v45L92 69z" fill="${t.w}" stroke="#24123F" stroke-width="2"/><path d="M150 44l58-20v45l-58 20z" fill="${t.w}" stroke="#24123F" stroke-width="2"/><path d="M150 44l58-20v45l-58 20z" fill="#24123F" opacity=".12"/><text x="149" y="29" text-anchor="middle" fill="#24123F" font-size="22" font-weight="800">${simbol}</text><circle cx="62" cy="41" r="8" fill="${t.w}"/><path d="M235 52h14m-7-7v14" stroke="#24123F" stroke-width="2"/></svg>`;
+}
 function utama() {
   const L = P.last && MOD[P.last.m], u = kesilapanUtama().filter(([k]) => KESILAPAN[k][1]).slice(0, 2);
-  app.innerHTML = `<div class="tajuk"><div class="w"><div class="duo" style="align-items:center"><div><h1>${L ? 'Sambung belajar' : 'Matematik boleh disentuh'}</h1>
+  app.innerHTML = `<div class="tajuk"><div class="w"><div class="duo" style="align-items:center"><div><span class="tag">TEROKA · CUBA · FAHAM</span><h1 style="margin-top:14px">${L ? 'Sambung belajar' : 'Matematik boleh disentuh'}</h1>
     <p style="margin:10px 0 16px;font-size:18px">${L ? `Kali terakhir: ${L.nama}, ${LANGKAH.find(x => x[0] === P.last.l)?.[1] || 'topik'}.` : 'Cuba dahulu, kemudian faham. Mula dengan satu tangga dan satu sudut.'}</p>
     <div class="baris"><button class="utama" data-p="${L ? P.last.m + '-' + P.last.l : 'trig-simulasi'}">${L ? 'Sambung' : 'Cuba simulasi tangga'}</button><button data-p="${L ? P.last.m : 'trig-asas'}">${L ? 'Lihat semua langkah' : 'Mula dari asas'}</button></div></div>
-    <div class="kad" style="padding:10px"><svg class="raj" id="hero" viewBox="0 0 400 320" role="img"></svg><label class="kecil" style="display:block;padding:0 8px">Gerakkan sudut<input type="range" id="hero-sudut" min="20" max="78" value="52"></label></div></div></div></div>
+    <div class="kad hero-rajah" style="padding:10px"><div class="baris" style="padding:8px"><span class="tag">Makmal tangga</span><button id="hero-mod" aria-pressed="false">Lihat 3D</button></div><svg class="raj" id="hero" viewBox="0 0 400 320" role="img"></svg><label class="kecil" style="display:block;padding:0 8px">Gerakkan sudut<input type="range" id="hero-sudut" min="20" max="78" value="52"></label></div></div></div></div>
   <div class="w">${u.length ? `<section class="kad" style="background:var(--bantu)"><h2>Jom ulang</h2><div class="baris" style="margin-top:12px">${u.map(([k, v]) => `<button data-u="${k}">${KESILAPAN[k][0]} (${v} kali)</button>`).join('')}</div></section>` : ''}
-    <section id="topik"><h2 style="margin-bottom:14px">Pilih topik</h2>
-    <div class="grid">${TOPIK.map(t => { const M = MOD[t.id]; return `<article class="kad kt" style="--tl:${t.w};background:${t.l}"><div class="baris"><h3 style="margin-right:auto">${t.n}</h3>${t.b.map(b => `<span class="tag">${b}</span>`).join('')}</div><span class="kecil" lang="en">${t.en}</span><p>${t.d}</p>${M ? `<div class="kecil">${Object.keys(M.skills).filter(k => status(k)[0] === 'Boleh jawab sendiri').length} daripada ${Object.keys(M.skills).length} kemahiran sudah dikuasai</div><button class="utama" data-p="${t.id}" style="margin-top:auto">Buka modul baharu</button><a class="kecil" href="${t.u}">Buka modul asal</a>` : `<a class="btn" href="${t.u}">Buka modul</a>`}</article>`; }).join('')}</div></section>
+    <section class="laluan"><span class="tag">BELAJAR IKUT RENTAK ANDA</span><h2 style="margin-top:12px">Satu langkah, satu kefahaman</h2><p>Pilih asas jika masih keliru. Cuba simulasi, lihat contoh, kemudian jawab sendiri.</p><div class="baris">${["Situasi", "Simulasi", "Nota visual", "Contoh", "Latihan", "Game", "Semak faham"].map((n,i)=>`<span class="tag">${i+1}. ${n}</span>`).join("")}</div></section><section id="topik"><h2 style="margin-bottom:8px">Pilih topik</h2><p class="kecil">Empat modul berpandu tersedia. Topik lain membuka modul asal.</p>
+    <div class="grid">${TOPIK.map(t => { const M = MOD[t.id]; return `<article class="kad kt" style="--warna:${t.w};--tl:${t.w};background:${t.l}">${ilustrasiTopik(t, TOPIK.indexOf(t))}<div class="baris"><h3 style="margin-right:auto">${t.n}</h3>${t.b.map(b => `<span class="tag">${b}</span>`).join('')}</div><span class="kecil" lang="en">${t.en}</span><p>${t.d}</p>${M ? `<div class="kecil">${Object.keys(M.skills).filter(k => status(k)[0] === 'Boleh jawab sendiri').length} daripada ${Object.keys(M.skills).length} kemahiran sudah dikuasai</div><button class="utama" data-p="${t.id}" style="margin-top:auto">Belajar berpandu</button><a class="kecil" href="${t.u}">Buka modul asal</a>` : `<span class="kecil">Pengalaman modul asal</span><a class="btn" href="${t.u}">Buka modul asal</a>`}</article>`; }).join('')}</div></section>
     <section><h2>Akan datang</h2><div class="baris" style="margin-top:12px">${AKAN.map(a => `<span class="tag" style="font-size:16px;padding:8px 16px">${a}</span>`).join('')}</div></section>
     <section class="baris"><button data-p="progres">Progress saya</button><button data-p="pensyarah">Paparan pensyarah</button></section><p class="kecil">Dibangunkan oleh Pn. Farah Ardina, Institut Kemahiran MARA Lumut</p></div>`;
-  const hs = $('#hero-sudut'), d = () => lukisTangga($('#hero'), 5, +hs.value, { nilai: true }); hs.oninput = d; d();
+  let d3 = false; const hs = $('#hero-sudut'), d = () => lukisTangga($('#hero'), 5, +hs.value, { nilai: true, d3, yaw: 35 }); hs.oninput = d; $('#hero-mod').onclick = e => { d3 = !d3; e.target.setAttribute('aria-pressed', d3); e.target.textContent = d3 ? 'Lihat 2D' : 'Lihat 3D'; d(); }; d();
   $$('[data-u]', app).forEach(b => b.onclick = () => ulang(b.dataset.u));
 }
 
@@ -85,11 +89,17 @@ function semakFaham(M, e, siap) {
 
 /* ---------- Progress ---------- */
 const eksport = () => btoa(unescape(encodeURIComponent(JSON.stringify({ ...P, eksport: new Date().toISOString() }))));
-function bacaProgres(t) { t = String(t).trim(); let o; try { o = JSON.parse(t); } catch (e) { try { o = JSON.parse(decodeURIComponent(escape(atob(t)))); } catch (e) { return null; } } if (!o || o.v !== 1 || typeof o.skills !== 'object' || typeof o.mist !== 'object' || !Array.isArray(o.log)) return null;
-  const b = { ...kosong(), nama: String(o.nama || '').slice(0, 30), kelas: String(o.kelas || '').slice(0, 30), en: !!o.en, eksport: String(o.eksport || '') }, no = x => Math.max(0, Math.min(1e5, Math.floor(+x) || 0));
-  for (const m of Object.values(MOD)) for (const k in m.skills) if (o.skills[k]) b.skills[k] = Object.fromEntries(['baca', 'cuba', 'betul', 'solo', 'bantu', 'salah'].map(f => [f, no(o.skills[k][f])]));
+function bacaProgres(t) { t = String(t).trim(); let o; try { o = JSON.parse(t); } catch (e) { try { o = JSON.parse(decodeURIComponent(escape(atob(t)))); } catch (e) { return null; } } const rekodSah = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  if (!rekodSah(o) || o.v !== 1 || !rekodSah(o.skills) || !rekodSah(o.mist) || !Array.isArray(o.log)) return null;
+  const b = { ...kosong(), nama: String(o.nama || '').slice(0, 30), kelas: String(o.kelas || '').slice(0, 30), en: !!o.en, eksport: String(o.eksport || '') }, no = x => typeof x === 'number' && Number.isFinite(x) ? Math.max(0, Math.min(1e5, Math.floor(x))) : 0;
+  for (const m of Object.values(MOD)) for (const k in m.skills) if (rekodSah(o.skills[k])) b.skills[k] = Object.fromEntries(['baca', 'cuba', 'betul', 'solo', 'bantu', 'salah'].map(f => [f, no(o.skills[k][f])]));
   for (const k in KESILAPAN) if (o.mist[k]) b.mist[k] = no(o.mist[k]);
-  b.log = o.log.slice(-400).filter(x => x && typeof x === 'object').map(x => ({ w: String(x.w).slice(0, 30), s: String(x.s).slice(0, 30), ok: x.ok ? 1 : 0, b: x.b ? 1 : 0, k: Array.isArray(x.k) ? x.k.filter(t => KESILAPAN[t]) : [] }));
+  b.log = o.log.slice(-400).filter(x => x && typeof x === 'object').map(x => ({ w: String(x.w).slice(0, 30), s: String(x.s).slice(0, 30), ok: x.ok ? 1 : 0, b: x.b ? 1 : 0, k: Array.isArray(x.k) ? x.k.filter(t => Object.hasOwn(KESILAPAN, t)) : [] }));
+  for (const [k, s] of Object.entries(b.skills)) {
+    s.betul = Math.min(s.betul, s.cuba); s.bantu = Math.min(s.bantu, s.cuba);
+    let berturut = 0; for (const x of b.log.filter(x => x.s === k).reverse()) { if (!x.ok || x.b || x.k.length) break; berturut++; }
+    s.solo = Math.min(s.solo, s.betul, berturut);
+  }
   for (const m in MOD) { b.lawat[m] = {}; LANGKAH.forEach(([l]) => { if (o.lawat?.[m]?.[l]) b.lawat[m][l] = 1; }); if (o.rekod?.[m]) b.rekod[m] = no(o.rekod[m]); }
   if (o.last && MOD[o.last.m] && LANGKAH.some(x => x[0] === o.last.l)) b.last = { m: o.last.m, l: o.last.l };
   return b; }
@@ -131,7 +141,8 @@ const baris = p => { const s = Object.values(p.skills), j = f => s.reduce((a, x)
 document.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) pergi(b.dataset.p); });
 $('#ngal').onclick = () => pergi('utama'); $('#ntop').onclick = () => { if (S.m) pergi(S.m.id); else if (S.l === 'utama') $('#topik').scrollIntoView(); else pergi('utama'); };
 const alih = d => { const i = LANGKAH.findIndex(x => x[0] === S.l) + d; pergi(i < 0 ? S.m.id : S.m.id + '-' + LANGKAH[i][0]); }; $('#nseb').onclick = () => alih(-1); $('#nsel').onclick = () => alih(1);
-$('#nban').onclick = () => { const k = $('#kamus'); if (!k.hidden) return k.hidden = true; const g = S.m?.id === 'stat' ? ['min', 'median', 'mod', 'varians', 'sp'] : S.m ? ['hipotenus', 'bertentangan', 'bersebelahan', 'nisbah'] : [];
+$('#nban').onclick = () => { const k = $('#kamus'); if (!k.hidden) return k.hidden = true; const g = S.m?.id === 'stat' ? ['min', 'median', 'mod', 'varians', 'sp'] : S.m?.id === 'trig' ? ['hipotenus', 'bertentangan', 'bersebelahan', 'nisbah'] : [];
   k.innerHTML = `<b class="fr">Bantuan</b><p style="margin-top:6px">${S.m ? 'Tekan istilah untuk maksudnya:' : 'Buka satu modul, kemudian ikut langkah dari kiri ke kanan. Jika susah, pilih “Mula dari asas”.'}</p>${g.length ? `<div class="baris" style="gap:14px">${g.map(x => T(x)).join('')}</div><p style="margin:10px 0 0">Taip 1/2 untuk ⟦[1|2]⟧, atau √3/2 untuk ⟦[√{3}|2]⟧. Perpuluhan dan unit juga diterima, seperti 8.66 m.</p>` : ''}<button>Tutup</button>`; k.hidden = false; $('button:not(.term)', k).onclick = () => k.hidden = true; };
 $('#istilah').onclick = () => { P.en = !P.en; simpan(); papar(); };
+P = bacaProgres(JSON.stringify(P)) || kosong();
 addEventListener('hashchange', papar); papar();

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Galeri Matematik Interaktif</title>
+<meta name="claude:search" content="Galeri modul matematik interaktif dalam Bahasa Malaysia untuk pelajar diploma TVET. Pelajar meramal dalam simulasi tangga dan plot data, menaip jawapan langkah demi langkah, bermain game trigonometri dan statistik, dan melihat kesilapan yang dikesan. Ada simpan progress dan paparan pensyarah.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Noto Sans Math (SIL Open Font License 1.1), subset. Dibenam supaya persamaan kemas tanpa internet */
+@font-face{font-family:'Math FA';src:url(data:font/woff2;base64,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) format('woff2')}
+/* GAYA BERSAMA: ubah di sini, semua modul ikut berubah */
+:root{color-scheme:light;--ink:#24123F;--ink2:#5B4B73;--bg:#FFF6EA;--kad:#fff;--garis:#24123F;
+--kuning:#FFC93C;--hip:#6A3FC8;--ten:#D4343F;--seb:#0B7F75;--ok:#13684A;--okbg:#DDF7EC;--salah:#9A3412;--salahbg:#FFE9DC;--bantu:#FFF3C9;--t:#FFC93C;--tl:#FFF0CC}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+h1,h2,h3,button,.btn,.fr{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(23px,4vw,30px)}h3{font-size:20px}
+p{margin:0 0 .7em}h1+p,h2+p,h3+p{margin-top:.45em}a{color:inherit}
+.w{max-width:1080px;margin:auto;padding:0 max(16px,3vw)}
+.sempit{max-width:760px;margin-inline:auto}
+button,.btn{font-size:17px;font-weight:600;min-height:46px;padding:10px 18px;border:2.5px solid var(--garis);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover:not(:disabled),.btn:hover{background:var(--tl)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.utama{background:var(--ink);color:#fff}.utama:hover:not(:disabled){background:#45286f}
+:focus-visible{outline:3px solid #2F6FED;outline-offset:3px}
+input,select,textarea{font:600 18px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--garis);border-radius:12px;padding:9px 12px;min-height:46px;max-width:100%}
+.kad{background:var(--kad);border:2.5px solid var(--garis);border-radius:20px;padding:clamp(16px,3vw,26px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{font-size:14px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--tl);white-space:nowrap}
+.kecil{font-size:15px;color:var(--ink2)}
+.f{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700}
+.hip{color:var(--hip);font-weight:800}.ten{color:var(--ten);font-weight:800}.seb{color:var(--seb);font-weight:800}
+header.atas{background:#fff;border-bottom:2.5px solid var(--garis);position:sticky;top:0;z-index:20}
+header.atas .w{display:flex;align-items:center;gap:12px;min-height:62px}
+header.atas b{font-family:Fredoka,Nunito,sans-serif;font-size:18px;line-height:1.1}
+.logo{background:var(--kuning);border:2.5px solid var(--garis);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;font:700 17px Fredoka,Nunito,sans-serif;flex:none}
+header.atas button{margin-left:auto;flex:none;min-height:44px;padding:6px 12px;font-size:15px}
+nav.bawah{position:fixed;inset:auto 0 0;background:#fff;border-top:2.5px solid var(--garis);z-index:30;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bawah .w{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-block:7px;max-width:760px}
+nav.bawah button{border:0;border-radius:12px;font-size:13px;min-height:56px;padding:4px;flex-direction:column;gap:3px;background:none}
+nav.bawah svg{width:22px;height:22px}
+.langkah{display:flex;gap:8px;overflow-x:auto;padding:14px 4px;scrollbar-width:thin}
+.langkah button{flex:none;font-size:15px;min-height:44px;padding:6px 14px;border-radius:99px}
+.langkah [aria-current]{background:var(--t);box-shadow:3px 3px 0 var(--garis)}
+.langkah .sudah::after{content:"✓";color:var(--ok);font-weight:800}
+.tajuk{background:var(--t);border-bottom:2.5px solid var(--garis);padding:20px 0}
+.pilih{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.pilih button{justify-content:flex-start;text-align:left}
+.pilih .betul,.betul{background:var(--okbg)!important;border-color:var(--ok);opacity:1!important}
+.pilih .silap,.silap{background:var(--salahbg)!important;border-color:var(--salah);opacity:1!important}
+.fb{border-radius:14px;padding:12px 16px;margin-top:12px;font-weight:700}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--salahbg);color:var(--salah)}
+.hint{background:var(--bantu);border-radius:14px;padding:12px 16px;margin-top:10px}
+.lk{border-top:2px dashed #cfc4de;padding-top:16px;margin-top:16px}
+.lk:first-child{border:0;margin:0;padding:0}
+.lk.siap{opacity:.95}.isi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:19px}
+.isi input{width:140px}
+.duo{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.duo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.duo>.lekat{position:sticky;top:80px}}
+svg.raj{width:100%;height:auto;display:block;touch-action:pan-y}
+svg.raj text{font:700 15px Nunito,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.jk{margin:0;padding-left:1.4em}.jk li{margin:.35em 0}
+.data{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.data span,.data button{min-width:48px;min-height:46px;padding:6px 10px;border:2.5px solid var(--garis);border-radius:12px;background:#fff;display:grid;place-items:center;font:700 19px Fredoka,Nunito,sans-serif}
+.komik{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.komik figure{margin:0;border:2.5px solid var(--garis);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.komik p{margin:0;padding:12px 14px;font-weight:700;border-bottom:2.5px solid var(--garis);flex:1;font-size:16px;line-height:1.4}
+.komik svg{display:block;width:100%}
+.term{all:unset;cursor:pointer;border-bottom:2.5px dotted currentColor;font-weight:800}
+.term:focus-visible{outline:3px solid #2F6FED}
+.term i{font-weight:600;font-style:normal;color:var(--ink2)}
+#kamus{position:fixed;inset:auto 12px 92px;max-width:560px;margin:auto;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;z-index:40}
+#kamus button{min-height:40px;margin-top:6px;font-size:15px}
+.bar{height:14px;border-radius:99px;background:#eee4f4;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px;border-bottom:1.5px solid #dcd2e6;font-size:15px}
+.scroll{overflow-x:auto}
+.kt{display:flex;flex-direction:column;gap:10px;background:var(--tl);padding:18px}
+.kt .btn{margin-top:auto}
+input[type=range]{width:100%;padding:0;border:0;accent-color:var(--ink);min-height:44px;background:none}
+math{font-family:'Math FA','STIX Two Math','Cambria Math',math;font-size:1.06em;font-weight:400}
+mtext{font-family:Nunito,system-ui,sans-serif}mtext[class]{font-weight:800}msup>:nth-child(2){font-size:.74em}mfrac{padding:0 .12em}
+.jk li{line-height:1.7;padding-block:.22em}.pilih.luas{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+svg.raj .pu{font-style:italic;font-family:Georgia,'Times New Roman',serif;font-size:19px}.pv{min-height:0;margin-top:8px;color:var(--ink2);font-weight:700}.isi math{flex:none}
+section{margin:26px 0}
+.pilihan-latihan{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}.pilihan-latihan label{font-size:14px;font-weight:800}.pilihan-latihan select{width:100%;display:block;font-size:16px;background:var(--tl)}
+[hidden]{display:none!important}
+@media(max-width:480px){#subjudul span{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Galeri berwarna dengan ruang bacaan yang tenang. */
+:root{--bg:#FAF8FF}
+.tajuk{background:linear-gradient(125deg,#F1E9FF 0%,#FFF6E7 55%,#E1F7F3 100%);padding:38px 0;border-bottom-color:#DFD5EA}
+.hero-rajah{background:#ffffffdc;box-shadow:8px 8px 0 #D9CFF0}
+#hero-mod{margin-left:auto;font-size:14px;min-height:40px}
+.topik-seni{width:100%;height:104px;display:block}
+.kt{border-color:#413158;box-shadow:4px 5px 0 #24123F15;transition:transform .18s,box-shadow .18s}
+.kt:hover{transform:translateY(-3px);box-shadow:5px 8px 0 #24123F20}
+.kt .tag{font-size:12px;background:#FFFFFFA8;white-space:normal}
+.kt .baris{gap:7px}
+.laluan{background:#fff;border:1.5px solid #DFD5EA;border-radius:20px;padding:24px}
+.laluan .baris .tag:nth-child(3n+1){background:#EFE8FF}
+.laluan .baris .tag:nth-child(3n+2){background:#DDF6F2}
+.laluan .baris .tag:nth-child(3n){background:#FFE6E1}
+@media(max-width:480px){.tajuk{padding:24px 0}.kt .baris h3{flex-basis:100%}.tag{white-space:normal}header.atas .w{gap:8px}header.atas button{font-size:12px;padding:6px 8px}.logo{width:34px;height:34px}.hero-rajah{box-shadow:4px 4px 0 #D9CFF0}}
+
+</style></head><body>
+<header class="atas"><div class="w"><span class="logo" aria-hidden="true">FA</span><div><b>Galeri Matematik</b><div class="kecil" id="subjudul" style="font-size:14px"></div></div><button id="istilah" aria-pressed="false">English terms</button></div></header>
+<main id="app"></main><div id="kamus" role="status" hidden></div>
+<nav class="bawah" aria-label="Navigasi utama"><div class="w">
+<button id="ngal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Galeri</button>
+<button id="ntop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg>Topik</button>
+<button id="nseb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Sebelum</button>
+<button id="nsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>Seterusnya</button>
+<button id="nban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7M12 17h.1"/></svg>Bantuan</button></div></nav>
+<script>
+'use strict';
+/* PERSAMAAN: tulis persamaan di antara ⟦ dan ⟧ dalam mana-mana teks, enjin akan paparkan notasi sebenar.
+   [a|b] pecahan   √{a} punca   ^{a} atau ² kuasa   ~m unit   @ten @hip @seb nama sisi berwarna   ‖ tempat baris boleh dipotong */
+const SISI = { hip: 'hipotenus', ten: 'bertentangan', seb: 'bersebelahan' };
+const adaMathML = (() => { const d = document.createElement('div'); d.innerHTML = '<math><mspace width="20px" height="23px"></mspace></math>'; d.style.cssText = 'position:absolute;visibility:hidden'; document.body.append(d); const h = d.firstChild.firstChild.getBoundingClientRect().height; d.remove(); return Math.abs(h - 23) < 1; })();
+function math(src) {
+  if (!adaMathML) return src.replace(/@(\w+)/g, (_, k) => SISI[k]).replace(/\[([^|\]]*)\|([^\]]*)\]/g, '($1)/($2)').replace(/\^\{-1\}/g, '⁻¹').replace(/[{}‖]/g, '').replace(/~/g, ' ');
+  return src.split('‖').map((bah, ke) => {
+    let i = 0; const s = bah.trim().replace(/-/g, '−');
+    const jujukan = henti => {
+      const o = []; let fungsi = false;
+      const tolak = x => { if (fungsi) { o.push('<mspace width="0.17em"></mspace>'); fungsi = false; } o.push(x); };
+      while (i < s.length && !henti.includes(s[i])) {
+        const r = s.slice(i); let k;
+        if (s[i] === ' ') i++;
+        else if (s[i] === '[') { i++; const a = jujukan('|'); i++; const b = jujukan(']'); i++; tolak(`<mfrac>${a}${b}</mfrac>`); }
+        else if (r.startsWith('√{')) { i += 2; const a = jujukan('}'); i++; tolak(`<msqrt>${a}</msqrt>`); }
+        else if (s[i] === '{') { i++; const a = jujukan('}'); i++; tolak(a); }
+        else if (s[i] === '(') { i++; const a = jujukan(')'); i++; const f = fungsi; fungsi = false; o.push(`<mrow><mo lspace="0" rspace="0">(</mo>${a}<mo lspace="0" rspace="0">)</mo></mrow>`); }
+        else if (s[i] === '²' || s[i] === '^') { let p = '<mn>2</mn>'; if (s[i] === '^') { i += 2; p = jujukan('}'); } i++; o.push(`<msup>${o.pop()}${p}</msup>`); }
+        else if (s[i] === '~') { k = /^~([a-zA-Z]+)/.exec(r); i += k[0].length; o.push(`<mspace width="0.2em"></mspace><mtext>${k[1]}</mtext>`); }
+        else if ((k = /^@(hip|ten|seb)/.exec(r))) { i += 4; tolak(`<mtext class="${k[1]}">${SISI[k[1]]}</mtext>`); }
+        else if ((k = /^\d+(\.\d+)?°?/.exec(r))) { i += k[0].length; tolak(`<mn>${k[0]}</mn>`); }
+        else if ((k = /^(sin|kos|tan)(?![a-z])/.exec(r))) { i += 3; tolak(`<mi>${k[1]}</mi>`); fungsi = true; }
+        else if (r.startsWith('x̄')) { i += 2; tolak('<mover accent="true"><mi>x</mi><mo stretchy="false">¯</mo></mover>'); }
+        else if ((k = /^[a-zA-Z]{2,}( [a-zA-Z]{2,})*/.exec(r))) { i += k[0].length; tolak(`<mtext>${k[0]}</mtext>`); }
+        else if (s[i] === 'Σ') { i++; tolak('<mo largeop="false" rspace="0.1em">∑</mo>'); }
+        else if (/[a-zA-Zθσ□?]/.test(s[i])) tolak(`<mi>${s[i++]}</mi>`);
+        else { const op = s[i++]; o.push(`<mo${o.length ? '' : ke ? ' form="infix"' : ' form="prefix" lspace="0" rspace="0"'}>${op}</mo>`); }
+      }
+      return `<mrow>${o.join('')}</mrow>`;
+    };
+    return `<math displaystyle="true">${jujukan('')}</math>`;
+  }).join(' ');
+}
+const tukar = n => { // cari ⟦...⟧ dalam teks dan gantikan
+  const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), a = []; let t; while ((t = w.nextNode())) if (t.data.includes('⟦')) a.push(t);
+  a.forEach(t => { const e = document.createElement('template'); e.innerHTML = esc(t.data).replace(/⟦(.*?)⟧([.,;:?!)]*)/g, (_, x, tanda) => { const m = math(x), k = m.lastIndexOf('<math'); return tanda ? m.slice(0, Math.max(k, 0)) + `<span style="white-space:nowrap">${m.slice(Math.max(k, 0))}${tanda}</span>` : m; }); t.replaceWith(e.content); });
+};
+new MutationObserver(r => r.forEach(x => x.addedNodes.forEach(n => { if (n.isConnected && n.textContent.includes('⟦')) tukar(n.nodeType === 3 ? n.parentNode : n); }))).observe(document.body, { childList: true, subtree: true });
+/* = jika tepat, ≈ jika dibundarkan */
+const sm = (v, d = 2) => `${Math.abs(v - bulat(v, d)) < 1e-9 ? '=' : '≈'} ${Math.abs(v - bulat(v, d)) < 1e-9 ? bulat(v, d) : tetap(v, d)}`;
+
+/* ENJIN BERSAMA: input jawapan, petunjuk, feedback, progress. Semua modul guna fail ini. */
+const SHEET_URL = ''; // Tampal URL Google Apps Script di sini untuk aktifkan butang "Hantar kepada pensyarah"
+const KUNCI = 'galeri-fa-v1';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), satu = a => a[rand(0, a.length - 1)];
+const kocok = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rand(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const bulat = (x, d = 2) => (Math.round((x + Number.EPSILON) * 10 ** d) / 10 ** d);
+const tetap = (x, d = 2) => bulat(x, d).toFixed(d);
+const RAD = Math.PI / 180;
+
+/* ---------- Kesilapan yang dikenal pasti ---------- */
+const KESILAPAN = {
+  alimbang: ['Operasi tidak seimbang', 'algebra', 'linear'],
+  albahagi: ['Belum bahagi dengan pekali', 'algebra', 'linear'],
+  indarab: ['Tersalah hukum darab indeks', 'indeks', 'darab'],
+  indnilai: ['Tertukar indeks dengan nilai kuasa', 'indeks', 'darab'],
+  nisbah: ['Tersalah pilih sin, kos atau tan', 'trig', 'nisbah'],
+  sisi: ['Tertukar nama sisi', 'trig', 'sisi'],
+  radian: ['Kalkulator dalam mod radian', 'trig', 'carisisi'],
+  songsang: ['Tertukar darab dan bahagi', 'trig', 'carisisi'],
+  invers: ['Lupa guna sin⁻¹, kos⁻¹ atau tan⁻¹', 'trig', 'carisudut'],
+  pelengkap: ['Mencari sudut yang satu lagi', 'trig', 'carisudut'],
+  jumlah: ['Jumlah data tertinggal satu nilai', 'stat', 'min'],
+  bilangan: ['Tersalah kira bilangan data', 'stat', 'min'],
+  imbang: ['Titik imbangan min tersasar', 'stat', 'min'],
+  mintengah: ['Tertukar min dan median', 'stat', 'median'],
+  susun: ['Median dicari sebelum data disusun', 'stat', 'median'],
+  genap: ['Median data genap: lupa purata dua nilai tengah', 'stat', 'median'],
+  punca: ['Berhenti pada varians, lupa punca kuasa dua', 'stat', 'sp'],
+  bahagiN: ['Varians: lupa bahagi dengan N', 'stat', 'sp'],
+  n1: ['Varians: bahagi dengan N − 1, bukan N', 'stat', 'sp'],
+  bundar: ['Pembundaran', null, null],
+  tanda: ['Tanda positif atau negatif', null, null],
+  langkah: ['Susunan langkah', null, null],
+  lain: ['Kiraan lain', null, null]
+};
+
+/* ---------- Simpanan progress ---------- */
+const kosong = () => ({ v: 1, nama: '', kelas: '', en: false, skills: {}, mist: {}, log: [], last: null, lawat: {}, rekod: {} });
+let P = kosong();
+try { const s = JSON.parse(localStorage.getItem(KUNCI)); if (s && s.v === 1) P = { ...P, ...s }; } catch (e) {}
+const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(P)); } catch (e) {} };
+const skil = id => P.skills[id] ||= { baca: 0, cuba: 0, betul: 0, solo: 0, bantu: 0, salah: 0 };
+function catat(id, { solo, bantu, tags = [] }) {
+  const s = skil(id); s.cuba++;
+  if (bantu) s.bantu++;
+  if (solo) { s.betul++; s.solo++; s.salah = Math.max(0, s.salah - 1); for (const t in KESILAPAN) if (KESILAPAN[t][1] && P.mist[t] && kunciUlang(t) === id) P.mist[t]--; }
+  else { s.solo = 0; if (tags.length) s.salah++; }
+  [...new Set(tags)].forEach(t => P.mist[t] = (P.mist[t] || 0) + 1);
+  P.log.push({ w: new Date().toISOString(), s: id, ok: solo ? 1 : 0, b: bantu ? 1 : 0, k: [...new Set(tags)] });
+  if (P.log.length > 400) P.log = P.log.slice(-400);
+  simpan();
+}
+const kunciUlang = t => KESILAPAN[t][1] + '-' + KESILAPAN[t][2];
+/* Selesai tidak sama dengan menguasai */
+function status(id) {
+  const s = P.skills[id];
+  if (!s || (!s.baca && !s.cuba)) return ['Belum mula', '#EEE4F4'];
+  if (s.solo >= 2) return ['Boleh jawab sendiri', '#BFEFD9'];
+  if (s.salah >= 2) return ['Perlu ulang', '#FFD3B8'];
+  if (s.cuba) return ['Sudah cuba', '#FFE79A'];
+  return ['Sudah baca', '#D9E6FF'];
+}
+const lencana = id => { const [n, w] = status(id); return `<span class="tag" style="background:${w}">${n}</span>`; };
+const kesilapanUtama = (m = P.mist) => Object.entries(m).filter(([k, v]) => v > 0 && KESILAPAN[k]).sort((a, b) => b[1] - a[1]);
+
+/* ---------- Istilah BM + English ---------- */
+const ISTILAH = {
+  hipotenus: ['Hipotenus', 'hypotenuse', 'Sisi paling panjang. Ia sentiasa bertentangan dengan sudut 90°.'],
+  bertentangan: ['Bertentangan', 'opposite', 'Sisi di hadapan sudut θ. Ia tidak menyentuh θ.'],
+  bersebelahan: ['Bersebelahan', 'adjacent', 'Sisi di tepi sudut θ, selain hipotenus.'],
+  alimbang: ['Operasi tidak seimbang', 'algebra', 'linear'],
+  albahagi: ['Belum bahagi dengan pekali', 'algebra', 'linear'],
+  indarab: ['Tersalah hukum darab indeks', 'indeks', 'darab'],
+  indnilai: ['Tertukar indeks dengan nilai kuasa', 'indeks', 'darab'],
+  nisbah: ['Nisbah trigonometri', 'trigonometric ratio', 'Hasil bahagi dua sisi segi tiga bersudut tegak.'],
+  min: ['Min', 'mean', 'Jumlah semua data dibahagi dengan bilangan data.'],
+  median: ['Median', 'median', 'Nilai di tengah selepas data disusun.'],
+  mod: ['Mod', 'mode', 'Nilai yang paling kerap muncul.'],
+  varians: ['Varians', 'variance', 'Purata bagi kuasa dua beza setiap data dengan min.'],
+  sp: ['Sisihan piawai', 'standard deviation', 'Punca kuasa dua varians. Ia menunjukkan sejauh mana data berselerak dari min.']
+};
+const T = (k, teks) => `<button class="term" data-term="${k}">${teks || ISTILAH[k][0]}${P.en ? ` <i>[${ISTILAH[k][1]}]</i>` : ''}</button>`;
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-term]'); if (!t) return;
+  const [bm, en, h] = ISTILAH[t.dataset.term], k = $('#kamus');
+  k.innerHTML = `<b class="fr">${bm} [${en}]</b><br>${h}<br><button>Tutup</button>`; k.hidden = false;
+  $('button', k).onclick = () => { k.hidden = true; t.focus?.(); };
+});
+
+/* ---------- Baca jawapan: 1/2, 0.5, 0,5, √3/2, 8.66 m, 30° ---------- */
+function bacaNombor(teks) {
+  let s = String(teks).trim().toLowerCase().replace(/−|–/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '');
+  s = s.replace(/^[a-zθσ²̄]+=/, '');
+  let unit = ''; const u = s.match(/(°|cm|mm|m|min|minit|kg|v|j|jam|darjah)$/);
+  if (u && !/sqrt$/.test(s)) { unit = u[1]; s = s.slice(0, -unit.length); }
+  s = s.replace(/√/g, 'sqrt').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)(sqrt|\()/g, '$1*$2');
+  // setiap bahagian memulangkan nilai (v) dan notasi (t) untuk pratonton
+  let i = 0; const lihat = () => s[i], buang = x => x.k ? x.t.slice(1, -1) : x.t;
+  const E = () => { let a = M(); while (lihat() === '+' || lihat() === '-') { const o = s[i++], b = M(); a = { v: o === '+' ? a.v + b.v : a.v - b.v, t: `${a.t} ${o} ${b.t}` }; } return a; };
+  const M = () => { let a = U(); while (lihat() === '*' || lihat() === '/') { const o = s[i++], b = U(); a = o === '*' ? { v: a.v * b.v, t: `${a.t} × ${b.t}` } : { v: a.v / b.v, t: `[${buang(a)}|${buang(b)}]` }; } return a; };
+  const U = () => { if (lihat() !== '-') return K(); i++; const a = U(); return { v: -a.v, t: '-' + a.t }; };
+  const K = () => { const a = A(); if (lihat() !== '^') return a; i++; const b = U(); return { v: a.v ** b.v, t: `${a.t}^{${buang(b)}}` }; };
+  const A = () => {
+    if (s.startsWith('sqrt', i)) { i += 4; const a = A(); return { v: Math.sqrt(a.v), t: `√{${buang(a)}}` }; }
+    if (lihat() === '(') { i++; const a = E(); if (s[i++] !== ')') throw 0; return { v: a.v, t: `(${a.t})`, k: 1 }; }
+    const m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return { v: +m[0], t: String(+m[0]) };
+  };
+  try { const a = E(); if (i < s.length || !isFinite(a.v)) return null; return { v: a.v, t: a.t, unit }; } catch (e) { return null; }
+}
+/* Semak satu kotak. traps = jawapan yang terhasil daripada kesilapan lazim */
+function semak(L, teks) {
+  const b = bacaNombor(teks);
+  if (!b) return { ok: false, tak: true, msg: 'Taip nombor sahaja. Contoh: 8.66 atau 1/2.' };
+  const dp = L.dp ?? 2, had = 0.5 * 10 ** -dp + 1e-9 + (L.longgar || 0), d = Math.abs(b.v - L.ans);
+  const unitSah = { m: ['m'], '°': ['°', 'darjah'], minit: ['min', 'minit'], V: ['v'], kg: ['kg'] }[L.unit];
+  if (b.unit && (!unitSah || !unitSah.includes(b.unit)) && d <= had) return { ok: false, tag: 'lain', msg: L.unit ? `Nilai betul. Semak unit: jawapan dalam ${L.unit}.` : 'Nilai betul, tetapi tiada unit untuk langkah ini.' };
+  if (d <= had) return { ok: true };
+  const jerat = (L.traps || []).filter(t => Math.abs(t.v - L.ans) > had * 2 && Math.abs(b.v - t.v) <= Math.max(had, 0.006)).sort((x, y) => Math.abs(b.v - x.v) - Math.abs(b.v - y.v))[0];
+  if (jerat) return { ok: false, tag: jerat.tag, msg: jerat.msg };
+  if (Math.abs(b.v + L.ans) <= had) return { ok: false, tag: 'tanda', msg: 'Nilai betul, tetapi tandanya terbalik. Semak positif atau negatif.' };
+  if (d <= Math.max(had * 12, Math.abs(L.ans) * 0.012)) return { ok: false, tag: 'bundar', msg: `Hampir tepat! Bundarkan pada langkah terakhir sahaja, kepada ${dp} tempat perpuluhan.` };
+  return { ok: false, tag: 'lain', msg: L.umum || 'Belum tepat. Semak semula nilai yang digantikan, kemudian kira sekali lagi.' };
+}
+
+/* ---------- Soalan langkah demi langkah ---------- */
+/* aras: 1 ikut contoh, 2 lengkapkan langkah, 3 cuba sendiri, 4 aplikasi, 5 semak faham (sekali cuba, tanpa petunjuk) */
+function pasangSoalan(el, S, aras, siap) {
+  const uji = aras === 5, akhirSahaja = aras >= 3;
+  let langkah = akhirSahaja ? S.steps.filter(x => x.akhir) : S.steps;
+  let i = 0, hint = 0, tags = [], selesai = false;
+  el.innerHTML = `<div class="duo"><div class="lekat"><div class="kad">${S.q}${S.fig || ''}</div>
+    ${aras === 1 && S.contoh ? `<details class="hint" open><summary><b>Contoh serupa untuk diikut</b></summary>${S.contoh}</details>` : ''}</div>
+    <div class="kad"><div class="ls"></div><div class="hs" aria-live="polite"></div>
+    <div class="baris" style="margin-top:16px">${uji ? '' : '<button class="bh">Petunjuk 1/4</button>'}<button class="nx" hidden>Soalan baharu</button></div></div></div>`;
+  const ls = $('.ls', el), hs = $('.hs', el), bh = $('.bh', el), nx = $('.nx', el);
+  const tamat = betul => {
+    if (selesai) return; selesai = true;
+    const solo = betul && !tags.length && !hint && aras >= 3;
+    catat(S.skill, { solo, bantu: hint > 0, tags });
+    if (bh) bh.hidden = true;
+    const d = document.createElement('div'); d.className = 'hint';
+    d.innerHTML = `<b>Jalan kerja penuh</b><ol class="jk">${S.work.map(x => `<li>${x}</li>`).join('')}</ol>`;
+    if (hint < 4) hs.append(d);
+    nx.hidden = false; nx.className = 'nx utama'; if (uji) nx.textContent = 'Seterusnya';
+    nx.onclick = () => siap(solo, tags);
+  };
+  const papar = () => {
+    const L = langkah[i], d = document.createElement('div'); d.className = 'lk';
+    d.innerHTML = `<p><b>${langkah.length > 1 ? `Langkah ${i + 1} daripada ${langkah.length}: ` : ''}${L.label}</b></p>` + (L.opts
+      ? `<div class="pilih ${L.opts.some(o => o.t.includes('⟦')) ? 'luas' : ''}">${L.opts.map((o, k) => `<button data-k="${k}">${o.t}</button>`).join('')}</div>`
+      : `<form class="isi">${L.pre ? `⟦${L.pre}⟧` : ''}<input inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(L.label.replace(/<[^>]+>|[⟦⟧{}~]/g, '').replace(/@(\w+)/g, (_, k) => SISI[k]))}" id="j-${S.skill}-${i}">${L.unit ? `<span>${L.unit}</span>` : ''}<button class="utama">Semak</button></form><div class="pv" aria-hidden="true"></div>`) + '<div class="fbx" aria-live="polite"></div>';
+    ls.append(d);
+    const fb = $('.fbx', d), kata = (ok, m) => fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✓ ' : '✎ '}${m}</div>`;
+    const maju = m => { d.classList.add('siap'); $$('input,button:not(.term)', d).forEach(x => x.disabled = true); kata(true, m || L.okmsg || 'Betul!'); i++; i < langkah.length ? papar() : tamat(true); };
+    const gagal = (t, m) => { if (t) tags.push(t); kata(false, m); if (uji && t) { $$('input,button:not(.term)', d).forEach(x => x.disabled = true); tamat(false); } };
+    if (L.opts) $$('.pilih button', d).forEach(b => b.onclick = () => {
+      const o = L.opts[b.dataset.k]; if (o.ok) { b.classList.add('betul'); maju(o.msg); } else { b.classList.add('silap'); b.disabled = true; gagal(o.tag, o.msg); }
+    });
+    else {
+      const inp = $('input', d);
+      $('form', d).onsubmit = e => { e.preventDefault(); if (inp.disabled) return; const r = semak(L, inp.value); inp.className = r.ok ? 'betul' : r.tak ? '' : 'silap'; r.ok ? maju() : gagal(r.tak ? null : r.tag, r.msg); if (!r.ok) inp.select(); };
+      inp.oninput = () => { const b = bacaNombor(inp.value); $('.pv', d).innerHTML = b && /[|√^×]/.test(b.t) ? `Anda taip: ⟦${b.t}⟧` : ''; };
+      if (i > 0) inp.focus({ preventScroll: true });
+    }
+    if (aras === 2 && L.opts) { const b = $$('.pilih button', d)[L.opts.findIndex(o => o.ok)]; b.classList.add('betul'); maju('Langkah ini sudah diisi. Teruskan langkah seterusnya.'); }
+  };
+  if (bh) bh.onclick = () => {
+    const isi = [S.hints[0], `Langkah pertama: ${S.hints[1]}`, `Contoh serupa: ${S.contoh || S.hints[2]}`, `<b>Jalan kerja penuh</b><ol class="jk">${S.work.map(x => `<li>${x}</li>`).join('')}</ol>`][hint];
+    hint++; const d = document.createElement('div'); d.className = 'hint'; d.innerHTML = isi; hs.append(d);
+    if (hint < 4) bh.textContent = `Petunjuk ${hint + 1}/4`; else { bh.hidden = true; nx.hidden = false; nx.onclick = () => { if (!selesai) { selesai = true; catat(S.skill, { solo: false, bantu: true, tags }); } siap(false, tags); }; }
+  };
+  papar();
+}
+
+/* ---------- Jenis latihan lain ---------- */
+function rangka(el, S, isi) {
+  el.innerHTML = `<div class="kad sempit">${S.q}${isi}<div class="fbx" aria-live="polite"></div><div class="baris" style="margin-top:14px"><button class="nx utama" hidden>Soalan baharu</button></div></div>`;
+  return { kata: (ok, m) => $('.fbx', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✓ ' : '✎ '}${m}</div>`, tamat: (tags, siap) => { catat(S.skill, { solo: !tags.length, bantu: false, tags }); const n = $('.nx', el); n.hidden = false; n.onclick = () => siap(!tags.length, tags); } };
+}
+function pasangCari(el, S, siap) { // cari langkah yang salah
+  const r = rangka(el, S, `<div class="pilih" style="grid-template-columns:1fr">${S.baris.map((b, k) => `<button data-k="${k}">${k + 1}. ${b}</button>`).join('')}</div>`), tags = [];
+  $$('.pilih button', el).forEach(b => b.onclick = () => {
+    if (+b.dataset.k === S.salah) { b.classList.add('silap'); $$('.pilih button', el).forEach(x => x.disabled = true); r.kata(true, S.terang); r.tamat(tags, siap); }
+    else { tags.push('langkah'); b.disabled = true; r.kata(false, +b.dataset.k < S.salah ? 'Langkah ini betul. Lihat langkah selepasnya.' : 'Langkah ini terjejas kerana ada kesilapan lebih awal. Cari puncanya.'); }
+  });
+}
+function pasangSusun(el, S, siap) { // tekan langkah ikut urutan
+  const u = kocok(S.baris.map((t, k) => ({ t, k }))), r = rangka(el, S, `<div class="pilih" style="grid-template-columns:1fr">${u.map(x => `<button data-k="${x.k}">${x.t}</button>`).join('')}</div>`), tags = []; let n = 0;
+  $$('.pilih button', el).forEach(b => b.onclick = () => {
+    if (+b.dataset.k === n) { n++; b.disabled = true; b.classList.add('betul'); b.innerHTML = `<b>${n}.</b> ${b.innerHTML}`; if (n === S.baris.length) { r.kata(true, 'Betul! Itulah urutan yang lengkap.'); r.tamat(tags, siap); } else r.kata(true, 'Betul. Apa langkah seterusnya?'); }
+    else { tags.push('langkah'); r.kata(false, S.petua[n]); }
+  });
+}
+function pasangPadan(el, S, siap) { // padankan kiri dan kanan
+  const ki = kocok(S.pasang.map((p, k) => k)), ka = kocok(S.pasang.map((p, k) => k)), r = rangka(el, S, `<div style="display:grid;grid-template-columns:2fr 3fr;gap:10px"><div class="pilih a" style="grid-template-columns:1fr">${ki.map(k => `<button data-k="${k}">${S.pasang[k][0]}</button>`).join('')}</div><div class="pilih b" style="grid-template-columns:1fr">${ka.map(k => `<button data-k="${k}">${S.pasang[k][1]}</button>`).join('')}</div></div>`), tags = [];
+  let p = null, n = 0;
+  $$('.a button', el).forEach(b => b.onclick = () => { $$('.a button', el).forEach(x => x.style.background = ''); p = b; b.style.background = 'var(--t)'; });
+  $$('.b button', el).forEach(b => b.onclick = () => {
+    if (!p) return r.kata(false, 'Pilih satu kad di sebelah kiri dahulu.');
+    if (p.dataset.k === b.dataset.k) { [p, b].forEach(x => { x.style.background = ''; x.classList.add('betul'); x.disabled = true; }); p = null; if (++n === S.pasang.length) { r.kata(true, 'Semua padanan betul!'); r.tamat(tags, siap); } else r.kata(true, 'Padan!'); }
+    else { tags.push(S.tag); r.kata(false, S.pasang[p.dataset.k][2]); }
+  });
+}
+function pasangLabel(el, S, siap) { // tekan bahagian pada rajah
+  const r = rangka(el, S, S.fig), tags = [];
+  $$('[data-l]', el).forEach(b => { const f = () => { if (!$('.nx', el).hidden) return; const k = b.dataset.l; if (k === S.jawab) { b.classList.add('betul'); r.kata(true, S.okmsg); r.tamat(tags, siap); } else { tags.push(S.tag); r.kata(false, S.msg[k] || S.msg._); } }; b.onclick = f; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+}
+
+/* ---------- Pilihan ringkas satu soalan (asas, ramalan, penerangan) ---------- */
+function pasangPilih(el, q, opts, selepas) {
+  el.innerHTML = `<p><b>${q}</b></p><div class="pilih">${opts.map((o, k) => `<button data-k="${k}">${o.t}</button>`).join('')}</div><div class="fbx" aria-live="polite"></div>`;
+  $$('.pilih button', el).forEach(b => b.onclick = () => {
+    const o = opts[b.dataset.k], ok = o.ok !== false; b.classList.add(o.ok === undefined ? 'pilihan' : ok ? 'betul' : 'silap');
+    $('.fbx', el).innerHTML = o.msg ? `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✓ ' : '✎ '}${o.msg}</div>` : '';
+    if (ok) { $$('.pilih button', el).forEach(x => x.disabled = true); selepas && selepas(o); } else b.disabled = true;
+  });
+}
+
+/* ---------- Kad nota: satu konsep pada satu masa ---------- */
+function pasangKad(el, kad, siap) {
+  let i = 0;
+  const p = () => {
+    el.innerHTML = `<div class="kad sempit"><div class="baris" style="justify-content:space-between;margin-bottom:12px"><span class="tag">Nota ${i + 1} daripada ${kad.length}</span></div><div class="isi-nota">${kad[i].h}</div><div class="slot"></div><div class="baris" style="margin-top:18px;justify-content:space-between"><button class="a" ${i ? '' : 'disabled'}>Nota sebelum</button><button class="b utama">${i < kad.length - 1 ? 'Nota seterusnya' : 'Saya sudah baca'}</button></div></div>`;
+    kad[i].m && kad[i].m($('.slot', el));
+    $('.a', el).onclick = () => { i--; p(); }; $('.b', el).onclick = () => { if (i < kad.length - 1) { i++; p(); } else siap(); };
+  };
+  p();
+}
+
+/* ---------- Komik ---------- */
+const orang = (x, y, s, w, topi, ang = 0) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20 74V40Q-20 24 0 24T20 40V74Z" fill="${w}" stroke="#24123F" stroke-width="3"/><path d="M17 40Q34 ${36 - ang * 26} 36 ${54 - ang * 44}" fill="none" stroke="#24123F" stroke-width="10" stroke-linecap="round"/><path d="M17 40Q34 ${36 - ang * 26} 36 ${54 - ang * 44}" fill="none" stroke="${w}" stroke-width="5" stroke-linecap="round"/><circle cy="6" r="17" fill="#D99A6C" stroke="#24123F" stroke-width="3"/>${topi === 'tudung' ? `<path d="M-19 8Q-20-16 0-17T19 8Q20 28 8 32H-8Q-20 28-19 8ZM-11 8Q-10 20 0 20T11 8Q10-6 0-6T-11 8Z" fill="#6A3FC8" fill-rule="evenodd" stroke="#24123F" stroke-width="3"/>` : `<path d="M-21 0Q-19-20 0-20T21 0Z" fill="#FFC93C" stroke="#24123F" stroke-width="3"/>`}<circle cx="-5" cy="7" r="2.2" fill="#24123F"/><circle cx="6" cy="7" r="2.2" fill="#24123F"/><path d="M-5 13Q0 ${ang ? 18 : 15} 6 13" fill="none" stroke="#24123F" stroke-width="2.4" stroke-linecap="round"/></g>`;
+const komik = p => `<div class="komik">${p.map(x => `<figure><p>${x[0]}</p><svg viewBox="0 0 240 150" role="img" aria-label="${esc(x[2])}">${x[1]}</svg></figure>`).join('')}</div>`;
+
+/* MODUL TRIGONOMETRI: hanya kandungan. Semua semakan dibuat oleh enjin.js */
+const FN = { sin: Math.sin, kos: Math.cos, tan: Math.tan };
+const PASANG = { sin: ['ten', 'hip'], kos: ['seb', 'hip'], tan: ['ten', 'seb'] };
+const NAMA = { hip: 'hipotenus', ten: 'bertentangan', seb: 'bersebelahan' };
+const W = (k, t) => `<span class="${k}">${t || NAMA[k]}</span>`;
+const NIS = f => `⟦${f} θ = [@${PASANG[f][0]}|@${PASANG[f][1]}]⟧`;
+
+/* Segi tiga. atas=true: θ di bucu atas. lab = {hip,ten,seb} teks; tekan = boleh ditekan */
+function segitiga({ deg = 35, lab = {}, atas = false, tekan = false, sudut }) {
+  const X = 64, Y = 208, s = Math.min(230 / (atas ? Math.tan(deg * RAD) : 1), 150 / (atas ? 1 : Math.tan(deg * RAD)));
+  const C = atas ? [X, Y] : [X + s, Y], A = atas ? [X, Y - s] : [X, Y], B = atas ? [X + s * Math.tan(deg * RAD), Y] : [X + s, Y - s * Math.tan(deg * RAD)];
+  const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], ar = (P, k) => Math.atan2(k[1] - P[1], k[0] - P[0]);
+  const sisi = { hip: [A, B], ten: [C, B], seb: [A, C] }, wr = { hip: '#6A3FC8', ten: '#D4343F', seb: '#0B7F75' };
+  let o = `<svg class="raj" viewBox="0 ${Math.floor(Math.min(A[1], B[1]) - 34)} 400 ${Math.ceil(284 - Math.min(A[1], B[1]))}" role="img" aria-label="Segi tiga bersudut tegak dengan sudut theta ${atas ? 'di atas' : 'di bawah'}">`;
+  o += `<path d="M${A}L${B}L${C}Z" fill="#fff"/>`;
+  for (const k in sisi) {
+    const [p, q] = sisi[k], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], l = Math.hypot(q[0] - p[0], q[1] - p[1]); let n = [-(q[1] - p[1]) / l, (q[0] - p[0]) / l];
+    if (n[0] * (m[0] - G[0]) + n[1] * (m[1] - G[1]) < 0) n = [-n[0], -n[1]];
+    const t = lab[k] || '', an = Math.abs(n[0]) < .3 ? 'middle' : n[0] > 0 ? 'start' : 'end';
+    const garis = `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${tekan ? '#24123F' : wr[k]}" stroke-width="6" stroke-linecap="round"/>`;
+    o += tekan ? `<g data-l="${k}" tabindex="0" role="button" aria-label="Sisi ${k === 'hip' ? 'condong' : k === 'ten' ? 'di hadapan theta' : 'di tepi theta'}" style="cursor:pointer"><line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="transparent" stroke-width="44"/>${garis}</g>` : garis;
+    o += `<text x="${m[0] + n[0] * 14}" y="${m[1] + n[1] * 20 + 5}" text-anchor="${an}" fill="${wr[k]}"${t === 'x' ? ' class="pu"' : ''}>${t}</text>`;
+  }
+  const d = atas ? 1 : -1; o += `<path d="M${C[0] + (atas ? 16 : -16)} ${C[1]}v-16h${atas ? -16 : 16}" fill="none" stroke="#24123F" stroke-width="3"/>`;
+  const a1 = ar(A, C), a2 = ar(A, B), r = 34; o += `<path d="M${A[0] + r * Math.cos(a1)} ${A[1] + r * Math.sin(a1)}A${r} ${r} 0 0 0 ${A[0] + r * Math.cos(a2)} ${A[1] + r * Math.sin(a2)}" fill="none" stroke="#24123F" stroke-width="3"/>`;
+  const am = (a1 + a2) / 2; o += `<text x="${A[0] + 54 * Math.cos(am)}" y="${A[1] + 54 * Math.sin(am) + 5}" text-anchor="middle" fill="#24123F"${sudut == null ? ' class="pu"' : ''}>${sudut ?? 'θ'}</text>`;
+  return o + '</svg>';
+}
+
+const KONTEKS = {
+  sin: [['Tangga', (h, d) => `Tangga sepanjang ${h} m disandarkan pada dinding dan membuat sudut ${d}° dengan lantai. Berapakah tinggi hujung tangga?`], ['Tanjakan motor', (h, d) => `Papan tanjakan sepanjang ${h} m condong ${d}° dari lantai. Berapakah tinggi tanjakan itu?`]],
+  kos: [['Tangga', (h, d) => `Tangga sepanjang ${h} m membuat sudut ${d}° dengan lantai. Berapa jauhkah kaki tangga dari dinding?`], ['Kabel tiang', (h, d) => `Kabel penahan sepanjang ${h} m membuat sudut ${d}° dengan tanah. Berapa jauhkah sauh kabel dari tiang?`]],
+  tan: [['Ukur tiang', (h, d) => `Anda berdiri ${h} m dari tiang lampu. Dari paras tanah, sudut ke puncak tiang ialah ${d}°. Berapakah tinggi tiang?`], ['Cerun bumbung', (h, d) => `Separuh lebar bumbung ialah ${h} m dan kecondongannya ${d}°. Berapakah tinggi bumbung?`]]
+};
+const contohSisi = f => { const d = 40, k = 6, v = k * FN[f](d * RAD), [u, g] = PASANG[f]; return `⟦θ = ${d}°⟧, ${W(g)} = ⟦${k}~m⟧, cari ${W(u)}.<ol class="jk"><li>${NIS(f)}</li><li>⟦${f} ${d}° = [x|${k}]⟧</li><li>⟦x = ${k} × ${f} ${d}°⟧</li><li>⟦x ${sm(v)}~m⟧</li></ol>`; };
+
+function pilihNisbah(f, dik, cari) {
+  return { label: `Diketahui ${W(dik)} dan perlu cari ${W(cari)}. Nisbah mana yang sesuai?`, opts: Object.keys(FN).map(g => g === f ? { t: `<span>${NIS(g)}</span>`, ok: true, msg: `Betul! ${g} menghubungkan ${NAMA[PASANG[g][0]]} dengan ${NAMA[PASANG[g][1]]}.` } : { t: `<span>${NIS(g)}</span>`, tag: 'nisbah', msg: `${g} menghubungkan ${NAMA[PASANG[g][0]]} dengan ${NAMA[PASANG[g][1]]}. Kita perlukan pasangan ${NAMA[cari]} dan ${NAMA[dik]}.` }) };
+}
+function soalanSisi(aras) {
+  const f = satu(Object.keys(FN)), [atasS, bawahS] = PASANG[f], bahagi = aras === 3 && Math.random() < .5;
+  let d; do d = rand(22, 68); while (Math.abs(d - 45) < 3);
+  const k = rand(4, 18), y = FN[f](d * RAD), cari = bahagi ? bawahS : atasS, dik = bahagi ? atasS : bawahS;
+  const ans = bahagi ? k / y : k * y, kira = z => bahagi ? k / z : k * z, rumus = z => bahagi ? `[${k}|${z}]` : `${k} × ${z}`;
+  const traps = Object.keys(FN).filter(g => g !== f).map(g => ({ v: kira(FN[g](d * RAD)), tag: 'nisbah', msg: `Anda guna ${g}. Yang diberi ialah ${NAMA[dik]} dan yang dicari ialah ${NAMA[cari]}, jadi pasangan ini perlukan ${f}.` }));
+  traps.push({ v: kira(FN[f](d)), tag: 'radian', msg: 'Nisbah anda betul, tetapi kalkulator dalam mod radian (R). Tukar ke darjah (D atau DEG), kemudian kira semula.' },
+    { v: bahagi ? k * y : k / y, tag: 'songsang', msg: `Nisbah anda betul, tetapi operasi terbalik. Susun semula: ⟦x = ${rumus(`${f} ${d}°`)}⟧.` });
+  const ctx = aras === 4 ? satu(KONTEKS[f]) : null, atas = !ctx && Math.random() < .4;
+  return {
+    skill: 'trig-carisisi', contoh: contohSisi(f),
+    q: ctx ? `<span class="tag">Aplikasi harian: ${ctx[0]}</span><h3 style="margin:10px 0">${ctx[1](k, d)}</h3><p class="kecil">Jawapan dalam 2 tempat perpuluhan.</p>` : `<h3 style="margin-bottom:8px">Cari nilai ⟦x⟧.</h3><p class="kecil">Jawapan dalam 2 tempat perpuluhan.</p>`,
+    fig: segitiga({ deg: d, atas, sudut: d + '°', lab: { [dik]: k + ' m', [cari]: 'x' } }),
+    steps: [pilihNisbah(f, dik, cari),
+      { label: 'Gantikan nilai. Berapakah nilai yang diketahui?', pre: `x = `, ans: k, dp: 2, unit: 'm', umum: `Lihat sisi ${NAMA[dik]} pada rajah.` , okmsg: `Jadi ⟦x = ${rumus(`${f} ${d}°`)}⟧.` },
+      { label: `Kira ⟦x = ${rumus(`${f} ${d}°`)}⟧`, akhir: true, pre: 'x =', ans, dp: 2, unit: 'm', traps }].map((s, i) => i === 1 ? { ...s, pre: '', label: `Isi □: ⟦x = ${bahagi ? `[□|${f} ${d}°]` : `□ × ${f} ${d}°`}⟧` } : aras >= 3 && s.akhir ? { ...s, label: 'Berapakah nilai ⟦x⟧?' } : s),
+    hints: [`Tandakan ⟦θ⟧ dahulu. Sisi yang diberi ialah ${W(dik)}. Sisi yang dicari ialah ${W(cari)}.`, `tulis ${NIS(f)}.`, ''],
+    work: [`Diberi ${W(dik)} = ⟦${k}~m⟧, cari ${W(cari)} = ⟦x⟧.`, NIS(f), `⟦${f} ${d}° = ${bahagi ? `[${k}|x]` : `[x|${k}]`}⟧`, `⟦x = ${rumus(`${f} ${d}°`)}⟧`, `⟦x ≈ ${rumus(tetap(y, 4))}⟧`, `⟦x ${sm(ans)}~m⟧`],
+    data: { f, d, k, ans, bahagi, traps }
+  };
+}
+function soalanSudut(aras) {
+  const f = satu(Object.keys(FN)), [a, b] = PASANG[f]; let p, q, dg;
+  do { p = rand(3, 12); q = rand(4, 15); dg = Math.atan(p / q) / RAD; if (f !== 'tan') dg = p < q ? (f === 'sin' ? Math.asin(p / q) : Math.acos(p / q)) / RAD : 0; } while (p === q || dg < 20 || dg > 70 || Math.abs(dg - 45) < 3);
+  const r = p / q, inv = { sin: Math.asin, kos: Math.acos, tan: Math.atan }, sup = g => `⟦${g}^{-1}⟧`;
+  const traps = [{ v: 90 - dg, tag: f === 'tan' ? 'songsang' : 'nisbah', msg: f === 'tan' ? `Pecahan anda terbalik. ${W('ten')} di atas, ${W('seb')} di bawah.` : `Itu sudut yang satu lagi. Untuk pasangan ${NAMA[a]} dan ${NAMA[b]}, guna ${sup(f)}.` },
+    { v: r, tag: 'invers', msg: `${bulat(r, 2)} ialah nilai ⟦${f} θ⟧, bukan sudutnya. Tekan SHIFT ${f} untuk dapat ${sup(f)}.` },
+    { v: inv[f](r), tag: 'radian', msg: 'Kaedah anda betul, tetapi jawapan dalam radian. Tukar kalkulator ke mod darjah (D atau DEG).' }];
+  Object.keys(FN).filter(g => g !== f).forEach(g => { const v = inv[g](r) / RAD; if (isFinite(v)) traps.push({ v, tag: 'nisbah', msg: `Anda guna ${sup(g)}. Sisi yang diberi ialah ${NAMA[a]} dan ${NAMA[b]}, jadi guna ${sup(f)}.` }); });
+  return {
+    skill: 'trig-carisudut', contoh: `${W('ten')} = ⟦3~m⟧, ${W('hip')} = ⟦6~m⟧.<ol class="jk"><li>⟦sin θ = [3|6] = 0.5⟧</li><li>⟦θ = sin^{-1}(0.5) = 30°⟧</li></ol>`,
+    q: `${aras === 4 ? `<span class="tag">Aplikasi harian</span><h3 style="margin:10px 0">Tukang membaca ukuran pada rajah bagi sebuah tanjakan. Berapakah sudut kecondongan ⟦θ⟧?</h3>` : '<h3 style="margin-bottom:8px">Cari sudut ⟦θ⟧.</h3>'}<p class="kecil">Jawapan dalam 1 tempat perpuluhan.</p>`,
+    fig: segitiga({ deg: dg, atas: aras !== 4 && Math.random() < .4, lab: { [a]: p + ' m', [b]: q + ' m' } }),
+    steps: [pilihNisbahSudut(f, a, b),
+      { label: `Gantikan nilai: ⟦${f} θ = □⟧ (taip pecahan atau perpuluhan)`, ans: r, dp: 2, longgar: 0, traps: [{ v: q / p, tag: 'songsang', msg: `Pecahan terbalik. ${NAMA[a]} di atas, ${NAMA[b]} di bawah.` }] },
+      { label: aras >= 3 ? 'Berapakah ⟦θ⟧?' : `Kira ⟦θ = ${f}^{-1}([${p}|${q}])⟧`, akhir: true, pre: 'θ =', ans: dg, dp: 1, unit: '°', traps }],
+    hints: [`Dua sisi yang diberi ialah ${W(a)} dan ${W(b)}. Cari nisbah yang guna kedua-duanya.`, `tulis ${NIS(f)}.`, ''],
+    work: [NIS(f), `⟦${f} θ = [${p}|${q}]⟧`, `⟦θ = ${f}^{-1}([${p}|${q}])⟧`, `⟦θ ${sm(dg, 1)}°⟧`],
+    data: { f, p, q, ans: dg, traps }
+  };
+}
+const pilihNisbahSudut = (f, a, b) => ({ label: `Diketahui ${W(a)} dan ${W(b)}. Nisbah mana yang guna kedua-duanya?`, opts: Object.keys(FN).map(g => ({ t: `<span>${NIS(g)}</span>`, ok: g === f, tag: 'nisbah', msg: g === f ? 'Betul!' : `${g} guna ${NAMA[PASANG[g][0]]} dan ${NAMA[PASANG[g][1]]}. Lihat semula sisi yang diberi.` })) });
+
+/* ---------- Simulasi tangga, 2D dan 3D ---------- */
+function lukisTangga(sv, L, deg, o) { // o = {d3, yaw, nilai}
+  const S = 38, h = L * Math.sin(deg * RAD), d = L * Math.cos(deg * RAD), y = o.d3 ? o.yaw * RAD : 0, f = o.d3 ? 20 * RAD : 0;
+  const p = (a, b, c) => { const x = a * Math.cos(y) + c * Math.sin(y), z = -a * Math.sin(y) + c * Math.cos(y); return [70 + (o.d3 ? 60 : 0) + x * S, 292 - (o.d3 ? 34 : 0) - (b * Math.cos(f) - z * Math.sin(f)) * S].map(v => +v.toFixed(1)); };
+  const pg = (a, w, s = '#24123F') => `<path d="M${a.map(q => q.join(' ')).join('L')}Z" fill="${w}" stroke="${s}" stroke-width="2.5" stroke-linejoin="round"/>`, ln = (a, b, w, t, x = '') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${w}" stroke-width="${t}" stroke-linecap="round" ${x}/>`;
+  const z = o.d3 ? 1.1 : 0, tx = (q, dx, dy, t, w, an = 'middle') => `<text x="${q[0] + dx}" y="${q[1] + dy}" text-anchor="${an}" fill="${w}">${t}</text>`;
+  let g = '';
+  if (o.d3) { g += pg([p(0, 0, -z), p(5.6, 0, -z), p(5.6, 0, z), p(0, 0, z)], '#FFE79A') + pg([p(0, 0, -z), p(0, 6.2, -z), p(0, 6.2, z), p(0, 0, z)], '#FFC9BF'); for (let i = 1; i < 6; i++) g += ln(p(0, i, -z), p(0, i, z), '#E59A8C', 1.5); }
+  else { g += `<rect x="0" y="0" width="70" height="292" fill="#FFC9BF"/><rect x="0" y="292" width="400" height="28" fill="#FFE79A"/>`; for (let i = 0; i < 9; i++) g += `<path d="M0 ${20 + i * 32}H70M${i % 2 ? 22 : 46} ${20 + i * 32}v32" stroke="#E59A8C" stroke-width="2"/>`; g += ln([70, 0], [70, 292], '#24123F', 3) + ln([0, 292], [400, 292], '#24123F', 3); }
+  const a = p(0, h, 0), b = p(d, 0, 0), c = p(0, 0, 0);
+  g += ln(c, a, '#D4343F', 6) + ln(c, b, '#0B7F75', 6);
+  if (o.d3) { const w = .32; g += ln(p(0, h, -w), p(d, 0, -w), '#6A3FC8', 5) + ln(p(0, h, w), p(d, 0, w), '#6A3FC8', 5); for (let i = 1; i < 11; i++) { const t = i / 11; g += ln(p(d * (1 - t), h * t, -w), p(d * (1 - t), h * t, w), '#6A3FC8', 3.5); } }
+  else { const n = [-Math.sin(deg * RAD) * 5, 0]; g += ln(a, b, '#6A3FC8', 11) + ln(a, b, '#D9CCF5', 5, 'stroke-dasharray="1 11"');
+    const r = 34, e = Math.PI + deg * RAD; g += `<path d="M${b[0] - r} ${b[1]}A${r} ${r} 0 0 1 ${b[0] + r * Math.cos(e)} ${b[1] + r * Math.sin(e)}" fill="none" stroke="#24123F" stroke-width="3"/>`; }
+  g += tx(b, o.d3 ? 22 : 20, o.d3 ? 4 : -8, `<tspan class="pu">θ</tspan> = ${deg}°`, '#24123F', 'start');
+  g += tx([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], 14, -8, `tangga ${L} m`, '#6A3FC8', 'start');
+  g += tx([(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], -10, 5, o.nilai ? tetap(h) + ' m' : 'tinggi ?', '#D4343F', 'end') + tx([(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], 0, 24, o.nilai ? tetap(d) + ' m' : 'jarak ?', '#0B7F75');
+  sv.innerHTML = g; sv.setAttribute('aria-label', `Tangga ${L} m pada sudut ${deg} darjah` + (o.nilai ? `, tinggi ${tetap(h)} m, jarak kaki ${tetap(d)} m` : ', ukuran disembunyikan'));
+}
+function simTrig(el, siap) {
+  const s = { L: 5, deg: 35, d3: false, yaw: 35, nilai: false }, M = [
+    { t: 'Ramal arah', q: 'Jika sudut tangga bertambah, apa berlaku pada ketinggian hujung tangga?' },
+    { t: 'Ramal nilai', q: 'Tangga 5 m diletak pada 60°. Ramalkan ketinggian hujung tangga.' },
+    { t: 'Capai sasaran', q: 'Hujung tangga 5 m mesti berada pada ketinggian kira-kira 3 m. Laraskan sudut, kemudian uji.' }];
+  el.innerHTML = `<div class="duo"><div class="lekat kad" style="padding:12px"><div class="baris" style="justify-content:space-between"><div class="baris"><button class="d2">2D: baca ukuran</button><button class="d3">3D: pusing</button></div></div>
+    <svg class="raj" viewBox="0 0 400 320" role="img" style="margin-top:10px"></svg>
+    <label class="kecil">Sudut ⟦θ⟧<input type="range" id="sim-sudut" min="15" max="80" value="35"></label><label class="kecil pus" hidden>Pusing pandangan<input type="range" id="sim-pusing" min="10" max="65" value="35"></label></div>
+    <div><div class="kad"><span class="tag mt"></span><div class="mb" style="margin-top:12px"></div></div></div></div>`;
+  const sv = $('svg.raj', el), r = $('#sim-sudut', el), y = $('#sim-pusing', el), mb = $('.mb', el), d = () => { lukisTangga(sv, s.L, s.deg, s); $('.d2', el).style.background = s.d3 ? '' : 'var(--t)'; $('.d3', el).style.background = s.d3 ? 'var(--t)' : ''; $('.pus', el).hidden = !s.d3; };
+  let gerak = () => {};
+  r.oninput = () => { s.deg = +r.value; d(); gerak(); }; y.oninput = () => { s.yaw = +y.value; d(); };
+  $('.d2', el).onclick = () => { s.d3 = false; d(); }; $('.d3', el).onclick = () => { s.d3 = true; d(); };
+  let x0 = null; sv.onpointerdown = e => { if (s.d3) { x0 = [e.clientX, s.yaw]; sv.setPointerCapture(e.pointerId); } }; sv.onpointermove = e => { if (x0) { s.yaw = Math.max(10, Math.min(65, x0[1] + (e.clientX - x0[0]) / 3)); y.value = s.yaw; d(); } }; sv.onpointerup = sv.onpointercancel = () => x0 = null;
+  const set = (deg, nilai, kunci) => { s.deg = deg; r.value = deg; s.nilai = nilai; r.disabled = kunci; d(); };
+  const lagi = (h, f) => { const b = document.createElement('button'); b.className = 'utama'; b.style.marginTop = '12px'; b.textContent = h; b.onclick = f; mb.append(b); };
+  const misi = i => {
+    $('.mt', el).textContent = `Misi ${i + 1} daripada 3: ${M[i].t}`; gerak = () => {};
+    if (i === 0) {
+      set(35, false, true);
+      pasangPilih(mb, M[0].q + ' Ramalkan dahulu.', ['Bertambah', 'Berkurang', 'Tidak berubah'].map(t => ({ t, v: t })), o => {
+        s.nilai = true; r.disabled = false; d(); const a = document.createElement('div'); a.innerHTML = '<div class="hint">Sekarang uji. Gerakkan sudut dari 20° ke 75° dan lihat garis merah.</div><div class="p2" style="margin-top:14px"></div>'; mb.append(a);
+        let lo = 99, hi = 0, dah = false; gerak = () => { lo = Math.min(lo, s.deg); hi = Math.max(hi, s.deg); if (hi - lo >= 25 && !dah) { dah = true; const b = o.v === 'Bertambah';
+          pasangPilih($('.p2', a), (b ? 'Ramalan anda tepat. ' : 'Ketinggian sebenarnya bertambah. ') + 'Mengapa?', kocok([{ t: 'Panjang tangga tetap, dan ⟦sin θ⟧ semakin besar', ok: true, msg: 'Ya! ⟦tinggi = 5 × sin θ⟧. Apabila ⟦θ⟧ bertambah, ⟦sin θ⟧ turut bertambah.' }, { t: 'Tangga menjadi lebih panjang', ok: false, msg: 'Lihat label ungu. Tangga kekal 5 m.' }, { t: 'Kaki tangga semakin jauh dari dinding', ok: false, msg: 'Lihat garis hijau. Kaki tangga semakin dekat dengan dinding.' }]), () => lagi('Misi seterusnya', () => misi(1))); } };
+      });
+    } else if (i === 1) {
+      set(60, false, true); const v = 5 * Math.sin(60 * RAD);
+      mb.innerHTML = `<p><b>${M[1].q}</b></p><p class="kecil">Tekaan pun boleh. Ukuran akan dibuka selepas anda meramal.</p><form class="isi"><input id="sim-ramal" inputmode="decimal" autocomplete="off" aria-label="Ramalan tinggi"><span>m</span><button class="utama">Buka ukuran</button></form><div class="fbx" aria-live="polite"></div>`;
+      $('form', mb).onsubmit = e => { e.preventDefault(); const b = bacaNombor($('input', mb).value); if (!b) return $('.fbx', mb).innerHTML = '<div class="fb no">Taip satu nombor sebagai ramalan.</div>'; $$('form *', mb).forEach(x => x.disabled = true); s.nilai = true; d();
+        const z = Math.abs(b.v - v); $('.fbx', mb).innerHTML = `<div class="fb ${z < .5 ? 'ok' : 'no'}">Ramalan ${bulat(b.v)} m, sebenar ${tetap(v)} m. ${b.v > 5 ? 'Tinggi tidak boleh melebihi panjang tangga.' : Math.abs(b.v - 2.5) < .02 ? 'Anda guna kos. Garis merah bertentangan dengan ⟦θ⟧, jadi guna sin.' : z < .5 ? 'Ramalan yang baik!' : `Beza ${tetap(z)} m.`}</div><p style="margin-top:12px">⟦tinggi = 5 × sin 60° ${sm(v)}~m⟧</p>`; lagi('Misi seterusnya', () => misi(2)); };
+    } else {
+      set(60, false, false);
+      mb.innerHTML = `<p><b>${M[2].q}</b></p><p>Kira dahulu: ⟦sin θ = [3|5]⟧</p><button class="uji utama">Uji sudut ini</button><div class="fbx" aria-live="polite"></div>`;
+      $('.uji', mb).onclick = () => { const h = 5 * Math.sin(s.deg * RAD), ok = s.deg === 37; $('.fbx', mb).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">Pada ${s.deg}°, tinggi = ${tetap(h)} m. ${ok ? 'Tepat! ⟦θ = sin^{-1}(0.6) ≈ 36.9°⟧, iaitu kira-kira 37°.' : s.deg === 53 ? 'Itu ⟦kos^{-1}(0.6)⟧. Tinggi bertentangan dengan ⟦θ⟧, jadi guna ⟦sin^{-1}⟧.' : h > 3 ? 'Terlalu tinggi. Kecilkan sudut.' : 'Terlalu rendah. Besarkan sudut.'}</div>`; if (ok) { $('.uji', mb).disabled = r.disabled = true; s.nilai = true; d(); siap(); lagi('Ulang semua misi', () => misi(0)); } };
+    }
+  };
+  misi(0);
+}
+
+/* ---------- Game: 60 saat ---------- */
+function gameTrig(el) {
+  const mula = tenang => {
+    let t = 60, nyawa = 3, skor = 0, combo = 0, max = 0, m = {}, jeda = false, jam, betul = 0, jumlah = 0;
+    el.innerHTML = `<div class="kad sempit"><div class="baris" style="justify-content:space-between"><b class="ny"></b><b class="cb"></b><b class="jm f"></b><b class="sk f"></b></div><div class="bar" style="margin:10px 0"><i></i></div><div class="gs"></div></div>`;
+    const papan = () => { $('.ny', el).innerHTML = `<span aria-label="${nyawa} nyawa">${'♥'.repeat(nyawa)}${'♡'.repeat(3 - nyawa)}</span>`; $('.cb', el).textContent = combo > 1 ? `Combo ×${Math.min(combo, 5)}` : ''; $('.jm', el).textContent = tenang ? 'Tanpa masa' : t + ' s'; $('.sk', el).textContent = skor; $('.bar i', el).style.width = (tenang ? jumlah / 10 : t / 60) * 100 + '%'; };
+    const tamat = () => { clearInterval(jam); const lama = P.rekod.trig || 0; P.rekod.trig = Math.max(lama, skor); if (jumlah) { catat('trig-nisbah', { solo: betul / jumlah >= .8 && betul >= 5, bantu: false, tags: Object.keys(m).flatMap(k => m[k] >= 2 ? [k] : []) }); } simpan(); const u = kesilapanUtama(m)[0];
+      el.innerHTML = `<div class="kad sempit"><h2>${skor} mata</h2><p>${betul} betul daripada ${jumlah}. Combo tertinggi ${max}. Rekod anda: ${P.rekod.trig}.</p>${u ? `<div class="hint"><b>Kesilapan paling kerap anda:</b> ${KESILAPAN[u[0]][0]} (${u[1]} kali).<br><button class="ul" style="margin-top:10px">Jom ulang</button></div>` : '<div class="fb ok">Tiada kesilapan berulang. Bagus!</div>'}<div class="baris" style="margin-top:16px"><button class="utama lg">Main lagi</button><button class="mn">Tukar mod</button></div></div>`;
+      $('.lg', el).onclick = () => mula(tenang); $('.mn', el).onclick = () => gameTrig(el); const b = $('.ul', el); if (b) b.onclick = () => ulang(u[0]); };
+    const soal = () => {
+      if (!nyawa || (!tenang && t <= 0) || (tenang && jumlah >= 10)) return tamat(); jeda = false;
+      const f = satu(Object.keys(FN)), [a, b] = PASANG[f], [dik, cari] = Math.random() < .5 ? [a, b] : [b, a], dg = rand(28, 60);
+      $('.gs', el).innerHTML = `${segitiga({ deg: dg, atas: Math.random() < .5, sudut: dg + '°', lab: { [dik]: rand(3, 15) + ' m', [cari]: 'x' } }).replace(/fill="#(6A3FC8|D4343F|0B7F75)"/g, 'fill="#24123F"').replace(/stroke="#(6A3FC8|D4343F|0B7F75)"/g, 'stroke="#24123F"')}<p><b>Nisbah mana untuk cari ⟦x⟧?</b></p><div class="pilih" style="grid-template-columns:repeat(3,1fr)">${Object.keys(FN).map(g => `<button style="justify-content:center" data-g="${g}">${g}</button>`).join('')}</div><div class="fbx" aria-live="polite"></div>`;
+      $$('.gs [data-g]', el).forEach(x => x.onclick = () => { if (jeda) return; jeda = true; jumlah++; const g = x.dataset.g; $(`[data-g=${f}]`, el).classList.add('betul');
+        if (g === f) { betul++; combo++; max = Math.max(max, combo); skor += 10 * Math.min(combo, 5); $('.fbx', el).innerHTML = `<div class="fb ok">✓ Betul!</div>`; papan(); setTimeout(soal, 600); }
+        else { nyawa--; combo = 0; const tg = PASANG[g].includes(dik) || PASANG[g].includes(cari) ? 'nisbah' : 'sisi'; m[tg] = (m[tg] || 0) + 1; x.classList.add('silap'); $('.fbx', el).innerHTML = `<div class="fb no">✎ Diberi ${NAMA[dik]}, cari ${NAMA[cari]}. Pasangan ini ialah ${f}.</div><button class="utama tr" style="margin-top:10px">Teruskan</button>`; papan(); $('.tr', el).onclick = soal; } });
+      papan();
+    };
+    if (!tenang) { jam = setInterval(() => { if (!el.isConnected || !$('.jm', el)) return clearInterval(jam); if (jeda) return; t--; papan(); if (t <= 0) { jeda = true; tamat(); } }, 1000); }
+    soal();
+  };
+  el.innerHTML = `<div class="kad sempit"><h2>Pilih nisbah!</h2><p>Lihat sisi yang diberi dan sisi yang dicari, kemudian pilih sin, kos atau tan. Anda ada 3 nyawa. Masa berhenti sementara anda membaca penerangan.</p><p>Rekod anda: <b>${P.rekod.trig || 0}</b></p><div class="baris"><button class="utama c1">Cabaran 60 saat</button><button class="c2">Mod tenang: 10 soalan</button></div></div>`;
+  $('.c1', el).onclick = () => mula(false); $('.c2', el).onclick = () => mula(true);
+}
+
+const MISI_SISI = () => { const k = satu(['hip', 'ten', 'seb']), atas = Math.random() < .5; return { skill: 'trig-sisi', tag: 'sisi', jawab: k, q: `<h3>Tekan sisi ${NAMA[k]}.</h3>`, fig: segitiga({ deg: rand(28, 55), atas, tekan: true }), okmsg: { hip: 'Betul! Hipotenus bertentangan dengan sudut 90°.', ten: 'Betul! Sisi ini di hadapan ⟦θ⟧ dan tidak menyentuhnya.', seb: 'Betul! Sisi ini di tepi ⟦θ⟧, tetapi bukan hipotenus.' }[k], msg: { hip: 'Itu hipotenus, sisi yang bertentangan dengan 90°.', ten: 'Itu sisi bertentangan, di hadapan ⟦θ⟧.', seb: 'Itu sisi bersebelahan, di tepi ⟦θ⟧.' } }; };
+const CARI_TRIG = () => { const d = satu([30, 35, 40, 50]), k = rand(5, 12), j = rand(0, 2), q = `<h3>Cari langkah yang salah.</h3><p>Pelajar ini mencari sisi ${W('ten')} apabila ${W('hip')} = ⟦${k}~m⟧ dan ⟦θ = ${d}°⟧.</p>${segitiga({ deg: d, sudut: d + '°', lab: { hip: k + ' m', ten: 'x' } })}`, s = Math.sin(d * RAD), c = Math.cos(d * RAD);
+  return [{ skill: 'trig-nisbah', q, salah: 1, baris: ['Diberi hipotenus, cari bertentangan', `⟦kos ${d}° = [x|${k}]⟧`, `⟦x = ${k} × kos ${d}°⟧`, `⟦x ${sm(k * c)}~m⟧`], terang: `Betul, langkah 2 salah. Bertentangan dan hipotenus perlukan sin: ⟦x = ${k} × sin ${d}° ${sm(k * s)}~m⟧.` },
+    { skill: 'trig-carisisi', q, salah: 2, baris: ['Diberi hipotenus, cari bertentangan', `⟦sin ${d}° = [x|${k}]⟧`, `⟦x = [${k}|sin ${d}°]⟧`, `⟦x ${sm(k / s)}~m⟧`], terang: `Betul, langkah 3 salah. ⟦x⟧ dibahagi dengan ${k}, jadi darab kedua-dua belah dengan ${k}: ⟦x = ${k} × sin ${d}° ${sm(k * s)}~m⟧.` },
+    { skill: 'trig-carisisi', q, salah: 3, baris: ['Diberi hipotenus, cari bertentangan', `⟦sin ${d}° = [x|${k}]⟧`, `⟦x = ${k} × sin ${d}°⟧`, `⟦x ${sm(k * Math.sin(d))}~m⟧`], terang: `Betul, langkah 4 salah. Kalkulator dalam mod radian. Dalam mod darjah, ⟦x ${sm(k * s)}~m⟧.` }][j]; };
+
+const TRIG = {
+  id: 'trig', nama: 'Trigonometri', en: 'Trigonometry', t: '#FF8A7A', tl: '#FFE6E1',
+  skills: { 'trig-sisi': 'Kenal sisi', 'trig-nisbah': 'Pilih nisbah', 'trig-carisisi': 'Cari sisi', 'trig-carisudut': 'Cari sudut' },
+  asas: [
+    ['Segi tiga bersudut tegak', `${segitiga({ deg: 35, sudut: '' })}<p>Tanda petak kecil bermaksud sudut 90°. Trigonometri asas hanya digunakan apabila ada sudut ini.</p>`, 'Segi tiga mempunyai sudut 90°, 35° dan satu sudut lagi. Berapakah sudut itu?', [{ t: '55°', ok: true, msg: 'Betul! ⟦180° − 90° − 35° = 55°⟧.' }, { t: '65°', ok: false, msg: 'Jumlah tiga sudut ialah 180°. Cuba ⟦180° − 90° − 35°⟧.' }, { t: '145°', ok: false, msg: 'Anda belum menolak 90°.' }]],
+    ['Kenal sisi', `${segitiga({ deg: 35, lab: { hip: 'hipotenus', ten: 'bertentangan', seb: 'bersebelahan' } })}<p>Letak jari pada ⟦θ⟧. ${T('bertentangan')} berada di hadapan jari anda. ${T('bersebelahan')} menyentuh jari anda. ${T('hipotenus')} ialah sisi condong.</p>`, 'Sisi mana yang tidak menyentuh ⟦θ⟧?', [{ t: 'Bertentangan', ok: true, msg: 'Betul! Ia berada di hadapan ⟦θ⟧.' }, { t: 'Bersebelahan', ok: false, msg: 'Sisi ini bermula dari ⟦θ⟧.' }, { t: 'Hipotenus', ok: false, msg: 'Hipotenus juga bermula dari ⟦θ⟧.' }]],
+    ['Apa itu nisbah?', `<p>Nisbah ialah hasil bahagi dua ukuran. Sisi 3 m dibahagi dengan sisi 6 m:</p><p style="font-size:22px">⟦[3~m|6~m] = 0.5⟧</p><p>Unit m terpotong, jadi nisbah tiada unit.</p>`, 'Berapakah nilai ⟦[4|5]⟧?', [{ t: '0.8', ok: true, msg: 'Betul!' }, { t: '1.25', ok: false, msg: 'Itu ⟦[5|4]⟧. Lihat semula nombor di atas dan di bawah.' }, { t: '0.45', ok: false, msg: 'Cuba tekan 4 ÷ 5 pada kalkulator.' }]],
+    ['Kalkulator dalam mod DEG', `<p>Kira ⟦sin 30⟧ pada kalkulator anda.</p><div class="baris"><div class="kad" style="background:var(--okbg);flex:1"><b class="f" style="font-size:26px">0.5</b><br>Mod darjah (D). Teruskan.</div><div class="kad" style="background:var(--salahbg);flex:1"><b class="f" style="font-size:26px">−0.988</b><br>Mod radian (R). Tukar ke DEG.</div></div>`, 'Kalkulator anda memaparkan ⟦sin 30 = −0.988⟧. Apa perlu dibuat?', [{ t: 'Tukar mod ke darjah', ok: true, msg: 'Betul! Semak ⟦sin 30° = 0.5⟧ setiap kali sebelum mula.' }, { t: 'Buang tanda negatif', ok: false, msg: 'Nilainya tetap salah. Punca sebenar ialah mod kalkulator.' }, { t: 'Darab dengan 30', ok: false, msg: 'Kira semula tidak membantu jika modnya salah.' }]]],
+  situasi: () => `<h2>Bengkel Ukur</h2><p>Abang Din perlu tahu tinggi tangga tanpa memanjat.</p>` + komik([
+    ['“Tangga ini 5 m. Sampai ke tingkap tak?”', `<rect width="240" height="150" fill="#FFE6E1"/><rect width="60" height="150" fill="#FFB5A9"/><rect x="0" y="22" width="44" height="34" fill="#BFE3FF" stroke="#24123F" stroke-width="3"/><path d="M60 30L128 146" stroke="#6A3FC8" stroke-width="8"/>${orang(180, 72, 1, '#4D96FF', 'topi', 1)}`, 'Pekerja melihat tangga yang bersandar pada dinding'],
+    ['“Jangan panjat dulu. Kita boleh ukur sudut di bawah.”', `<rect width="240" height="150" fill="#FFF0CC"/><path d="M30 130L170 40V130Z" fill="#fff" stroke="#24123F" stroke-width="4"/><path d="M66 130A36 36 0 0 0 60 111" fill="none" stroke="#24123F" stroke-width="4"/><text x="76" y="124" font-family="Fredoka,sans-serif" font-size="18" fill="#24123F">θ</text>${orang(205, 72, 1, '#2EC4B6', 'tudung')}`, 'Rakan menunjukkan sudut di kaki tangga'],
+    ['“⟦θ = 60°⟧. Tangga ialah hipotenus. Tinggi ialah sisi bertentangan.”', `<rect width="240" height="150" fill="#EFE6FF"/><path d="M70 134L122 40V134Z" fill="#fff"/><path d="M70 134L122 40" stroke="#6A3FC8" stroke-width="7"/><path d="M122 40V134" stroke="#D4343F" stroke-width="7"/><path d="M70 134H122" stroke="#0B7F75" stroke-width="7"/>${orang(190, 72, 1, '#2EC4B6', 'tudung', 1)}`, 'Segi tiga dengan tiga warna sisi'],
+    ['“⟦5 × sin 60° ≈ 4.33~m⟧. Tingkap pada 4 m. Sampai!”', `<rect width="240" height="150" fill="#DDF7EC"/><rect x="60" y="22" width="120" height="40" rx="8" fill="#24123F"/><text x="120" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="24" font-weight="700" fill="#DDF7EC">4.33</text>${orang(80, 74, .95, '#4D96FF', 'topi', 1)}${orang(160, 74, .95, '#2EC4B6', 'tudung', 1)}`, 'Kedua-duanya gembira dengan jawapan 4.33']]),
+  sim: simTrig,
+  nota: () => [
+    { h: `<h2>Nama sisi bergantung pada ⟦θ⟧</h2><p>Hipotenus tidak berubah. Dua sisi lagi bertukar nama apabila ⟦θ⟧ berpindah.</p>`, m: e => { let a = false; const p = () => { e.innerHTML = segitiga({ deg: 35, atas: a, lab: { hip: 'hipotenus', ten: 'bertentangan', seb: 'bersebelahan' } }) + '<button>Pindahkan ⟦θ⟧</button>'; $('button', e).onclick = () => { a = !a; p(); }; }; p(); } },
+    { h: `<h2>Tiga ${T('nisbah', 'nisbah')}</h2><p>Setiap nisbah menghubungkan dua sisi. Warna sama bermaksud sisi yang sama.</p><div class="pilih" style="grid-template-columns:1fr">${Object.keys(FN).map(f => `<div class="hint" style="background:#fff;border:2.5px solid var(--ink);font-size:20px">${NIS(f)}</div>`).join('')}</div>` },
+    { h: `<h2>Pilih nisbah dalam dua soalan</h2><ol class="jk" style="font-size:19px"><li>Sisi mana yang <b>diberi</b>?</li><li>Sisi mana yang <b>dicari</b>?</li></ol><p>Contoh: diberi ${W('hip')}, cari ${W('seb')}. Pasangan ini hanya ada pada <b>kos</b>.</p>${segitiga({ deg: 38, sudut: '38°', lab: { hip: '10 m', seb: 'x' } })}` },
+    { h: `<h2>Cari sudut: guna ⟦sin^{-1}⟧</h2><p>sin menukar sudut kepada nisbah. ⟦sin^{-1}⟧ menukar nisbah kembali kepada sudut.</p><p style="font-size:20px">⟦sin 30° = 0.5⟧<br>⟦sin^{-1}(0.5) = 30°⟧</p><p>Pada kalkulator, tekan SHIFT sebelum sin.</p>` },
+    { h: `<h2>Semak sebelum hantar</h2><ul class="jk"><li>⟦sin 30°⟧ pada kalkulator mesti 0.5.</li><li>${W('hip', 'Hipotenus')} mesti sisi paling panjang.</li><li>Bundarkan pada langkah terakhir sahaja.</li></ul>` }],
+  contoh: () => soalanSisi(1),
+  tapis: { nisbah: 'trig-nisbah', sisi: 'trig-sisi' },
+  gens: { cari: a => soalanSisi(a), sudut: a => soalanSudut(a) }, genNama: { cari: 'Cari sisi', sudut: 'Cari sudut' }, kunciGen: { carisisi: 'cari', carisudut: 'sudut' },
+  lain: { label: MISI_SISI, silap: CARI_TRIG,
+    susun: () => ({ skill: 'trig-carisisi', q: '<h3>Tekan langkah mengikut urutan untuk mencari sisi.</h3>', baris: ['Tandakan ⟦θ⟧ dan namakan sisi', 'Pilih sin, kos atau tan', 'Gantikan nilai yang diberi', 'Susun semula supaya ⟦x⟧ sendirian', 'Kira dalam mod DEG, kemudian bundarkan'], petua: ['Mula dengan rajah. Kita belum tahu nama sisi.', 'Nama sisi sudah ada. Pilih nisbah yang sesuai.', 'Nisbah sudah dipilih. Masukkan nombor.', '⟦x⟧ masih dalam pecahan. Asingkan ⟦x⟧.', 'Tinggal kira jawapan akhir.'] }),
+    padan: () => ({ skill: 'trig-nisbah', tag: 'nisbah', q: '<h3>Padankan nisbah dengan pasangan sisinya.</h3>', pasang: [['⟦sin θ⟧', '⟦[@ten|@hip]⟧', 'sin guna bertentangan dan hipotenus.'], ['⟦kos θ⟧', '⟦[@seb|@hip]⟧', 'kos guna bersebelahan dan hipotenus.'], ['⟦tan θ⟧', '⟦[@ten|@seb]⟧', 'tan tidak guna hipotenus.']] }) },
+  game: gameTrig, gameNama: 'Pilih nisbah!'
+};
+
+/* MODUL STATISTIK: hanya kandungan. Varians dan sisihan piawai populasi, dibahagi dengan N */
+const jum = a => a.reduce((x, y) => x + y, 0), purata = a => jum(a) / a.length, urut = a => [...a].sort((x, y) => x - y);
+const med = a => { const s = urut(a), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const varN = a => { const m = purata(a); return jum(a.map(x => (x - m) ** 2)) / a.length; };
+const kerap = a => { const c = {}; a.forEach(x => c[x] = (c[x] || 0) + 1); const m = Math.max(...Object.values(c)); return Object.keys(c).filter(k => c[k] === m).map(Number); };
+const kotak = a => `<div class="data">${a.map(x => `<span>${x}</span>`).join('')}</div>`;
+/* Data dengan min nombor bulat */
+function dataMin(n, lo, hi) { let a; do { a = Array.from({ length: n - 1 }, () => rand(lo, hi)); const s = jum(a), c = []; for (let v = lo; v <= hi; v++) if ((s + v) % n === 0) c.push(v); if (!c.length) continue; a.push(satu(c)); a = kocok(a); if (new Set(a).size > 2 && purata(a) !== med(a) && a.length === n) return a; } while (true); }
+const LATAR = [['Bengkel motor', 'Masa menyervis motosikal (minit)', 20, 45], ['Makmal elektrik', 'Bacaan voltan bateri (V)', 8, 16], ['Kedai makan', 'Bilangan pesanan setiap jam', 12, 30], ['Bengkel kimpalan', 'Bilangan kimpalan siap setiap hari', 6, 18]];
+
+function garisData(a, { lo = 0, hi = 10, min, median, seret } = {}) {
+  const X = v => 30 + (v - lo) / (hi - lo) * 340, c = {}; const at = median != null ? 0 : 140 - 34 - 24 * (Math.max(...a.map(v => a.filter(x => x === v).length)) - 1); let g = `<svg class="raj" viewBox="0 ${at} 400 ${(min != null ? 196 : 172) - at}" role="img" aria-label="Plot titik: ${urut(a).join(', ')}">`;
+  g += `<line x1="22" x2="378" y1="140" y2="140" stroke="#24123F" stroke-width="3"/>`;
+  const st = hi - lo > 14 ? 5 : 1; for (let v = lo; v <= hi; v += st) g += `<line x1="${X(v)}" x2="${X(v)}" y1="140" y2="147" stroke="#24123F" stroke-width="2"/><text x="${X(v)}" y="164" text-anchor="middle" fill="#24123F" style="font-size:13px">${v}</text>`;
+  a.forEach((v, i) => { c[v] = (c[v] || 0) + 1; g += `<circle cx="${X(v)}" cy="${140 - 14 - (c[v] - 1) * 24}" r="11" fill="${seret === i ? '#FF8A7A' : '#2EC4B6'}" stroke="#24123F" stroke-width="2.5"/>`; });
+  if (min != null) g += `<path d="M${X(min)} 168l-11 20h22z" fill="#6A3FC8" stroke="#24123F" stroke-width="2.5"/><text x="${X(min) + 16}" y="190" fill="#6A3FC8">min ${bulat(min)}</text>`;
+  if (median != null) g += `<line x1="${X(median)}" x2="${X(median)}" y1="26" y2="140" stroke="#D4343F" stroke-width="3" stroke-dasharray="7 5"/><text x="${X(median)}" y="18" text-anchor="middle" fill="#D4343F">median ${bulat(median)}</text>`;
+  return g + '</svg>';
+}
+function rupa(L, a, tanya) { return `${L ? `<span class="tag">Aplikasi harian: ${L[0]}</span>` : ''}<h3 style="margin:10px 0">${tanya}</h3>${L ? `<p>${L[1]}:</p>` : ''}${kotak(a)}`; }
+
+function soalanMin(aras) {
+  const L = aras === 4 ? satu(LATAR) : null, n = rand(5, 6), a = dataMin(n, L ? L[2] : 2, L ? L[3] : 14), S = jum(a), m = S / n;
+  const tertinggal = [...new Set(a)].map(x => ({ v: S - x, tag: 'jumlah', msg: `Jumlah anda kurang ${x}. Semak sama ada nilai ${x} tertinggal.` }));
+  const akhir = [n - 1, n + 1, new Set(a).size].filter(k => k !== n).map(k => ({ v: S / k, tag: 'bilangan', msg: `Anda sudah jumlahkan data dengan betul. Semak pembahagi: anda guna ${k}, tetapi ada ${n} data.` }));
+  akhir.push({ v: med(a), tag: 'mintengah', msg: 'Itu median, nilai di tengah. Min ialah jumlah dibahagi bilangan data.' }, { v: S, tag: 'bilangan', msg: `Itu jumlah data. Bahagikan ${S} dengan bilangan data.` });
+  [...new Set(a)].forEach(x => akhir.push({ v: (S - x) / n, tag: 'jumlah', msg: `Pembahagi betul, tetapi jumlah data kurang ${x}. Tambah semula semua nilai.` }));
+  return { skill: 'stat-min', contoh: `Data 4, 6, 8.<ol class="jk"><li>⟦Σx = 4 + 6 + 8 = 18⟧</li><li>⟦N = 3⟧</li><li>⟦x̄ = [18|3] = 6⟧</li></ol>`, q: rupa(L, a, 'Cari min.'), fig: '',
+    steps: [{ label: 'Formula mana untuk min?', opts: kocok([{ t: '⟦x̄ = [Σx|N]⟧', ok: true, msg: 'Betul! Jumlah dibahagi bilangan.' }, { t: 'Nilai di tengah', tag: 'mintengah', msg: 'Itu median.' }, { t: 'Nilai paling kerap', tag: 'mintengah', msg: 'Itu mod.' }]) },
+      { label: 'Jumlahkan semua data', pre: 'Σx =', ans: S, traps: tertinggal }, { label: 'Kira bilangan data', pre: 'N =', ans: n, traps: [{ v: new Set(a).size, tag: 'bilangan', msg: 'Nilai yang berulang juga dikira. Kira setiap kotak.' }], umum: 'Kira satu per satu, setiap kotak ialah satu data.' },
+      { label: aras >= 3 ? 'Berapakah min?' : `Bahagikan: ⟦[${S}|${n}]⟧`, akhir: true, pre: 'x̄ =', ans: m, traps: akhir, okmsg: `Betul! Jika semua nilai diratakan, setiap satu menjadi ${m}.` }],
+    hints: ['Bayangkan semua nilai dikumpul, kemudian dibahagi sama rata.', `jumlahkan semua ${n} nilai.`, ''], work: [`⟦x̄ = [Σx|N]⟧`, `⟦Σx = ${a.join('‖ + ')}‖ = ${S}⟧`, `⟦N = ${n}⟧`, `⟦x̄ = [${S}|${n}] = ${m}⟧`], data: { a, ans: m, traps: akhir } };
+}
+function soalanMedian(aras) {
+  const L = aras === 4 ? satu(LATAR) : null, n = satu([5, 7, 6]); let a; do a = Array.from({ length: n }, () => rand(L ? L[2] : 2, L ? L[3] : 15)); while (med(a) === (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) || (n % 2 === 0 && urut(a)[n / 2 - 1] === urut(a)[n / 2]) || new Set(a).size < n - 1);
+  const s = urut(a), M = med(a), tr = [{ v: n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2, tag: 'susun', msg: 'Itu nilai tengah sebelum data disusun. Susun dari kecil ke besar dahulu.' }];
+  if (n % 2 === 0) [s[n / 2 - 1], s[n / 2]].forEach(v => tr.push({ v, tag: 'genap', msg: `Ada ${n} data, jadi ada dua nilai tengah. Cari purata ${s[n / 2 - 1]} dan ${s[n / 2]}.` }));
+  tr.push({ v: purata(a), tag: 'mintengah', msg: 'Itu min. Median ialah nilai di tengah selepas data disusun.' }, { v: (n + 1) / 2, tag: 'susun', msg: `${(n + 1) / 2} ialah kedudukan median, bukan nilainya. Lihat nilai pada kedudukan itu.` });
+  return { skill: 'stat-median', contoh: 'Data 7, 3, 9.<ol class="jk"><li>Susun: 3, 7, 9</li><li>Nilai tengah: 7</li></ol>', q: rupa(L, a, 'Cari median.'), fig: '',
+    steps: [{ label: 'Apa langkah pertama?', opts: kocok([{ t: 'Susun data dari kecil ke besar', ok: true, msg: `Betul! Susunan: ${s.join(', ')}.` }, { t: 'Ambil terus nilai di tengah', tag: 'susun', msg: 'Data belum tersusun, jadi nilai di tengah belum bermakna.' }, { t: 'Jumlahkan semua data', tag: 'mintengah', msg: 'Itu untuk min.' }]) },
+      { label: 'Berapakah bilangan data?', pre: 'N =', ans: n, okmsg: n % 2 ? `${n} ialah ganjil, jadi ada satu nilai tengah.` : `${n} ialah genap, jadi ada dua nilai tengah.` },
+      { label: 'Berapakah median?', akhir: true, pre: 'median =', ans: M, traps: tr }],
+    hints: ['Median hanya bermakna selepas data disusun.', `susun data: ${s.join(', ')}.`, ''], work: [`Susun: ${s.join(', ')}`, `⟦N = ${n}⟧, ${n % 2 ? `nilai tengah di kedudukan ke-${(n + 1) / 2}` : `dua nilai tengah: ${s[n / 2 - 1]} dan ${s[n / 2]}`}`, `⟦median = ${n % 2 ? M : `[${s[n / 2 - 1]} + ${s[n / 2]}|2] = ${M}`}⟧`], data: { a, ans: M, traps: tr } };
+}
+function soalanSP(aras) {
+  const L = aras === 4 ? satu(LATAR) : null, n = 5; let a; do a = dataMin(n, L ? L[2] : 2, L ? Math.min(L[3], L[2] + 12) : 12); while (varN(a) < 1.2 || varN(a) > 40);
+  const m = purata(a), SS = jum(a.map(x => (x - m) ** 2)), V = SS / n, sp = Math.sqrt(V);
+  const tr = [{ v: V, tag: 'punca', msg: `${bulat(V)} ialah varians. Ambil punca kuasa duanya untuk dapat sisihan piawai.` }, { v: Math.sqrt(SS / (n - 1)), tag: 'n1', msg: `Anda bahagi dengan ⟦N − 1 = ${n - 1}⟧. Di sini kita guna sisihan piawai populasi, jadi bahagi dengan ⟦N = ${n}⟧.` }, { v: Math.sqrt(SS), tag: 'bahagiN', msg: `Anda terus ambil punca bagi ${SS}. Bahagi dengan ⟦N = ${n}⟧ dahulu.` }, { v: jum(a.map(x => Math.abs(x - m))) / n, tag: 'lain', msg: 'Anda purata beza tanpa kuasa dua. Kuasa duakan setiap beza dahulu.' }];
+  return { skill: 'stat-sp', contoh: `Data 2, 4, 6. ⟦x̄ = 4⟧.<ol class="jk"><li>⟦Σ(x − x̄)²‖ = (−2)² + 0² + 2²‖ = 8⟧</li><li>⟦σ² = [8|3] ≈ 2.67⟧</li><li>⟦σ = √{[8|3]} ≈ 1.63⟧</li></ol>`, q: rupa(L, a, 'Cari sisihan piawai, ⟦σ⟧.') + '<p class="kecil">Jawapan dalam 2 tempat perpuluhan. Bahagi dengan ⟦N⟧.</p>',
+    fig: `<div class="scroll"><table><tr><th>⟦x⟧</th><th>⟦x − x̄⟧</th><th>⟦(x − x̄)²⟧</th></tr>${a.map((x, i) => `<tr><td>⟦${x}⟧</td><td>${aras < 3 ? (i < 2 ? `⟦${x - m}⟧` : '?') : ''}</td><td>${aras < 3 ? (i < 2 ? `⟦${(x - m) ** 2}⟧` : '?') : ''}</td></tr>`).join('')}</table></div>`,
+    steps: [{ label: 'Cari min dahulu', pre: 'x̄ =', ans: m, traps: [{ v: med(a), tag: 'mintengah', msg: 'Itu median. Jumlahkan data, kemudian bahagi dengan N.' }] },
+      { label: 'Jumlahkan lajur terakhir', pre: 'Σ(x − x̄)² =', ans: SS, traps: [{ v: 0, tag: 'lain', msg: 'Jumlah beza memang sentiasa 0. Kuasa duakan setiap beza sebelum dijumlah.' }], umum: 'Lengkapkan jadual baris demi baris, kemudian jumlahkan lajur terakhir.' },
+      { label: 'Bahagi dengan ⟦N⟧ untuk varians', pre: 'σ² =', ans: V, traps: [{ v: SS / (n - 1), tag: 'n1', msg: 'Bahagi dengan ⟦N⟧, bukan ⟦N − 1⟧. Kita guna varians populasi.' }, { v: sp, tag: 'langkah', msg: 'Itu sudah sisihan piawai. Langkah ini hanya varians.' }] },
+      { label: aras >= 3 ? 'Berapakah ⟦σ⟧?' : 'Ambil punca kuasa dua', akhir: true, pre: 'σ =', ans: sp, traps: tr }],
+    hints: ['Sisihan piawai mengukur jarak data dari min. Mulakan dengan min.', `cari min: ⟦x̄ = [${jum(a)}|${n}]⟧.`, ''], work: [`⟦x̄ = [Σx|N] = [${jum(a)}|${n}] = ${m}⟧`, `⟦Σ(x − x̄)² = ${a.map(x => (x - m) ** 2).join('‖ + ')}‖ = ${SS}⟧`, `⟦σ² = [Σ(x − x̄)²|N] = [${SS}|${n}] ${sm(V, 4)}⟧`, `⟦σ = √{${bulat(V, 4)}} ${sm(sp)}⟧`], data: { a, ans: sp, traps: tr } };
+}
+
+function simStat(el, siap) {
+  let a = [2, 3, 4, 5, 6], nilai = false, pil = 4, hi = 20, M = 0, gerak = () => {};
+  el.innerHTML = `<div class="duo"><div class="lekat kad" style="padding:12px"><div class="rj"></div><div class="data" role="group" aria-label="Pilih titik"></div><label class="kecil">Gerakkan titik yang dipilih<input type="range" id="sim-titik" min="0" max="20" step="1"></label></div><div class="kad"><span class="tag mt"></span><div class="mb" style="margin-top:12px"></div></div></div>`;
+  const r = $('#sim-titik', el), mb = $('.mb', el);
+  const d = () => { $('.rj', el).innerHTML = garisData(a, { lo: 0, hi, seret: pil, ...(nilai ? { min: purata(a), median: med(a) } : {}) }); $('.data', el).innerHTML = a.map((x, i) => `<button data-i="${i}" ${r.disabled && M === 0 ? 'disabled' : ''} aria-pressed="${i === pil}" style="${i === pil ? 'background:#FF8A7A' : ''}">${x}</button>`).join(''); $$('.data button', el).forEach(b => b.onclick = () => { pil = +b.dataset.i; r.value = a[pil]; d(); }); r.value = a[pil]; };
+  r.oninput = () => { a[pil] = +r.value; d(); gerak(); };
+  const lagi = (h, f) => { const b = document.createElement('button'); b.className = 'utama'; b.style.marginTop = '12px'; b.textContent = h; b.onclick = f; mb.append(b); };
+  const misi = i => {
+    M = i; gerak = () => {}; $('.mt', el).textContent = `Misi ${i + 1} daripada 3: ${['Satu nilai pelik', 'Seimbangkan min', 'Ubah selerakan'][i]}`;
+    if (i === 0) { a = [2, 3, 4, 5, 6]; pil = 4; nilai = false; r.disabled = true; d();
+      pasangPilih(mb, 'Satu bacaan melonjak dari 6 ke 20. Mana yang lebih banyak berubah? Ramalkan dahulu.', [{ t: 'Min' }, { t: 'Median' }, { t: 'Sama banyak' }], o => { nilai = true; r.disabled = false; d(); const x = document.createElement('div'); x.innerHTML = '<div class="hint">Sekarang uji. Gerakkan titik merah dari 6 ke 20.</div><div class="p2" style="margin-top:14px"></div>'; mb.append(x); let dah = false;
+        gerak = () => { if (a[4] >= 18 && pil === 4 && !dah) { dah = true; pasangPilih($('.p2', x), (o.t === 'Min' ? 'Ramalan anda tepat. ' : 'Min yang berubah lebih banyak. ') + 'Mengapa median hampir tidak bergerak?', kocok([{ t: 'Median hanya melihat kedudukan di tengah', ok: true, msg: 'Ya! Sebab itu median sesuai apabila ada nilai yang terlalu besar atau kecil.' }, { t: 'Median guna jumlah semua data', ok: false, msg: 'Itu min. Jumlah berubah, jadi min turut berubah.' }, { t: 'Bilangan data berkurang', ok: false, msg: 'Masih ada 5 data.' }]), () => lagi('Misi seterusnya', () => misi(1))); } }; });
+    } else if (i === 1) { a = [2, 4, 5, 7, 12]; pil = 0; nilai = false; r.disabled = false; d();
+      mb.innerHTML = `<p><b>Pilih titik dan gerakkannya supaya min menjadi tepat 8.</b></p><p>Fikir dahulu: 5 data dengan min 8. Berapa jumlahnya?</p><button class="uji utama">Uji</button><div class="fbx" aria-live="polite"></div>`;
+      $('.uji', mb).onclick = () => { const m = purata(a), ok = m === 8; $('.fbx', mb).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">Jumlah ${jum(a)}, min ${bulat(m)}. ${ok ? 'Tepat! ⟦5 × 8 = 40⟧.' : `Jumlah sasaran ialah 40. ${m < 8 ? 'Tambah' : 'Kurangkan'} ${Math.abs(40 - jum(a))} lagi.`}</div>`; if (ok) { nilai = true; d(); $('.uji', mb).disabled = true; lagi('Misi seterusnya', () => misi(2)); } };
+    } else { a = [9, 10, 10, 11, 10]; pil = 0; nilai = true; r.disabled = false; d(); const sp0 = Math.sqrt(varN(a));
+      mb.innerHTML = `<p><b>Kekalkan min 10, tetapi jadikan data lebih berselerak.</b></p><p>Sasaran: sisihan piawai sekurang-kurangnya 3.</p><p class="sp"></p><button class="uji utama">Uji</button><div class="fbx" aria-live="polite"></div>`;
+      const pp = () => $('.sp', mb).innerHTML = `⟦x̄ = ${bulat(purata(a))}⟧, ⟦σ ${sm(Math.sqrt(varN(a)))}⟧`; pp(); gerak = pp;
+      $('.uji', mb).onclick = () => { const m = purata(a), s = Math.sqrt(varN(a)), ok = m === 10 && s >= 3; $('.fbx', mb).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? 'Berjaya! Min sama, tetapi data lebih jauh dari min. Itulah maksud sisihan piawai yang besar.' : m !== 10 ? `Min kini ${bulat(m)}. Jika satu titik naik, turunkan titik lain sebanyak itu juga.` : 'Min sudah 10. Jauhkan lagi titik dari 10, satu ke kiri dan satu ke kanan.'}</div>`; if (ok) { $('.uji', mb).disabled = true; siap(); lagi('Ulang semua misi', () => misi(0)); } };
+    }
+  };
+  misi(0);
+}
+
+/* ---------- Game: imbangkan papan ---------- */
+function gameStat(el) {
+  let pus = 0, skor = 0, m = {}, tepat = 0;
+  const main = () => {
+    if (pus === 6) { const lama = P.rekod.stat || 0; P.rekod.stat = Math.max(lama, skor); catat('stat-min', { solo: tepat >= 5, bantu: false, tags: Object.keys(m).filter(k => m[k] >= 2) }); const u = kesilapanUtama(m)[0];
+      el.innerHTML = `<div class="kad sempit"><h2>${skor} mata</h2><p>${tepat} daripada 6 papan seimbang. Rekod anda: ${P.rekod.stat}.</p>${u ? `<div class="hint"><b>Kesilapan paling kerap anda:</b> ${KESILAPAN[u[0]][0]} (${u[1]} kali).<br><button class="ul" style="margin-top:10px">Jom ulang</button></div>` : '<div class="fb ok">Tiada kesilapan berulang. Bagus!</div>'}<button class="utama lg" style="margin-top:16px">Main lagi</button></div>`; $('.lg', el).onclick = () => { pus = skor = tepat = 0; m = {}; main(); }; const b = $('.ul', el); if (b) b.onclick = () => ulang(u[0]); return; }
+    pus++; const a = dataMin(pus < 4 ? 4 : 5, 0, 10), mn = purata(a), md = med(a), mid = (Math.min(...a) + Math.max(...a)) / 2; let v = 5, uji = false;
+    el.innerHTML = `<div class="kad sempit"><div class="baris" style="justify-content:space-between"><b>Papan ${pus} daripada 6</b><b class="f">${skor}</b></div><svg class="raj" viewBox="0 0 400 230" role="img" aria-label="Papan jongkang-jongket dengan pemberat pada ${urut(a).join(', ')}"></svg><label class="kecil">Gerakkan penyokong<input type="range" id="game-min" min="0" max="10" step="1" value="5"></label><button class="utama uj">Lepaskan papan</button><div class="fbx" aria-live="polite"></div></div>`;
+    const X = x => 40 + x * 32, d = () => { const c = {}, t = uji ? Math.max(-9, Math.min(9, (mn - v) * 5)) : 0; let g = `<rect y="200" width="400" height="30" fill="#CDEFEA"/><path d="M${X(v)} 162l-24 40h48z" fill="#6A3FC8" stroke="#24123F" stroke-width="3"/><text x="${X(v)}" y="222" text-anchor="middle" fill="#6A3FC8">${v}</text><g transform="rotate(${t} ${X(v)} 158)"><rect x="24" y="150" width="352" height="12" rx="6" fill="#FFC93C" stroke="#24123F" stroke-width="3"/>`; for (let i = 0; i <= 10; i++) g += `<text x="${X(i)}" y="180" text-anchor="middle" style="font-size:13px" fill="#24123F">${i}</text>`; a.forEach(x => { c[x] = (c[x] || 0) + 1; g += `<rect x="${X(x) - 13}" y="${150 - 27 * c[x]}" width="26" height="26" rx="6" fill="#2EC4B6" stroke="#24123F" stroke-width="3"/>`; }); $('svg.raj', el).innerHTML = g + '</g>'; }; d();
+    const r = $('#game-min', el); r.oninput = () => { v = +r.value; d(); };
+    $('.uj', el).onclick = () => { uji = true; r.disabled = true; d(); const ok = v === mn; let t = '';
+      if (ok) { tepat++; skor += 20; t = `✓ Seimbang! ⟦x̄ = [${jum(a)}|${a.length}] = ${mn}⟧.`; } else { let tg = 'imbang', k = ''; if (Math.abs(v - md) < .6) { tg = 'mintengah'; k = 'Anda memilih median. '; } else if (Math.abs(v - mid) < .6) { tg = 'mintengah'; k = 'Anda memilih tengah antara nilai terkecil dan terbesar. '; } m[tg] = (m[tg] || 0) + 1; if (Math.abs(v - mn) === 1) skor += 5; t = `✎ ${k}Papan condong ke ${mn > v ? 'kanan' : 'kiri'}. ⟦x̄ = [${jum(a)}|${a.length}] = ${mn}⟧.`; }
+      $('.uj', el).hidden = true; $('.fbx', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${t}</div><button class="utama tr" style="margin-top:12px">${pus < 6 ? 'Papan seterusnya' : 'Lihat keputusan'}</button>`; $('.tr', el).onclick = main; };
+  };
+  el.innerHTML = `<div class="kad sempit"><h2>Imbangkan papan</h2><p>Setiap kotak ialah satu data. Letakkan penyokong di titik yang mengimbangkan papan. Titik itu ialah ${T('min', 'min')}.</p><p>Papan tepat 20 mata, tersasar satu 5 mata. Rekod anda: <b>${P.rekod.stat || 0}</b></p><button class="utama">Mula</button></div>`; $('.utama', el).onclick = main;
+}
+const LABEL_STAT = () => { let a; do { a = Array.from({ length: 7 }, () => rand(2, 12)); } while (kerap(a).length !== 1 || kerap(a)[0] === med(a) || Math.max(...a) === kerap(a)[0]); const s = urut(a), k = satu(['median', 'mod']), nilai = k === 'mod' ? kerap(a)[0] : med(a);
+  return { skill: k === 'mod' ? 'stat-min' : 'stat-median', tag: 'mintengah', jawab: k === 'mod' ? 'v' + nilai : 'i3', q: `<h3>Data sudah disusun. Tekan ${k}.</h3>`, fig: `<div class="data">${s.map((x, i) => `<button data-l="${k === 'mod' ? 'v' + x : 'i' + i}">${x}</button>`).join('')}</div>`, okmsg: k === 'mod' ? `Betul! ${nilai} paling kerap muncul.` : `Betul! Ada 3 nilai di kiri dan 3 nilai di kanan.`, msg: { _: k === 'mod' ? 'Mod ialah nilai yang paling kerap. Kira berapa kali setiap nilai muncul.' : 'Kira dari kedua-dua hujung. Median ada 3 nilai di setiap sisi.' } }; };
+const CARI_STAT = () => { const a = dataMin(5, 2, 10), S = jum(a), m = S / 5, SS = jum(a.map(x => (x - m) ** 2)), j = rand(0, 2); return [
+  { skill: 'stat-min', salah: 2, q: `<h3>Cari langkah yang salah.</h3><p>Pelajar ini mencari min.</p>${kotak(a)}`, baris: ['⟦x̄ = [Σx|N]⟧', `⟦Σx = ${S}⟧`, '⟦N = 4⟧', `⟦x̄ = [${S}|4] = ${S / 4}⟧`], terang: `Betul, langkah 3 salah. Ada 5 data, jadi ⟦x̄ = [${S}|5] = ${m}⟧.` },
+  { skill: 'stat-median', salah: 0, q: `<h3>Cari langkah yang salah.</h3><p>Pelajar ini mencari median.</p>${kotak([9, 2, 7, 4, 5])}`, baris: ['Data: 9, 2, 7, 4, 5. Terus cari nilai tengah', '⟦N = 5⟧, kedudukan ke-3', '⟦median = 7⟧'], terang: 'Betul, langkah 1 salah. Susun dahulu: 2, 4, 5, 7, 9. Median = 5.' },
+  { skill: 'stat-sp', salah: 3, q: `<h3>Cari langkah yang salah.</h3><p>Pelajar ini mencari sisihan piawai.</p>${kotak(a)}`, baris: [`⟦x̄ = ${m}⟧`, `⟦Σ(x − x̄)² = ${SS}⟧`, `⟦σ² = [${SS}|5] = ${bulat(SS / 5)}⟧`, `⟦σ = ${bulat(SS / 5)}⟧`], terang: `Betul, langkah 4 salah. Ambil punca kuasa dua: ⟦σ = √{${bulat(SS / 5)}} ${sm(Math.sqrt(SS / 5))}⟧.` }][j]; };
+
+const STAT = {
+  id: 'stat', nama: 'Statistik', en: 'Statistics', t: '#5FD6CA', tl: '#DDF6F2',
+  skills: { 'stat-min': 'Min', 'stat-median': 'Median', 'stat-sp': 'Sisihan piawai' },
+  asas: [
+    ['Apa itu data?', `<p>Data ialah senarai nilai yang kita kumpul. Setiap kotak ialah satu data.</p>${kotak([5, 8, 5, 6])}<p>Nilai yang berulang tetap dikira.</p>`, 'Berapakah bilangan data di atas?', [{ t: '4', ok: true, msg: 'Betul! ⟦N = 4⟧.' }, { t: '3', ok: false, msg: 'Nilai 5 muncul dua kali. Kira kedua-duanya.' }, { t: '24', ok: false, msg: 'Itu jumlah, bukan bilangan.' }]],
+    ['Simbol ⟦Σ⟧ bermaksud jumlahkan', `<p style="font-size:22px">⟦Σx = 5 + 8 + 5 + 6 = 24⟧</p><p>⟦Σ⟧ dibaca “sigma”. ⟦Σx⟧ bermaksud tambah semua nilai ⟦x⟧.</p>`, 'Data 2, 3, 5. Berapakah ⟦Σx⟧?', [{ t: '10', ok: true, msg: 'Betul!' }, { t: '30', ok: false, msg: 'Itu hasil darab. ⟦Σ⟧ bermaksud tambah.' }, { t: '3', ok: false, msg: 'Itu bilangan data, ⟦N⟧.' }]],
+    ['Susun data', `<p>Susun dari kecil ke besar supaya nilai tengah mudah dilihat.</p>${kotak([8, 3, 6])}<p>menjadi</p>${kotak([3, 6, 8])}`, 'Susun 7, 2, 5. Nilai mana di tengah?', [{ t: '5', ok: true, msg: 'Betul! 2, 5, 7.' }, { t: '2', ok: false, msg: '2 di tengah sebelum disusun. Susun dahulu.' }, { t: '7', ok: false, msg: '7 ialah nilai terbesar.' }]],
+    ['Kuasa dua dan punca', `<p style="font-size:22px">⟦(−3)² = 9⟧<br>⟦√{9} = 3⟧</p><p>Kuasa dua menjadikan nilai negatif positif. Punca kuasa dua membalikkannya.</p>`, 'Berapakah ⟦(−4)²⟧?', [{ t: '16', ok: true, msg: 'Betul! ⟦(−4) × (−4) = 16⟧.' }, { t: '−16', ok: false, msg: 'Negatif darab negatif menjadi positif.' }, { t: '−8', ok: false, msg: 'Itu ⟦−4 × 2⟧. Kuasa dua bermaksud darab dengan diri sendiri.' }]]],
+  situasi: () => `<h2>Makmal Data</h2><p>Dua mesin memotong bolt dengan purata panjang yang sama. Mesin mana patut dipilih?</p>` + komik([
+    ['“Mesin A dan B, purata panjang bolt sama: 50 mm.”', `<rect width="240" height="150" fill="#DDF6F2"/><rect x="20" y="62" width="58" height="72" rx="8" fill="#4D96FF" stroke="#24123F" stroke-width="3"/><rect x="92" y="62" width="58" height="72" rx="8" fill="#FF8A7A" stroke="#24123F" stroke-width="3"/><text x="49" y="108" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" fill="#fff">A</text><text x="121" y="108" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" fill="#24123F">B</text>${orang(195, 72, 1, '#2EC4B6', 'tudung', 1)}`, 'Dua mesin A dan B'],
+    ['“Kalau purata sama, pilih yang mana pun boleh kan?”', `<rect width="240" height="150" fill="#FFF0CC"/><path d="M30 120H150" stroke="#24123F" stroke-width="4"/><path d="M90 120l-14 22h28z" fill="#6A3FC8" stroke="#24123F" stroke-width="3"/><text x="90" y="104" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" fill="#24123F">50 = 50</text>${orang(195, 72, 1, '#4D96FF', 'topi')}`, 'Rakan menyangka kedua-duanya sama'],
+    ['“Lihat bolt sebenar. A: 49, 50, 51. B: 40, 50, 60!”', `<rect width="240" height="150" fill="#EFE6FF"/>${[[98, '#4D96FF', 40], [100, '#4D96FF', 60], [102, '#4D96FF', 80], [80, '#FF8A7A', 125], [100, '#FF8A7A', 145], [120, '#FF8A7A', 165]].map((q, i) => `<rect x="${q[2]}" y="${130 - (i < 3 ? 70 + (i - 1) * 3 : 70 + (i - 4) * 30)}" width="14" height="${i < 3 ? 70 + (i - 1) * 3 : 70 + (i - 4) * 30}" rx="3" fill="${q[1]}" stroke="#24123F" stroke-width="3"/>`).join('')}<path d="M24 131H190" stroke="#24123F" stroke-width="4"/>${orang(212, 72, .9, '#2EC4B6', 'tudung')}`, 'Bolt mesin A hampir sama tinggi, bolt mesin B sangat berbeza'],
+    ['“Mesin A lebih konsisten. Sisihan piawainya lebih kecil.”', `<rect width="240" height="150" fill="#DDF7EC"/><rect x="90" y="48" width="60" height="86" rx="8" fill="#4D96FF" stroke="#24123F" stroke-width="3"/><text x="120" y="102" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="32" fill="#fff">A</text>${orang(45, 72, 1, '#2EC4B6', 'tudung')}${orang(188, 72, 1, '#4D96FF', 'topi', 1)}`, 'Mesin A dipilih']]),
+  sim: simStat,
+  nota: () => [
+    { h: `<h2>${T('min')}: bahagi sama rata</h2><p style="font-size:24px">⟦x̄ = [Σx|N]⟧</p><p>Data 2, 4, 6, 8: ⟦x̄ = [20|4] = 5⟧. Papan seimbang pada 5.</p>${garisData([2, 4, 6, 8], { min: 5 })}` },
+    { h: `<h2>${T('median')}: nilai di tengah</h2><p>Susun dahulu, kemudian cari tengah.</p>${kotak([3, 5, 7, 8, 9])}<p>Median = 7. Jika bilangan data genap, purata dua nilai tengah.</p>${kotak([3, 5, 7, 9])}<p>⟦median = [5 + 7|2] = 6⟧</p>` },
+    { h: `<h2>${T('mod')}: paling kerap</h2>${kotak([4, 6, 6, 6, 9])}<p>Mod = 6, kerana 6 muncul tiga kali.</p>${garisData([4, 6, 6, 6, 9], {})}` },
+    { h: `<h2>${T('sp')}: jarak biasa dari min</h2><p>Dua set ini mempunyai min 5. Set kedua lebih berselerak.</p>${garisData([4, 5, 5, 6], { min: 5 })}${garisData([1, 3, 7, 9], { min: 5 })}<p>Set pertama ⟦σ ≈ 0.71⟧. Set kedua ⟦σ ≈ 3.16⟧.</p>` },
+    { h: `<h2>Empat langkah untuk ⟦σ⟧</h2><ol class="jk" style="font-size:19px"><li>Cari min, ⟦x̄⟧</li><li>Kuasa duakan setiap ⟦(x − x̄)⟧, kemudian jumlahkan</li><li>Bahagi dengan ⟦N⟧. Ini ${T('varians', 'varians')} ⟦σ²⟧</li><li>Ambil punca kuasa dua. Ini ⟦σ⟧</li></ol><p style="font-size:24px">⟦σ = √{[Σ(x − x̄)²|N]}⟧</p>` }],
+  contoh: () => soalanSP(1),
+  gens: { min: soalanMin, median: soalanMedian, sp: soalanSP }, genNama: { min: 'Min', median: 'Median', sp: 'Sisihan piawai' }, kunciGen: { min: 'min', median: 'median', sp: 'sp' },
+  lain: { label: LABEL_STAT, silap: CARI_STAT,
+    susun: () => ({ skill: 'stat-sp', q: '<h3>Tekan langkah mengikut urutan untuk mencari sisihan piawai.</h3>', baris: ['Cari min', 'Tolak min daripada setiap data', 'Kuasa duakan setiap beza', 'Jumlahkan dan bahagi dengan ⟦N⟧', 'Ambil punca kuasa dua'], petua: ['Kita perlukan min sebelum mengira jarak dari min.', 'Min sudah ada. Cari beza setiap data.', 'Beza masih ada yang negatif. Kuasa duakan.', 'Kumpulkan semua, kemudian puratakan.', 'Kita ada varians. Tinggal satu langkah.'] }),
+    padan: () => ({ skill: 'stat-median', tag: 'mintengah', q: '<h3>Padankan istilah dengan maksudnya.</h3>', pasang: [['Min', '⟦[jumlah data|bilangan data]⟧', 'Min menggunakan jumlah semua data.'], ['Median', 'Nilai di tengah selepas disusun', 'Median ialah tentang kedudukan tengah.'], ['Mod', 'Nilai paling kerap', 'Mod ialah nilai yang paling banyak muncul.'], ['Sisihan piawai', 'Selerakan data dari min', 'Sisihan piawai mengukur selerakan.']] }) },
+  game: gameStat, gameNama: 'Imbangkan papan'
+};
+
+/* Algebra dan Indeks asas berkongsi enjin latihan, feedback dan progress. */
+function soalanAlgebra(aras) {
+  const a = rand(2, 8), b = rand(2, 12), x = rand(2, 10), jumlah = a * x + b;
+  return { skill: 'algebra-linear', q: `<span class="tag">${aras === 4 ? 'Bengkel: kos bahan' : 'Persamaan linear'}</span><h3 style="margin-top:12px">${aras === 4 ? `Kos ${a} komponen sama harga dan caj tetap RM${b} ialah RM${jumlah}. Cari harga satu komponen, x.` : `Selesaikan ⟦${a}x + ${b} = ${jumlah}⟧.`}</h3>`,
+    contoh: '⟦3x + 4 = 19⟧<ol class="jk"><li>Tolak 4 pada kedua-dua belah: ⟦3x = 15⟧</li><li>Bahagi kedua-dua belah dengan 3: ⟦x = 5⟧</li></ol>',
+    steps: [{label: 'Operasi pertama untuk mengasingkan sebutan x?', opts: kocok([{t:`Tolak ${b} pada kedua-dua belah`,ok:true},{t:`Tambah ${b} pada sebelah kanan sahaja`,tag:'alimbang',msg:'Persamaan mesti kekal seimbang. Tolak caj tetap pada kedua-dua belah.'}])},
+      {label:`Kira ${jumlah} − ${b}`,ans:a*x,pre:`${a}x =`},
+      {label:'Cari nilai x',akhir:true,pre:'x =',ans:x,traps:[{v:a*x,tag:'albahagi',msg:`Itu nilai ${a}x. Bahagikan dengan ${a} untuk mendapatkan satu x.`},{v:(jumlah+b)/a,tag:'alimbang',msg:`Anda menambah ${b}. Gunakan operasi songsang: tolak ${b}, kemudian bahagi dengan ${a}.`}]}],
+    hints:['Persamaan seperti neraca: operasi yang sama pada kedua-dua belah.',`tolak ${b} daripada ${jumlah}.`,'Bahagi baki dengan pekali x.'], work:[`⟦${a}x + ${b} = ${jumlah}⟧`,`⟦${a}x = ${jumlah} − ${b} = ${a*x}⟧`,`⟦x = [${a*x}|${a}] = ${x}⟧`,`Semak: ⟦${a} × ${x} + ${b} = ${jumlah}⟧`], data:{a,b,x,jumlah} };
+}
+function soalanIndeks(aras) {
+  const a = rand(2,4), m = rand(1,3), n = rand(1,3), kuasa = m+n;
+  return {skill:'indeks-darab',q:`<span class="tag">${aras === 4 ? 'Penyimpanan data' : 'Hukum indeks'}</span><h3 style="margin-top:12px">${aras === 4 ? `Ada ${a}^${m} folder dengan ${a}^${n} fail dalam setiap folder. Nyatakan jumlah fail sebagai kuasa bagi ${a}.` : `⟦${a}^{${m}} × ${a}^{${n}} = ${a}^{k}⟧. Cari k.`}</h3>`,
+    contoh:'⟦2² × 2³ = 2^{2 + 3} = 2⁵⟧. Ada 2 faktor daripada 2² dan 3 faktor daripada 2³, jadi 5 faktor semuanya.',
+    steps:[{label:'Apabila asas sama didarab, apa berlaku pada indeks?',opts:kocok([{t:'Tambah indeks',ok:true},{t:'Darab indeks',tag:'indarab',msg:'Darab indeks digunakan untuk kuasa kepada kuasa. Di sini dua kuasa berasas sama didarab, jadi tambah indeks.'}])},{label:'Cari indeks k, bukan nilai keseluruhan',akhir:true,pre:'k =',ans:kuasa,traps:[{v:m*n,tag:'indarab',msg:`Gabungkan bilangan faktor: ${m} + ${n}, bukan ${m} × ${n}.`},{v:a**kuasa,tag:'indnilai',msg:`Itu jumlah fail. Soalan meminta indeks k dalam ${a}^k, iaitu bilangan faktor ${a}.`}]}],
+    hints:['Tulis setiap kuasa sebagai darab berulang.',`kira ${m} + ${n}.`,'Asas kekal sama; indeks sahaja ditambah.'],work:[`⟦${a}^{${m}} × ${a}^{${n}}⟧`,`⟦= ${a}^{${m} + ${n}} = ${a}^{${kuasa}}⟧`,`⟦k = ${kuasa}⟧`],data:{a,m,n,kuasa}};
+}
+function simAsas(el, siap, indeks) {
+  let ramal = '';
+  el.innerHTML = `<div class="kad sempit"><h2>${indeks ? 'Makmal faktor' : 'Neraca persamaan'}</h2><div class="ramal lk"></div><div class="uji" hidden><label>${indeks ? 'Bilangan faktor tambahan n' : 'Nilai x'}<input type="range" min="1" max="8" value="1"></label><div class="paparan" aria-live="polite"></div><button class="utama semak-sim">Uji sasaran</button><div class="fbx" aria-live="polite"></div></div></div>`;
+  pasangPilih($('.ramal',el),indeks ? 'Ramalkan: apabila 2² didarab dengan 2³, indeks jawapan menjadi lebih besar atau lebih kecil?' : 'Ramalkan: dalam 3x + 4 = 19, jika x bertambah, nilai sebelah kiri akan…', [{t:'Bertambah'},{t:'Berkurang'}], o => {
+    ramal = o.t; $('.uji',el).hidden = false;
+    const r = $('input',el), d = () => { const v = +r.value; $('.paparan',el).innerHTML = indeks ? `<p class="hint">2² × 2<sup>${v}</sup> = 2<sup>${2+v}</sup></p><div class="data">${Array.from({length:2+v},()=>'<span>2</span>').join('')}</div><p>Sasaran: bina 2⁶. Setiap kotak ialah satu faktor 2.</p>` : `<svg class="raj" viewBox="0 0 400 160" role="img" aria-label="Sebelah kiri ${3*v+4}, sebelah kanan 19"><path d="M200 90l-26 48h52z" fill="#B79CF5"/><g transform="rotate(${Math.max(-12,Math.min(12,19-(3*v+4)))} 200 90)"><path d="M65 90H335" stroke="#24123F" stroke-width="8"/><text x="65" y="65">${3*v+4}</text><text x="300" y="65">19</text></g></svg><p>3 × ${v} + 4 = <b>${3*v+4}</b>. Sasaran: seimbangkan dengan 19.</p>`; }; r.oninput = d; d();
+    $('.semak-sim',el).onclick = () => { const ok = +r.value === (indeks ? 4 : 5); $('.fbx',el).innerHTML = `<div class="fb ${ok?'ok':'no'}">${ok ? `Sasaran dicapai! ${indeks?'2 + 4 = 6.':'3 × 5 + 4 = 19.'} Ramalan ${ramal === 'Bertambah' ? 'anda tepat' : 'boleh diperbaiki: nilainya bertambah'}.` : indeks ? 'Kita sudah ada 2 faktor. Berapa lagi diperlukan untuk cukup 6?' : 'Tolak 4 daripada 19 dahulu, kemudian bahagikan dengan 3.'}</div>`; if(ok) siap(); };
+  });
+}
+function gameAsas(el, indeks) {
+  let n=0, skor=0;
+  const main=()=>{ if(n===5){el.innerHTML=`<div class="kad sempit"><h2>${skor} daripada 5 betul sendiri</h2><p>Cuba semula untuk mengukuhkan kemahiran.</p><button class="utama">Main lagi</button></div>`;$('button',el).onclick=()=>gameAsas(el,indeks);return;} const q=(indeks?soalanIndeks:soalanAlgebra)(3);el.innerHTML=`<p class="tag">Misi ${n+1} daripada 5</p><div class="soalan" style="margin-top:14px"></div>`;pasangSoalan($('.soalan',el),q,5,ok=>{n++;if(ok)skor++;main();}); };main();
+}
+function modulAsas(indeks) {
+  const id=indeks?'indeks':'algebra', skill=indeks?'indeks-darab':'algebra-linear', gen=indeks?soalanIndeks:soalanAlgebra;
+  const urutan=indeks?['Pastikan asas sama','Tambah indeks','Kekalkan asas']:['Tolak pemalar pada kedua-dua belah','Bahagi kedua-dua belah dengan pekali x','Gantikan x untuk menyemak'];
+  return {id,nama:indeks?'Indeks asas':'Algebra asas',en:indeks?'Indices: multiplication':'Algebra: linear equations',t:indeks?'#F59BD0':'#B79CF5',tl:indeks?'#FFE6F5':'#EFE8FF',skills:{[skill]:indeks?'Darab kuasa berasas sama':'Persamaan linear'},
+    asas:[[indeks?'Kuasa ialah darab berulang':'x ialah nilai yang belum diketahui',indeks?'<p>2³ = 2 × 2 × 2 = 8. Asasnya 2; indeksnya 3.</p>':'<p>Dalam x + 3 = 8, cari nombor yang apabila ditambah 3 menjadi 8.</p>',indeks?'Berapakah 2³?':'Berapakah x dalam x + 3 = 8?',indeks?[{t:'8',ok:true},{t:'6',ok:false,msg:'Kuasa tiga bermaksud tiga faktor 2, bukan 2 × 3.'}]:[{t:'5',ok:true},{t:'11',ok:false,msg:'Gunakan operasi songsang: 8 − 3.'}]]],
+    situasi:()=>`<div class="kad sempit"><span class="tag">Situasi harian</span><h1 style="margin-top:12px">${indeks?'Fail yang berganda':'Berapakah harga satu komponen?'}</h1><p>${indeks?'4 folder, setiap satu mengandungi 8 fail. Kedua-dua nombor boleh ditulis sebagai kuasa 2. Bagaimana kita menggabungkan faktor?':'Tiga komponen dan caj RM4 berjumlah RM19. Kita boleh menggunakan persamaan 3x + 4 = 19 untuk mencari harga satu komponen.'}</p></div>`,
+    sim:(el,siap)=>simAsas(el,siap,indeks),nota:()=>[{h:indeks?'<h2>Kira faktor, bukan darab indeks</h2><p>⟦a^{m} × a^{n} = a^{m + n}⟧ untuk asas yang sama.</p><div class="data"><span>2</span><span>2</span><span>2</span><span>2</span><span>2</span></div><p>2² × 2³ mempunyai 5 faktor 2: jawapannya 2⁵.</p>':'<h2>Kekalkan keseimbangan</h2><p>⟦3x + 4 = 19⟧</p><p>Tolak 4 pada kedua-dua belah: ⟦3x = 15⟧.</p><p>Bahagi kedua-dua belah dengan 3: ⟦x = 5⟧.</p><p>Semak: ⟦3 × 5 + 4 = 19⟧.</p>'}],gens:{asas:gen},genNama:{asas:indeks?'Hukum darab indeks':'Persamaan linear'},kunciGen:{[indeks?'darab':'linear']:'asas'},
+    lain:{susun:()=>({skill,q:'<h3>Susun langkah penyelesaian.</h3>',baris:urutan,petua:urutan.map(x=>'Fikirkan langkah ini: '+x)}),silap:()=>({skill,q:'<h3>Cari langkah pertama yang salah.</h3>',baris:indeks?['2² × 2³','2^(2 × 3)','2⁶']:['3x + 4 = 19','3x = 19 + 4','x = 23/3'],salah:1,terang:indeks?'Tambah indeks untuk darab berasas sama: 2 + 3 = 5.':'Tolak 4 pada kedua-dua belah: 3x = 15, jadi x = 5.'}),padan:()=>({skill,tag:indeks?'indarab':'alimbang',q:'<h3>Padankan operasi dengan maksudnya.</h3>',pasang:indeks?[['2³','2 × 2 × 2','Indeks ialah bilangan faktor.'],['2² × 2³','2⁵','Tambah indeks apabila asas sama.']]:[['x + 3 = 8','x = 5','Tolak 3 pada kedua-dua belah.'],['3x = 15','x = 5 juga','Bahagi kedua-dua belah dengan 3.']]}),label:()=>({skill,tag:indeks?'indnilai':'albahagi',q:indeks?'<h3>Tekan indeks dalam 2³.</h3>':'<h3>Tekan pekali x dalam 3x + 4.</h3>',fig:`<div class="data"><button data-l="a">${indeks?'2':'3'}</button><button data-l="b">${indeks?'3':'4'}</button></div>`,jawab:indeks?'b':'a',okmsg:indeks?'3 menunjukkan bilangan faktor 2.':'3 mendarab x, jadi 3 ialah pekali.',msg:{_:indeks?'Asas ialah 2. Indeks ialah nombor kuasa di atas.':'Pemalar 4 tidak mendarab x. Cari nombor di hadapan x.'}})},game:el=>gameAsas(el,indeks)};
+}
+const ALGEBRA = modulAsas(false), INDEKS = modulAsas(true);
+
+/* GALERI: homepage, navigasi, progress dan paparan pensyarah */
+const MOD = { trig: TRIG, stat: STAT, algebra: ALGEBRA, indeks: INDEKS }, H = 'https://farahdina19.github.io/';
+/* Kad topik */
+const TOPIK = [
+  { id: 'trig', n: 'Trigonometri', en: 'Trigonometry', w: '#FF8A7A', l: '#FFE6E1', d: 'Kenal sisi, pilih nisbah, cari sisi dan sudut.', b: ['SIMULASI', 'GAME'], u: H + 'interactive-trigonometry-solver/' },
+  { id: 'stat', n: 'Statistik', en: 'Statistics', w: '#5FD6CA', l: '#DDF6F2', d: 'Min, median, mod dan sisihan piawai.', b: ['SIMULASI', 'GAME'], u: H + 'STATISTICS_PROBABILITY/' },
+  { id: 'algebra', n: 'Algebra', en: 'Algebra', w: '#B79CF5', l: '#EFE8FF', d: 'Baharu: persamaan linear berpandu. Polinomial dan pecahan separa dalam modul asal.', b: ['SIMULASI'], u: H + 'ALGEBRA/' },
+  { id: 'indeks', n: 'Indeks & Logaritma', en: 'Indices & Logarithms', w: '#F59BD0', l: '#FFE6F5', d: 'Baharu: hukum darab indeks berpandu. Logaritma dan topik lanjutan dalam modul asal.', b: ['SIMULASI'], u: H + 'IndicesLogarithms/' },
+  { n: 'Nombor Kompleks', en: 'Complex Numbers', w: '#FFC93C', l: '#FFF3CF', d: 'Operasi, rajah Argand dan bentuk polar.', b: ['RAJAH INTERAKTIF'], u: H + 'Complex-number/' },
+  { n: 'Vektor', en: 'Vectors', w: '#8DBBFF', l: '#E3EFFF', d: 'Penambahan vektor, komponen dan paduan.', b: ['SIMULASI'], u: H + 'vector-learning-platform/' },
+  { n: 'Pembezaan', en: 'Differentiation', w: '#FFB36B', l: '#FFEEDC', d: 'Terbitan, teknik pembezaan dan garis tangen.', b: ['SIMULASI'], u: H + 'DIFFERENTIATION/' },
+  { n: 'Pengamiran', en: 'Integration', w: '#A9D86E', l: '#EFF8E1', d: 'Songsangan pembezaan, luas dan teknik pengamiran.', b: ['SIMULASI'], u: H + 'INTEGRATION/' },
+  { n: 'Persamaan Pembezaan', en: 'Ordinary Differential Equations', w: '#9ADDEB', l: '#E4F7FB', d: 'Pemisahan pemboleh ubah dan faktor pengamiran.', b: ['SIMULASI'], u: H + 'ode/' },
+  { n: 'Geometri', en: 'Geometry', w: '#E6B58A', l: '#FBEEDF', d: 'Garis, sudut, perimeter, luas dan bentuk 3D.', b: ['SIMULASI', 'GAME'], u: H + 'Geometry-Lab/' }];
+const AKAN = ['Aritmetik', 'Geometri Koordinat', 'Aplikasi Pembezaan'];
+const LANGKAH = [['asas', 'Mula dari asas'], ['situasi', 'Situasi'], ['simulasi', 'Simulasi'], ['nota', 'Nota visual'], ['contoh', 'Contoh'], ['latihan', 'Latihan'], ['game', 'Game'], ['semak', 'Semak faham']];
+const app = $('#app'); let S = { m: null, l: 'utama' }, LT = { aras: 1, gen: null, jenis: 'taip' };
+const pergi = h => { if (location.hash === '#' + h) papar(); else location.hash = h; };
+const ulang = t => { const [, m, k] = KESILAPAN[t]; if (!m) return pergi('utama'); const M = MOD[m]; LT = M.kunciGen[k] ? { aras: 2, gen: M.kunciGen[k], jenis: 'taip' } : { aras: 1, gen: null, jenis: k === 'sisi' ? 'label' : 'padan' }; pergi(m + '-latihan'); };
+const lawat = (m, l) => { (P.lawat[m] ||= {})[l] = 1; simpan(); jalur(); };
+function jalur() { const j = $('.langkah'); if (!j || !S.m) return; const v = P.lawat[S.m.id] || {}; $$('button', j).forEach(b => b.classList.toggle('sudah', !!v[b.dataset.l])); }
+
+function papar() {
+  const h = location.hash.slice(1) || 'utama', [a, b] = h.split('-'); $('#kamus').hidden = true;
+  S = MOD[a] ? { m: MOD[a], l: LANGKAH.some(x => x[0] === b) ? b : 'topik' } : { m: null, l: ['progres', 'pensyarah'].includes(a) ? a : 'utama' };
+  const r = document.documentElement.style, M = S.m; r.setProperty('--t', M ? M.t : '#FFC93C'); r.setProperty('--tl', M ? M.tl : '#FFF0CC');
+  $('#subjudul').textContent = M ? M.nama : 'Matematik Interaktif'; if (!M) $('#subjudul').insertAdjacentHTML('beforeend', '<span> · IKM Lumut</span>'); $('#istilah').setAttribute('aria-pressed', P.en); $('#istilah').textContent = P.en ? 'English terms: ON' : 'English terms';
+  if (M) modul(M); else ({ utama, progres, pensyarah })[S.l]();
+  const i = LANGKAH.findIndex(x => x[0] === S.l); $('#nseb').disabled = !M || S.l === 'topik'; $('#nsel').disabled = !M || i === LANGKAH.length - 1;
+  window.scrollTo(0, 0); document.title = (M ? M.nama + ' · ' : '') + 'Galeri Matematik Interaktif';
+}
+
+/* ---------- Homepage: sambung belajar, topik, akan datang ---------- */
+function ilustrasiTopik(t, i) {
+  const simbol = ['θ', 'x̄', 'x', '2³', 'i', '→', 'dy/dx', '∫', "y′", 'π'][i];
+  return `<svg class="topik-seni" viewBox="0 0 300 104" aria-hidden="true"><ellipse cx="150" cy="91" rx="70" ry="8" fill="#24123F" opacity=".09"/><path d="M92 24l58-19 58 19-58 20z" fill="white" stroke="#24123F" stroke-width="2"/><path d="M92 24l58 20v45L92 69z" fill="${t.w}" stroke="#24123F" stroke-width="2"/><path d="M150 44l58-20v45l-58 20z" fill="${t.w}" stroke="#24123F" stroke-width="2"/><path d="M150 44l58-20v45l-58 20z" fill="#24123F" opacity=".12"/><text x="149" y="29" text-anchor="middle" fill="#24123F" font-size="22" font-weight="800">${simbol}</text><circle cx="62" cy="41" r="8" fill="${t.w}"/><path d="M235 52h14m-7-7v14" stroke="#24123F" stroke-width="2"/></svg>`;
+}
+function utama() {
+  const L = P.last && MOD[P.last.m], u = kesilapanUtama().filter(([k]) => KESILAPAN[k][1]).slice(0, 2);
+  app.innerHTML = `<div class="tajuk"><div class="w"><div class="duo" style="align-items:center"><div><span class="tag">TEROKA · CUBA · FAHAM</span><h1 style="margin-top:14px">${L ? 'Sambung belajar' : 'Matematik boleh disentuh'}</h1>
+    <p style="margin:10px 0 16px;font-size:18px">${L ? `Kali terakhir: ${L.nama}, ${LANGKAH.find(x => x[0] === P.last.l)?.[1] || 'topik'}.` : 'Cuba dahulu, kemudian faham. Mula dengan satu tangga dan satu sudut.'}</p>
+    <div class="baris"><button class="utama" data-p="${L ? P.last.m + '-' + P.last.l : 'trig-simulasi'}">${L ? 'Sambung' : 'Cuba simulasi tangga'}</button><button data-p="${L ? P.last.m : 'trig-asas'}">${L ? 'Lihat semua langkah' : 'Mula dari asas'}</button></div></div>
+    <div class="kad hero-rajah" style="padding:10px"><div class="baris" style="padding:8px"><span class="tag">Makmal tangga</span><button id="hero-mod" aria-pressed="false">Lihat 3D</button></div><svg class="raj" id="hero" viewBox="0 0 400 320" role="img"></svg><label class="kecil" style="display:block;padding:0 8px">Gerakkan sudut<input type="range" id="hero-sudut" min="20" max="78" value="52"></label></div></div></div></div>
+  <div class="w">${u.length ? `<section class="kad" style="background:var(--bantu)"><h2>Jom ulang</h2><div class="baris" style="margin-top:12px">${u.map(([k, v]) => `<button data-u="${k}">${KESILAPAN[k][0]} (${v} kali)</button>`).join('')}</div></section>` : ''}
+    <section class="laluan"><span class="tag">BELAJAR IKUT RENTAK ANDA</span><h2 style="margin-top:12px">Satu langkah, satu kefahaman</h2><p>Pilih asas jika masih keliru. Cuba simulasi, lihat contoh, kemudian jawab sendiri.</p><div class="baris">${["Situasi", "Simulasi", "Nota visual", "Contoh", "Latihan", "Game", "Semak faham"].map((n,i)=>`<span class="tag">${i+1}. ${n}</span>`).join("")}</div></section><section id="topik"><h2 style="margin-bottom:8px">Pilih topik</h2><p class="kecil">Empat modul berpandu tersedia. Topik lain membuka modul asal.</p>
+    <div class="grid">${TOPIK.map(t => { const M = MOD[t.id]; return `<article class="kad kt" style="--warna:${t.w};--tl:${t.w};background:${t.l}">${ilustrasiTopik(t, TOPIK.indexOf(t))}<div class="baris"><h3 style="margin-right:auto">${t.n}</h3>${t.b.map(b => `<span class="tag">${b}</span>`).join('')}</div><span class="kecil" lang="en">${t.en}</span><p>${t.d}</p>${M ? `<div class="kecil">${Object.keys(M.skills).filter(k => status(k)[0] === 'Boleh jawab sendiri').length} daripada ${Object.keys(M.skills).length} kemahiran sudah dikuasai</div><button class="utama" data-p="${t.id}" style="margin-top:auto">Belajar berpandu</button><a class="kecil" href="${t.u}">Buka modul asal</a>` : `<span class="kecil">Pengalaman modul asal</span><a class="btn" href="${t.u}">Buka modul asal</a>`}</article>`; }).join('')}</div></section>
+    <section><h2>Akan datang</h2><div class="baris" style="margin-top:12px">${AKAN.map(a => `<span class="tag" style="font-size:16px;padding:8px 16px">${a}</span>`).join('')}</div></section>
+    <section class="baris"><button data-p="progres">Progress saya</button><button data-p="pensyarah">Paparan pensyarah</button></section><p class="kecil">Dibangunkan oleh Pn. Farah Ardina, Institut Kemahiran MARA Lumut</p></div>`;
+  let d3 = false; const hs = $('#hero-sudut'), d = () => lukisTangga($('#hero'), 5, +hs.value, { nilai: true, d3, yaw: 35 }); hs.oninput = d; $('#hero-mod').onclick = e => { d3 = !d3; e.target.setAttribute('aria-pressed', d3); e.target.textContent = d3 ? 'Lihat 2D' : 'Lihat 3D'; d(); }; d();
+  $$('[data-u]', app).forEach(b => b.onclick = () => ulang(b.dataset.u));
+}
+
+/* ---------- Modul: aliran yang sama untuk semua topik ---------- */
+function modul(M) {
+  const l = S.l; if (l !== 'topik') { P.last = { m: M.id, l }; simpan(); }
+  app.innerHTML = `<div class="w"><div class="langkah" role="navigation" aria-label="Langkah belajar">${LANGKAH.map(([k, n]) => `<button data-l="${k}" data-p="${M.id}-${k}" ${k === l ? 'aria-current="step"' : ''}>${n}</button>`).join('')}</div><div id="isi"></div></div>`;
+  jalur(); const c = $('.langkah [aria-current]'); if (c) c.parentElement.scrollLeft = c.offsetLeft - 60;
+  const e = $('#isi'), siap = () => lawat(M.id, l), terus = t => { const n = LANGKAH[LANGKAH.findIndex(x => x[0] === l) + 1]; return `<div class="baris sempit" style="margin-top:18px"><button class="utama" data-p="${M.id}-${n[0]}">${t || 'Teruskan: ' + n[1]}</button></div>`; };
+  ({
+    topik() { e.innerHTML = `<h1>${M.nama}</h1><p class="kecil">${M.en}</p><section><h2>Kemahiran anda</h2><div class="grid" style="margin-top:12px">${Object.entries(M.skills).map(([k, n]) => `<div class="kad"><h3 style="margin-bottom:8px">${n}</h3>${lencana(k)}<p class="kecil" style="margin:10px 0 0">${(P.skills[k]?.cuba || 0)} percubaan, ${(P.skills[k]?.betul || 0)} betul tanpa bantuan</p></div>`).join('')}</div><p class="kecil" style="margin-top:12px">“Boleh jawab sendiri” diberi selepas 2 jawapan betul berturut-turut tanpa petunjuk.</p></section><section><h2>Langkah belajar</h2><div class="pilih" style="margin-top:12px">${LANGKAH.map(([k, n], i) => `<button data-p="${M.id}-${k}">${i ? i + '. ' : ''}${n}${k === 'asas' ? ' (jika perlu)' : ''}</button>`).join('')}</div></section>`; },
+    asas() { let i = 0; const p = () => { const [t, h, q, o] = M.asas[i]; e.innerHTML = `<div class="kad sempit"><span class="tag">Asas ${i + 1} daripada ${M.asas.length}</span><h2 style="margin:12px 0">${t}</h2>${h}<div class="q lk"></div><div class="nx baris" style="margin-top:14px"></div></div>`; pasangPilih($('.q', e), q, kocok(o), () => { const b = document.createElement('button'); b.className = 'utama'; const akhir = i === M.asas.length - 1; b.textContent = akhir ? 'Siap. Ke Situasi' : 'Seterusnya'; b.onclick = () => { if (akhir) { siap(); pergi(M.id + '-situasi'); } else { i++; p(); scrollTo(0, 0); } }; $('.nx', e).append(b); }); }; p(); },
+    situasi() { e.innerHTML = M.situasi() + terus('Cuba sendiri dalam simulasi'); siap(); },
+    simulasi() { e.innerHTML = '<div class="s"></div>' + terus(); M.sim($('.s', e), siap); },
+    nota() { pasangKad(e, M.nota(), () => { Object.keys(M.skills).forEach(k => skil(k).baca = 1); siap(); pergi(M.id + '-contoh'); }); },
+    contoh() { let g = Object.keys(M.gens)[0]; const p = () => { const q = M.gens[g](1); let n = 1; e.innerHTML = `${cip(Object.entries(M.genNama), g, 'g')}<div class="duo"><div class="kad">${q.q}${q.fig || ''}</div><div class="kad"><h3>Jalan kerja</h3><ol class="jk" style="font-size:19px;margin-top:10px"></ol><div class="baris" style="margin-top:14px"><button class="utama nx">Langkah seterusnya</button><button class="br">Contoh lain</button></div></div></div>${terus('Giliran anda: Latihan')}`; const d = () => { $('.jk', e).innerHTML = q.work.slice(0, n).map(x => `<li>${x}</li>`).join(''); if (n >= q.work.length) { $('.nx', e).hidden = true; siap(); } }; d(); $('.nx', e).onclick = () => { n++; d(); }; $('.br', e).onclick = p; $$('[data-g]', e).forEach(b => b.onclick = () => { g = b.dataset.g; p(); }); }; p(); },
+    latihan() { latihan(M, e, siap); },
+    game() { M.game(e); siap(); },
+    semak() { semakFaham(M, e, siap); }
+  })[l]();
+}
+const cip = (a, kini, d) => `<div class="baris" style="margin-bottom:14px">${a.map(([k, n]) => `<button data-${d}="${k}" aria-pressed="${k == kini}" style="${k == kini ? 'background:var(--t)' : ''}">${n}</button>`).join('')}</div>`;
+const JENIS = [['taip', 'Taip jawapan'], ['silap', 'Cari kesilapan'], ['susun', 'Susun langkah'], ['padan', 'Padankan'], ['label', 'Tekan jawapan']], ARAS = [[1, '1. Ikut contoh'], [2, '2. Lengkapkan langkah'], [3, '3. Cuba sendiri'], [4, '4. Aplikasi harian']];
+function latihan(M, e, siap) {
+  if (!M.gens[LT.gen]) LT.gen = Object.keys(M.gens)[0];
+  const pil = (id, t, a, k) => `<label>${t}<select id="l-${id}">${a.map(([v, n]) => `<option value="${v}" ${v == k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  e.innerHTML = `<div class="pilihan-latihan">${pil('jenis', 'Jenis latihan', JENIS, LT.jenis)}${LT.jenis === 'taip' ? pil('gen', 'Kemahiran', Object.entries(M.genNama), LT.gen) + pil('aras', 'Tahap bantuan', ARAS, LT.aras) : ''}</div><div class="z"></div>`;
+  $$('.pilihan-latihan select', e).forEach(x => x.onchange = () => { const k = x.id.slice(2); LT[k] = k === 'aras' ? +x.value : x.value; latihan(M, e, siap); $('#' + x.id)?.focus(); });
+  const z = $('.z', e), lagi = () => { siap(); latihan(M, e, siap); };
+  if (LT.jenis === 'taip') pasangSoalan(z, M.gens[LT.gen](LT.aras), LT.aras, lagi); else ({ silap: pasangCari, susun: pasangSusun, padan: pasangPadan, label: pasangLabel })[LT.jenis](z, M.lain[LT.jenis](), lagi);
+}
+function semakFaham(M, e, siap) {
+  const g = Object.keys(M.gens), h = []; let tg = [];
+  const p = () => {
+    if (h.length === 5) { const n = h.filter(x => x[1]).length, u = [...new Set(tg)].filter(t => KESILAPAN[t][1]).slice(0, 2); siap(); e.innerHTML = `<div class="kad sempit"><h2>${n} daripada 5 betul tanpa bantuan</h2><ul class="jk" style="margin-top:12px">${h.map(x => `<li>${M.genNama[x[0]]}: ${x[1] ? '✓ betul' : '✎ perlu ulang'}</li>`).join('')}</ul>${u.length ? `<div class="hint"><b>Cadangan ulang kaji</b><div class="baris" style="margin-top:10px">${u.map(t => `<button data-u="${t}">${KESILAPAN[t][0]}</button>`).join('')}</div></div>` : ''}<div class="baris" style="margin-top:16px"><button class="utama lg">Semak sekali lagi</button><button data-p="${M.id}">Lihat kemahiran saya</button></div></div>`; $('.lg', e).onclick = () => semakFaham(M, e, siap); $$('[data-u]', e).forEach(b => b.onclick = () => ulang(b.dataset.u)); return; }
+    const k = g[h.length % g.length], q = M.gens[k](3); e.innerHTML = `<div class="baris" style="margin-bottom:12px"><span class="tag">Soalan ${h.length + 1} daripada 5</span><span class="kecil">Sekali cuba, tanpa petunjuk.</span></div><div class="z"></div>`;
+    pasangSoalan($('.z', e), q, 5, (ok, t) => { h.push([k, ok]); tg.push(...t); p(); scrollTo(0, 0); });
+  }; p();
+}
+
+/* ---------- Progress ---------- */
+const eksport = () => btoa(unescape(encodeURIComponent(JSON.stringify({ ...P, eksport: new Date().toISOString() }))));
+function bacaProgres(t) { t = String(t).trim(); let o; try { o = JSON.parse(t); } catch (e) { try { o = JSON.parse(decodeURIComponent(escape(atob(t)))); } catch (e) { return null; } } const rekodSah = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  if (!rekodSah(o) || o.v !== 1 || !rekodSah(o.skills) || !rekodSah(o.mist) || !Array.isArray(o.log)) return null;
+  const b = { ...kosong(), nama: String(o.nama || '').slice(0, 30), kelas: String(o.kelas || '').slice(0, 30), en: !!o.en, eksport: String(o.eksport || '') }, no = x => typeof x === 'number' && Number.isFinite(x) ? Math.max(0, Math.min(1e5, Math.floor(x))) : 0;
+  for (const m of Object.values(MOD)) for (const k in m.skills) if (rekodSah(o.skills[k])) b.skills[k] = Object.fromEntries(['baca', 'cuba', 'betul', 'solo', 'bantu', 'salah'].map(f => [f, no(o.skills[k][f])]));
+  for (const k in KESILAPAN) if (o.mist[k]) b.mist[k] = no(o.mist[k]);
+  b.log = o.log.slice(-400).filter(x => x && typeof x === 'object').map(x => ({ w: String(x.w).slice(0, 30), s: String(x.s).slice(0, 30), ok: x.ok ? 1 : 0, b: x.b ? 1 : 0, k: Array.isArray(x.k) ? x.k.filter(t => Object.hasOwn(KESILAPAN, t)) : [] }));
+  for (const [k, s] of Object.entries(b.skills)) {
+    s.betul = Math.min(s.betul, s.cuba); s.bantu = Math.min(s.bantu, s.cuba);
+    let berturut = 0; for (const x of b.log.filter(x => x.s === k).reverse()) { if (!x.ok || x.b || x.k.length) break; berturut++; }
+    s.solo = Math.min(s.solo, s.betul, berturut);
+  }
+  for (const m in MOD) { b.lawat[m] = {}; LANGKAH.forEach(([l]) => { if (o.lawat?.[m]?.[l]) b.lawat[m][l] = 1; }); if (o.rekod?.[m]) b.rekod[m] = no(o.rekod[m]); }
+  if (o.last && MOD[o.last.m] && LANGKAH.some(x => x[0] === o.last.l)) b.last = { m: o.last.m, l: o.last.l };
+  return b; }
+const salin = (t, el) => { const ok = () => el.textContent = 'Disalin. Simpan kod ini di tempat selamat.', manual = () => { const a = $('#kodprogres'); if (a) { a.value = t; a.focus(); a.select(); } el.textContent = 'Pilih dan salin kod dalam kotak di bawah.'; }; try { navigator.clipboard.writeText(t).then(ok, manual); } catch (e) { manual(); } };
+const dalamClaude = /claude/.test(location.hostname); // muat turun fail tidak dibenarkan dalam pratonton
+function muatTurun(nama, isi, jenis) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([isi], { type: jenis })); a.download = nama; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function progres() {
+  const u = kesilapanUtama(), mx = u[0]?.[1] || 1;
+  app.innerHTML = `<div class="w"><section><h1>Progress saya</h1></section><section class="kad"><h2>Nama panggilan dan kelas</h2><p class="kecil">Guna nama panggilan atau kod, bukan nama penuh atau nombor kad pengenalan.</p><div class="baris"><input id="pnama" maxlength="30" placeholder="Nama panggilan" aria-label="Nama panggilan" value="${esc(P.nama)}"><input id="pkelas" maxlength="30" placeholder="Kelas" aria-label="Kelas" value="${esc(P.kelas)}"></div></section>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${Object.values(MOD).map(M => `<section class="kad" style="margin:0"><h2>${M.nama}</h2><table>${Object.entries(M.skills).map(([k, n]) => `<tr><td>${n}</td><td style="text-align:right">${lencana(k)}</td></tr>`).join('')}</table></section>`).join('')}</div>
+  <section class="kad"><h2>Kesilapan yang dikesan</h2>${u.length ? u.slice(0, 6).map(([k, v]) => `<div style="margin-top:12px"><div class="baris" style="justify-content:space-between"><b>${KESILAPAN[k][0]}</b><span>${v} kali</span></div><div class="bar"><i style="width:${v / mx * 100}%"></i></div>${KESILAPAN[k][1] ? `<button data-u="${k}" style="margin-top:8px">Jom ulang</button>` : ''}</div>`).join('') : '<p style="margin-top:8px">Belum ada. Cuba beberapa soalan dalam Latihan dahulu.</p>'}</section>
+  <section class="kad"><h2>Bawa progress ke telefon atau laptop lain</h2><ol class="jk"><li>Di sini, simpan progress.</li><li>Di peranti lain, buka halaman ini dan muat masuk.</li></ol><div class="baris"><button class="utama sl">Salin kod progress</button>${dalamClaude ? '' : '<button class="mt">Simpan sebagai fail</button>'}${SHEET_URL ? '<button class="hs">Hantar kepada pensyarah</button>' : ''}</div><p class="st kecil" role="status" style="margin-top:10px"></p><label for="kodprogres"><b>Muat masuk</b></label><textarea id="kodprogres" rows="3" style="width:100%;margin-top:6px" placeholder="Tampal kod progress di sini"></textarea><div class="baris" style="margin-top:8px"><button class="mk">Muat masuk kod</button><label class="btn">Pilih fail<input type="file" id="fprogres" accept=".json,.txt" hidden></label><button class="pd">Padam progress</button></div></section></div>`;
+  $('#pnama').oninput = e => { P.nama = e.target.value; simpan(); }; $('#pkelas').oninput = e => { P.kelas = e.target.value; simpan(); };
+  $$('[data-u]', app).forEach(b => b.onclick = () => ulang(b.dataset.u)); const st = $('.st', app);
+  $('.sl', app).onclick = () => salin(eksport(), st); if ($('.mt', app)) $('.mt', app).onclick = () => muatTurun(`progress-${(P.nama || 'saya').replace(/[^\p{L}\d_-]/gu, '')}.json`, JSON.stringify({ ...P, eksport: new Date().toISOString() }), 'application/json');
+  const masuk = t => { const o = bacaProgres(t); if (!o) return st.textContent = 'Kod atau fail ini tidak dikenali. Progress anda tidak berubah.'; P = o; delete P.eksport; simpan(); papar(); $('.st', app).textContent = 'Progress berjaya dimuat masuk.'; };
+  $('.mk', app).onclick = () => masuk($('#kodprogres').value); $('#fprogres').onchange = async e => e.target.files[0] && masuk(await e.target.files[0].text());
+  const pd = $('.pd', app); pd.onclick = () => { if (pd.dataset.y) { P = kosong(); simpan(); papar(); } else { pd.dataset.y = 1; pd.textContent = 'Tekan sekali lagi untuk padam semua'; } };
+  if ($('.hs', app)) $('.hs', app).onclick = async () => { st.textContent = 'Menghantar...'; try { await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ nama: P.nama, kelas: P.kelas, skills: P.skills, mist: P.mist }) }); st.textContent = 'Permintaan dihantar. Pensyarah boleh semak dalam Google Sheet.'; } catch (e) { st.textContent = 'Tidak dapat dihantar. Semak internet, kemudian cuba lagi.'; } };
+}
+
+/* ---------- Paparan pensyarah: baca fail progress pelajar, tiada pelayan diperlukan ---------- */
+let KELAS = [], CONTOH = false;
+function pensyarah() {
+  const sk = Object.values(MOD).flatMap(M => Object.entries(M.skills)), kira = {}; KELAS.forEach(p => { for (const k in p.mist) if (p.mist[k]) kira[k] = (kira[k] || 0) + 1; }); const u = kesilapanUtama(kira);
+  const lemah = sk.map(([k, n]) => [n, KELAS.filter(p => (p.skills[k]?.cuba || 0) > 0).length, KELAS.filter(p => (p.skills[k]?.solo || 0) >= 2).length]);
+  app.innerHTML = `<div class="w"><section><h1>Paparan pensyarah</h1><p style="margin-top:10px">Pelajar simpan fail progress dan hantar kepada Madam. Muat masuk semua fail serentak di sini. Data dibaca dalam pelayar ini sahaja dan hilang apabila halaman ditutup.</p><div class="baris"><label class="btn utama">Pilih fail progress<input type="file" id="fkelas" multiple accept=".json,.txt" hidden></label><button class="ct">Lihat contoh data</button>${KELAS.length ? '<button class="cs">Salin jadual (CSV)</button><button class="ks">Kosongkan</button>' : ''}</div><label for="kodkelas" class="kecil" style="display:block;margin-top:14px">Atau tampal kod progress, satu kod setiap baris</label><textarea id="kodkelas" rows="2" style="width:100%"></textarea><button class="tk">Tambah kod</button><p class="st kecil" role="status"></p></section>
+  ${KELAS.length ? `${CONTOH ? '<p class="fb no">Ini contoh rekaan, bukan data pelajar sebenar.</p>' : ''}<section class="kad"><h2>${u.length ? 'Ajar semula dahulu: ' + KESILAPAN[u[0][0]][0].toLowerCase() : 'Tiada kesilapan dikesan'}</h2>${u.slice(0, 8).map(([k, v]) => `<div style="margin-top:12px"><div class="baris" style="justify-content:space-between"><b>${KESILAPAN[k][0]}</b><span>${v} daripada ${KELAS.length} pelajar</span></div><div class="bar"><i style="width:${v / KELAS.length * 100}%"></i></div></div>`).join('')}</section>
+  <section class="kad"><h2>Kemahiran</h2>${lemah.map(([n, c, s]) => `<div style="margin-top:12px"><div class="baris" style="justify-content:space-between"><b>${n}</b><span>${s} boleh jawab sendiri, ${c} sudah cuba</span></div><div class="bar"><i style="width:${s / KELAS.length * 100}%;background:var(--ok)"></i></div></div>`).join('')}</section>
+  <section class="kad"><h2>Pelajar</h2><div class="scroll"><table><tr><th>Nama panggilan</th><th>Kelas</th><th>Cubaan</th><th>Betul sendiri</th><th>Guna bantuan</th><th>Kesilapan utama</th></tr>${KELAS.map(p => `<tr>${baris(p).map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div></section>` : ''}</div>`;
+  const tambah = a => { if (CONTOH) { KELAS = []; CONTOH = false; } let g = 0; a.forEach(t => { const o = bacaProgres(t); if (!o) return g++; const i = KELAS.findIndex(p => p.nama && p.nama === o.nama && p.kelas === o.kelas); if (i >= 0) { if (o.eksport >= KELAS[i].eksport) KELAS[i] = o; } else KELAS.push(o); }); pensyarah(); $('.st', app).textContent = `${a.length - g} rekod dibaca${g ? `, ${g} tidak dikenali` : ''}. Rekod terbaharu digunakan jika nama dan kelas sama.`; };
+  $('#fkelas').onchange = async e => tambah(await Promise.all([...e.target.files].map(f => f.text()))); $('.tk', app).onclick = () => { const a = $('#kodkelas').value.split(/\n+/).filter(x => x.trim()); a.length && tambah(a); };
+  $('.ct', app).onclick = () => { const r = (nama, mist, s) => ({ ...kosong(), nama, kelas: 'Contoh', mist, skills: s, eksport: '' }), z = (c, b, s, h) => ({ baca: 1, cuba: c, betul: b, solo: s, bantu: h, salah: 0 }); KELAS = [r('Pelajar 1', { nisbah: 4, radian: 1 }, { 'trig-nisbah': z(8, 3, 0, 3), 'trig-carisisi': z(6, 2, 0, 2) }), r('Pelajar 2', { radian: 3 }, { 'trig-carisisi': z(9, 6, 2, 1), 'trig-sisi': z(4, 4, 4, 0) }), r('Pelajar 3', { nisbah: 2, bilangan: 2 }, { 'trig-nisbah': z(5, 2, 1, 1), 'stat-min': z(7, 4, 2, 1) }), r('Pelajar 4', { nisbah: 1, punca: 3 }, { 'stat-sp': z(6, 1, 0, 4), 'stat-min': z(5, 5, 5, 0) })]; CONTOH = true; pensyarah(); };
+  if (KELAS.length) { $('.ks', app).onclick = () => { KELAS = []; CONTOH = false; pensyarah(); }; $('.cs', app).onclick = () => { const q = x => { x = String(x); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; }, t = [['Nama panggilan', 'Kelas', 'Cubaan', 'Betul sendiri', 'Guna bantuan', 'Kesilapan utama'], ...KELAS.map(baris)].map(r => r.map(q).join(',')).join('\n'), st = $('.st', app); const m = () => { $('#kodkelas').value = t; $('#kodkelas').select(); st.textContent = 'Salin jadual dari kotak di atas.'; }; try { navigator.clipboard.writeText(t).then(() => st.textContent = 'Jadual disalin. Tampal dalam Sheets atau Excel.', m); } catch (e) { m(); } }; }
+}
+const baris = p => { const s = Object.values(p.skills), j = f => s.reduce((a, x) => a + (x[f] || 0), 0), u = kesilapanUtama(p.mist)[0]; return [p.nama || 'Tiada nama', p.kelas, j('cuba'), j('betul'), j('bantu'), u ? KESILAPAN[u[0]][0] : 'Tiada']; };
+
+/* ---------- Navigasi tetap: Galeri, Topik, Sebelum, Seterusnya, Bantuan ---------- */
+document.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) pergi(b.dataset.p); });
+$('#ngal').onclick = () => pergi('utama'); $('#ntop').onclick = () => { if (S.m) pergi(S.m.id); else if (S.l === 'utama') $('#topik').scrollIntoView(); else pergi('utama'); };
+const alih = d => { const i = LANGKAH.findIndex(x => x[0] === S.l) + d; pergi(i < 0 ? S.m.id : S.m.id + '-' + LANGKAH[i][0]); }; $('#nseb').onclick = () => alih(-1); $('#nsel').onclick = () => alih(1);
+$('#nban').onclick = () => { const k = $('#kamus'); if (!k.hidden) return k.hidden = true; const g = S.m?.id === 'stat' ? ['min', 'median', 'mod', 'varians', 'sp'] : S.m?.id === 'trig' ? ['hipotenus', 'bertentangan', 'bersebelahan', 'nisbah'] : [];
+  k.innerHTML = `<b class="fr">Bantuan</b><p style="margin-top:6px">${S.m ? 'Tekan istilah untuk maksudnya:' : 'Buka satu modul, kemudian ikut langkah dari kiri ke kanan. Jika susah, pilih “Mula dari asas”.'}</p>${g.length ? `<div class="baris" style="gap:14px">${g.map(x => T(x)).join('')}</div><p style="margin:10px 0 0">Taip 1/2 untuk ⟦[1|2]⟧, atau √3/2 untuk ⟦[√{3}|2]⟧. Perpuluhan dan unit juga diterima, seperti 8.66 m.</p>` : ''}<button>Tutup</button>`; k.hidden = false; $('button:not(.term)', k).onclick = () => k.hidden = true; };
+$('#istilah').onclick = () => { P.en = !P.en; simpan(); papar(); };
+P = bacaProgres(JSON.stringify(P)) || kosong();
+addEventListener('hashchange', papar); papar();
+
+</script></body></html>

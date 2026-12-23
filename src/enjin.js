@@ -11,6 +11,10 @@ const RAD = Math.PI / 180;
 
 /* ---------- Kesilapan yang dikenal pasti ---------- */
 const KESILAPAN = {
+  alimbang: ['Operasi tidak seimbang', 'algebra', 'linear'],
+  albahagi: ['Belum bahagi dengan pekali', 'algebra', 'linear'],
+  indarab: ['Tersalah hukum darab indeks', 'indeks', 'darab'],
+  indnilai: ['Tertukar indeks dengan nilai kuasa', 'indeks', 'darab'],
   nisbah: ['Tersalah pilih sin, kos atau tan', 'trig', 'nisbah'],
   sisi: ['Tertukar nama sisi', 'trig', 'sisi'],
   radian: ['Kalkulator dalam mod radian', 'trig', 'carisisi'],
@@ -66,6 +70,10 @@ const ISTILAH = {
   hipotenus: ['Hipotenus', 'hypotenuse', 'Sisi paling panjang. Ia sentiasa bertentangan dengan sudut 90°.'],
   bertentangan: ['Bertentangan', 'opposite', 'Sisi di hadapan sudut θ. Ia tidak menyentuh θ.'],
   bersebelahan: ['Bersebelahan', 'adjacent', 'Sisi di tepi sudut θ, selain hipotenus.'],
+  alimbang: ['Operasi tidak seimbang', 'algebra', 'linear'],
+  albahagi: ['Belum bahagi dengan pekali', 'algebra', 'linear'],
+  indarab: ['Tersalah hukum darab indeks', 'indeks', 'darab'],
+  indnilai: ['Tertukar indeks dengan nilai kuasa', 'indeks', 'darab'],
   nisbah: ['Nisbah trigonometri', 'trigonometric ratio', 'Hasil bahagi dua sisi segi tiga bersudut tegak.'],
   min: ['Min', 'mean', 'Jumlah semua data dibahagi dengan bilangan data.'],
   median: ['Median', 'median', 'Nilai di tengah selepas data disusun.'],
