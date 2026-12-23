@@ -10,6 +10,7 @@
 | `modul-trig.js`, `modul-stat.js` | Kandungan dan bank soalan |
 | `modul-asas.js` | Algebra asas (persamaan linear) dan Indeks asas (hukum darab) |
 | `modul-algebra.js` | Empat kemahiran Algebra, model jubin, simulasi pakej dan bank soalan |
+| `modul-algebra-asal.js` | Adaptasi website asal: peta tujuh topik, CVA, istilah interaktif dan model bar |
 | `galeri.js` | Homepage, navigasi, progress, paparan pensyarah |
 
 Selepas mengubah mana-mana fail, jalankan `python3 bina.py`.
@@ -21,3 +22,5 @@ Status “Boleh jawab sendiri” memerlukan dua kejayaan berturut-turut tanpa ba
 Ujian automatik: `node tests/semak.cjs` (memerlukan Playwright). Ujian dengan pelajar sebenar masih perlu dilaksanakan oleh pensyarah.
 
 Ujian Algebra: `node tests/algebra.cjs` menyemak identiti matematik, jawapan berbilang komponen, empat misi simulasi, feedback, progress dan ulang kaji khusus.
+
+Pemetaan kepada website asal: lihat [RUJUKAN-ALGEBRA.md](RUJUKAN-ALGEBRA.md). Ujian adaptasi: `node tests/asal.cjs`.

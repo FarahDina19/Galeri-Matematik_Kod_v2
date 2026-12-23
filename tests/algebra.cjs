@@ -46,7 +46,7 @@ const http=require('node:http');
    for(const [mode,prediction,value] of [['sebutan','Tidak, hurufnya berbeza','5'],['kembang','Ya, kedua-dua sebutan','4'],['faktor','Kedua-dua sebutan','3']]){
     await page.locator(`[data-misi=${mode}]`).click();await page.getByRole('button',{name:prediction,exact:true}).click();await page.locator('.eksperimen input').fill(value);await page.locator('.eksperimen input').dispatchEvent('input');await page.locator('.uji-algebra').click();await page.getByText(/Sasaran dicapai/).waitFor();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    }
-   await page.locator('[data-misi=linear]').click();await page.getByRole('button',{name:'Bertambah',exact:true}).click();await page.locator('.uji input').fill('5');await page.locator('.uji input').dispatchEvent('input');await page.locator('.semak-sim').click();await page.locator('.kemajuan-sim').filter({hasText:'4 daripada 4'}).waitFor();
+   await page.locator('[data-misi=linear]').click();await page.getByRole('button',{name:'Bertambah',exact:true}).click();await page.locator('.uji input').fill('5');await page.locator('.uji input').dispatchEvent('input');await page.locator('.semak-sim').click();await page.locator('.kemajuan-sim').filter({hasText:'4 daripada 5'}).waitFor();
   }
   // Targeted review must select the relevant new generator, and progress must round-trip.
   for(const [tag,gen] of [['alsejenis','sebutan'],['alagih','kembang'],['alfaktor','faktor'],['altandafaktor','faktor']]){
